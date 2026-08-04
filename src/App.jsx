@@ -15,8 +15,12 @@ import CommandPalette from "./components/CommandPalette";
 import FlameCursor from "./components/ui/FlameCursor";
 import AudioPlayer from "./components/ui/AudioPlayer";
 import ThemeIntroLoader from "./components/ui/ThemeIntroLoader";
+import MadModeOverlay from "./components/mad/MadModeOverlay";
+import MadModeSections from "./components/mad/MadModeSections";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { ThemeProvider } from "./hooks/useTheme";
+import { MadModeProvider } from "./hooks/useMadMode";
+import ConsoleEasterEgg from "./components/ui/ConsoleEasterEgg";
 
 // Admin pages
 import AdminLogin from "./pages/AdminLogin";
@@ -33,7 +37,7 @@ import VIDManager from "./pages/admin/VIDManager";
 
 function Portfolio({ isDark, toggle }) {
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen flex flex-col justify-between bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
       <a
         href="#projects"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-500 focus:text-white focus:rounded-lg"
@@ -43,7 +47,7 @@ function Portfolio({ isDark, toggle }) {
 
       <Navbar isDark={isDark} toggleDark={toggle} />
 
-      <main>
+      <main className="flex-1">
         <Hero />
         <Projects />
         <About />
@@ -54,6 +58,7 @@ function Portfolio({ isDark, toggle }) {
         <Testimonials />
         <Contact />
         <Guestbook />
+        <MadModeSections />
       </main>
 
       <Footer />
@@ -62,6 +67,7 @@ function Portfolio({ isDark, toggle }) {
       <FlameCursor />
       <AudioPlayer />
       <ThemeIntroLoader />
+      <MadModeOverlay />
     </div>
   );
 }
@@ -71,29 +77,32 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <Routes>
-        {/* Portfolio Main Page */}
-        <Route path="/" element={<Portfolio isDark={isDark} toggle={toggle} />} />
+      <MadModeProvider>
+        <ConsoleEasterEgg />
+        <Routes>
+          {/* Portfolio Main Page */}
+          <Route path="/" element={<Portfolio isDark={isDark} toggle={toggle} />} />
 
-        {/* Admin Login */}
-        <Route path="/admin/login" element={<AdminLogin />} />
+          {/* Admin Login */}
+          <Route path="/admin/login" element={<AdminLogin />} />
 
-        {/* Admin Panel (Nested & Protected) */}
-        <Route path="/admin" element={<AdminLayout />}>
-          {/* Default route redirects to personal info */}
-          <Route index element={<Navigate to="/admin/personal" replace />} />
-          <Route path="personal" element={<PersonalInfoEditor />} />
-          <Route path="projects" element={<ProjectsManager />} />
-          <Route path="skills" element={<SkillsManager />} />
-          <Route path="experiences" element={<ExperiencesManager />} />
-          <Route path="messages" element={<MessagesViewer />} />
-          <Route path="publications" element={<PublicationsManager />} />
-          <Route path="vid" element={<VIDManager />} />
-        </Route>
+          {/* Admin Panel (Nested & Protected) */}
+          <Route path="/admin" element={<AdminLayout />}>
+            {/* Default route redirects to personal info */}
+            <Route index element={<Navigate to="/admin/personal" replace />} />
+            <Route path="personal" element={<PersonalInfoEditor />} />
+            <Route path="projects" element={<ProjectsManager />} />
+            <Route path="skills" element={<SkillsManager />} />
+            <Route path="experiences" element={<ExperiencesManager />} />
+            <Route path="messages" element={<MessagesViewer />} />
+            <Route path="publications" element={<PublicationsManager />} />
+            <Route path="vid" element={<VIDManager />} />
+          </Route>
 
-        {/* 404 page */}
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+          {/* 404 page */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </MadModeProvider>
     </ThemeProvider>
   );
 }

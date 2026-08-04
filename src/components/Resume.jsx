@@ -7,6 +7,8 @@ import ScrollReveal from "./ui/ScrollReveal";
 import Button from "./ui/Button";
 import { usePersonalInfo, useExperiences } from "../hooks/useSupabaseData";
 import { SectionSkeleton } from "./ui/LoadingSkeleton";
+import { useMadMode } from "../hooks/useMadMode";
+import ResumeAPIInspector from "./ui/ResumeAPIInspector";
 
 const knownTechList = [
   "Next.js 15", "Next.js", "Tailwind CSS", "TypeScript", "FastAPI", "Docker",
@@ -140,6 +142,7 @@ function ExperienceItem({ exp, index, defaultOpen = false }) {
 export default function Resume() {
   const { data: personal, loading: pLoading } = usePersonalInfo();
   const { data: experience, loading: eLoading } = useExperiences();
+  const { isMadMode } = useMadMode();
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
 
   if (pLoading || eLoading) {
@@ -202,6 +205,9 @@ export default function Resume() {
           title="Resume & Experience"
           subtitle="A comprehensive overview of my professional experience, architecture milestones, and technical credentials"
         />
+
+        {/* MAD Mode Resume API Inspector */}
+        {isMadMode && <ResumeAPIInspector />}
 
         {/* 1 Column Vertical Stack */}
         <div className="space-y-10">

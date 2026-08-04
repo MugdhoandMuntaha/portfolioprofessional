@@ -1,12 +1,14 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, useSpring } from "framer-motion";
 import { useTheme } from "../../hooks/useTheme";
+import { useMadMode } from "../../hooks/useMadMode";
 
 export default function FlameCursor() {
   const { theme } = useTheme();
+  const { isMadMode } = useMadMode();
   const [isHovered, setIsHovered] = useState(false);
   const [isClicking, setIsClicking] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [particles, setParticles] = useState([]);
   
   const lastSpawnTime = useRef(0);
@@ -29,9 +31,9 @@ export default function FlameCursor() {
       cursorX.set(x);
       cursorY.set(y);
 
-      // Throttle particle spawning to max once every 45ms
+      // Throttle particle spawning to max once every 45ms (MAD Mode only)
       const now = performance.now();
-      if (now - lastSpawnTime.current > 45) {
+      if (isMadMode && now - lastSpawnTime.current > 45) {
         lastSpawnTime.current = now;
 
         let pColor = "#f97316";
@@ -105,7 +107,7 @@ export default function FlameCursor() {
       window.removeEventListener("mouseleave", handleMouseLeave);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, [cursorX, cursorY, isVisible, theme]);
+  }, [cursorX, cursorY, isVisible, theme, isMadMode]);
 
   // Clean up particles
   useEffect(() => {
@@ -226,8 +228,8 @@ export default function FlameCursor() {
             </div>
           )}
 
-          {/* 6. AMBER WARMTH BURNING MATCHSTICK CURSOR */}
-          {theme === "warm" && (
+          {/* 6. AMBER WARMTH BURNING MATCHSTICK CURSOR (Default Fallback) */}
+          {(theme === "warm" || theme === "dark" || theme === "light" || !["bmw", "sakura", "indigo", "emerald", "cyber"].includes(theme)) && (
             <>
               <motion.div
                 animate={{

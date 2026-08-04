@@ -67,7 +67,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="relative bg-black text-white overflow-hidden pt-16 pb-12 border-t border-white/10">
+    <footer className="mt-auto relative bg-black text-white overflow-hidden pt-16 pb-12 border-t border-white/10">
       
       {/* 1. Dynamic Theme Canvas Background */}
       <div className="absolute inset-0 z-0 opacity-80 pointer-events-none overflow-hidden">

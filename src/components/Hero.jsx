@@ -6,6 +6,12 @@ import { SectionSkeleton } from "./ui/LoadingSkeleton";
 import { usePersonalInfo, useHeroSubtitles } from "../hooks/useSupabaseData";
 import SakuraRain from "./ui/SakuraRain";
 import { useTheme } from "../hooks/useTheme";
+import { useMadMode } from "../hooks/useMadMode";
+import ThreeHeroScene from "./ui/ThreeHeroScene";
+import CIBuildStatusBadge from "./ui/CIBuildStatusBadge";
+import LiveCodingFeed from "./mad/LiveCodingFeed";
+import HeroTypingIndicator from "./mad/cs/HeroTypingIndicator";
+import HeroLoadBalancer from "./mad/cs/HeroLoadBalancer";
 
 function useTypingAnimation(words, typingSpeed = 100, deletingSpeed = 60, pauseTime = 2000) {
   const [displayText, setDisplayText] = useState("");
@@ -162,6 +168,7 @@ function GridPattern() {
 
 export default function Hero() {
   const { theme } = useTheme();
+  const { isMadMode } = useMadMode();
   const { data: personal, loading: pLoading } = usePersonalInfo();
   const { subtitles, loading: sLoading } = useHeroSubtitles();
 
@@ -181,7 +188,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="Hero introduction"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950 pt-28 sm:pt-32 pb-16"
     >
       {/* BMW M5 Cinematic Full-Bleed Background Image */}
       {theme === "bmw" && (
@@ -207,8 +214,17 @@ export default function Hero() {
           <SectionSkeleton type="hero" />
         ) : (
           <>
-            {/* BMW M5 Motorsport Header Pill */}
-            {theme === "bmw" ? (
+            {/* Header Pill */}
+            {isMadMode ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="mb-8 flex justify-center"
+              >
+                <CIBuildStatusBadge />
+              </motion.div>
+            ) : theme === "bmw" ? (
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -262,7 +278,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="text-base sm:text-lg text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-10 drop-shadow-sm"
+              className="text-base sm:text-lg text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-8 drop-shadow-sm"
             >
               {personal?.tagline || ""}
             </motion.p>
@@ -280,6 +296,13 @@ export default function Hero() {
                 Contact Me
               </Button>
             </motion.div>
+
+            {isMadMode && (
+              <div className="mb-12 space-y-6">
+                <ThreeHeroScene />
+                <LiveCodingFeed />
+              </div>
+            )}
           </>
         )}
 
@@ -287,7 +310,7 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
+          className={isMadMode ? "mt-4 flex justify-center" : "absolute bottom-8 left-1/2 -translate-x-1/2"}
         >
           <motion.button
             onClick={() => scrollTo("about")}

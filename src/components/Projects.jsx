@@ -6,6 +6,8 @@ import SectionHeading from "./ui/SectionHeading";
 import ScrollReveal from "./ui/ScrollReveal";
 import { useProjects } from "../hooks/useSupabaseData";
 import { SectionSkeleton } from "./ui/LoadingSkeleton";
+import { useMadMode } from "../hooks/useMadMode";
+import RAGSemanticSearch from "./ui/RAGSemanticSearch";
 
 const projectCategories = [
   { id: "all", label: "All Projects" },
@@ -260,6 +262,7 @@ function ProjectPreviewModal({ project, onClose }) {
 
 export default function Projects() {
   const { projects, loading } = useProjects();
+  const { isMadMode } = useMadMode();
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
 
@@ -302,6 +305,9 @@ export default function Projects() {
           title="Featured Projects"
           subtitle="Click on any project card to launch a rectangular specs modal with full details"
         />
+
+        {/* MAD Mode Vector RAG Search Bar */}
+        {isMadMode && <RAGSemanticSearch />}
 
         {/* Filter bar */}
         <ScrollReveal>

@@ -13,8 +13,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useProjects, usePublications, usePersonalInfo } from "../hooks/useSupabaseData";
+import { useMadMode } from "../hooks/useMadMode";
 
 const sectionCommands = [
+  { id: "mad-toggle", label: "Toggle MAD Mode (Modular Advanced Dashboard)", icon: Sparkles, section: "mad", type: "system" },
   { id: "hero", label: "Home", icon: Hash, section: "hero", type: "section" },
   { id: "projects", label: "Projects Showcase", icon: Folder, section: "projects", type: "section" },
   { id: "about", label: "About Shah Md Al Junaid", icon: User, section: "about", type: "section" },
@@ -128,8 +130,14 @@ export default function CommandPalette() {
     }
   }, [selectedIndex]);
 
+  const { toggleMadMode } = useMadMode();
+
   const executeCommand = (cmd) => {
     setIsOpen(false);
+    if (cmd.id === "mad-toggle") {
+      toggleMadMode();
+      return;
+    }
     if (cmd.action) {
       cmd.action();
     } else if (cmd.section) {

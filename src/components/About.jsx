@@ -4,9 +4,13 @@ import SectionHeading from "./ui/SectionHeading";
 import ScrollReveal from "./ui/ScrollReveal";
 import { usePersonalInfo } from "../hooks/useSupabaseData";
 import { SectionSkeleton } from "./ui/LoadingSkeleton";
+import { useMadMode } from "../hooks/useMadMode";
+import RealtimeVisitorMap from "./ui/RealtimeVisitorMap";
+import BigOPlayground from "./ui/BigOPlayground";
 
 export default function About() {
   const { data: personal, loading } = usePersonalInfo();
+  const { isMadMode } = useMadMode();
 
   if (loading) {
     return (
@@ -242,6 +246,14 @@ export default function About() {
               ))}
             </div>
           </div>
+
+          {/* MAD Mode Telemetry & Big-O Playground Widgets */}
+          {isMadMode && (
+            <div className="lg:col-span-12 space-y-6">
+              <RealtimeVisitorMap />
+              <BigOPlayground />
+            </div>
+          )}
 
         </div>
       </div>

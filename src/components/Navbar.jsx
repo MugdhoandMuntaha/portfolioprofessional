@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check } from "lucide-react";
+import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check, Terminal } from "lucide-react";
 import { useScrollspy } from "../hooks/useScrollspy";
 import { useTheme, themes } from "../hooks/useTheme";
 import Logo from "./ui/Logo";
 import VirtualIdCard from "./VirtualIdCard";
+import TerminalOverlay from "./ui/TerminalOverlay";
 
 const navLinks = [
   { id: "hero", label: "Home" },
@@ -22,6 +23,7 @@ export default function Navbar({ isDark, toggleDark }) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [isVidOpen, setIsVidOpen] = useState(false);
+  const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const { theme: currentTheme, setTheme } = useTheme();
   const activeSection = useScrollspy();
 
@@ -123,6 +125,17 @@ export default function Navbar({ isDark, toggleDark }) {
 
             {/* Right side controls */}
             <div className="flex items-center gap-2">
+              {/* Terminal CLI Button */}
+              <motion.button
+                onClick={() => setIsTerminalOpen(true)}
+                whileTap={{ scale: 0.95 }}
+                className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-emerald-600 dark:text-emerald-400 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer border border-emerald-500/20 shadow-xs"
+                aria-label="Open Terminal CLI Mode"
+                title="Terminal Mode (Ctrl+T)"
+              >
+                <Terminal size={17} />
+              </motion.button>
+
               {/* Cmd+K Search Button */}
               <button
                 onClick={triggerCmdK}
@@ -335,6 +348,7 @@ export default function Navbar({ isDark, toggleDark }) {
       </AnimatePresence>
 
       <VirtualIdCard isOpen={isVidOpen} onClose={() => setIsVidOpen(false)} isDark={isDark} />
+      <TerminalOverlay isOpen={isTerminalOpen} onClose={() => setIsTerminalOpen(false)} />
     </>
   );
 }
