@@ -99,12 +99,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
+      aria-labelledby="contact-heading"
       className="py-24 md:py-32 bg-white dark:bg-gray-950 relative overflow-hidden"
     >
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-t from-indigo-500/5 to-transparent rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <SectionHeading
+          id="contact-heading"
           title="Get In Touch"
           subtitle="Have a question or want to work together? Drop me a message!"
         />

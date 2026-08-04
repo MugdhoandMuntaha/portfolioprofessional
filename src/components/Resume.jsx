@@ -61,12 +61,14 @@ export default function Resume() {
   return (
     <section
       id="resume"
+      aria-labelledby="resume-heading"
       className="py-24 md:py-32 bg-gray-50 dark:bg-gray-900/50 relative overflow-hidden"
     >
       <div className="absolute top-1/2 right-0 w-96 h-96 bg-gradient-to-l from-indigo-500/5 to-transparent rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <SectionHeading
+          id="resume-heading"
           title="Resume"
           subtitle="My professional experience and qualifications"
         />

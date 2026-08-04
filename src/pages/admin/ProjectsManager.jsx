@@ -35,6 +35,11 @@ export default function ProjectsManager() {
     title: "",
     short_description: "",
     description: "",
+    role: "",
+    problem_statement: "",
+    approach: "",
+    results: "",
+    embed_url: "",
     tech_stack: [],
     category: "web",
     github_url: "",
@@ -94,6 +99,11 @@ export default function ProjectsManager() {
       title: "",
       short_description: "",
       description: "",
+      role: "",
+      problem_statement: "",
+      approach: "",
+      results: "",
+      embed_url: "",
       tech_stack: [],
       category: "web",
       github_url: "",
@@ -112,6 +122,11 @@ export default function ProjectsManager() {
       title: project.title || "",
       short_description: project.short_description || "",
       description: project.description || "",
+      role: project.role || "",
+      problem_statement: project.problem_statement || "",
+      approach: project.approach || "",
+      results: project.results || "",
+      embed_url: project.embed_url || "",
       tech_stack: project.tech_stack || [],
       category: project.category || "web",
       github_url: project.github_url || "",
@@ -408,6 +423,18 @@ export default function ProjectsManager() {
                   />
                 </div>
 
+                <div className="md:col-span-2">
+                  <label className={labelClasses}>Your Role / Contribution</label>
+                  <input
+                    type="text"
+                    name="role"
+                    value={form.role}
+                    onChange={handleFormChange}
+                    placeholder="e.g. Lead Full-Stack Architect & UI Designer"
+                    className={inputClasses}
+                  />
+                </div>
+
                 <div>
                   <label className={labelClasses}>GitHub Repository URL</label>
                   <input
@@ -430,6 +457,58 @@ export default function ProjectsManager() {
                     placeholder="https://..."
                     className={inputClasses}
                   />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className={labelClasses}>Embed Demo URL (CodeSandbox / StackBlitz / Video Iframe)</label>
+                  <input
+                    type="url"
+                    name="embed_url"
+                    value={form.embed_url}
+                    onChange={handleFormChange}
+                    placeholder="https://codesandbox.io/embed/..."
+                    className={inputClasses}
+                  />
+                </div>
+
+                {/* Case Study Section */}
+                <div className="md:col-span-2 border-t border-white/5 pt-4">
+                  <h4 className="text-sm font-semibold text-indigo-400 mb-3">Case Study Breakdown (Optional)</h4>
+                  <div className="space-y-3">
+                    <div>
+                      <label className="block text-xs text-gray-400 mb-1">Problem Statement</label>
+                      <textarea
+                        name="problem_statement"
+                        value={form.problem_statement}
+                        onChange={handleFormChange}
+                        placeholder="What challenge or market gap did this project address?"
+                        rows={2}
+                        className={`${inputClasses} resize-none`}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-400 mb-1">Technical Approach & Architecture</label>
+                      <textarea
+                        name="approach"
+                        value={form.approach}
+                        onChange={handleFormChange}
+                        placeholder="Key architectural choices, database schema, design tradeoffs..."
+                        rows={2}
+                        className={`${inputClasses} resize-none`}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-400 mb-1">Results & Key Metrics</label>
+                      <textarea
+                        name="results"
+                        value={form.results}
+                        onChange={handleFormChange}
+                        placeholder="Impact, performance benchmarks, user adoption stats..."
+                        rows={2}
+                        className={`${inputClasses} resize-none`}
+                      />
+                    </div>
+                  </div>
                 </div>
 
                 <div className="md:col-span-2">

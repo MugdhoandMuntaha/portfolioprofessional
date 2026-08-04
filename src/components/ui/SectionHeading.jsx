@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-export default function SectionHeading({ title, subtitle, align = "center" }) {
+export default function SectionHeading({ title, subtitle, align = "center", id }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -9,7 +9,10 @@ export default function SectionHeading({ title, subtitle, align = "center" }) {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}
     >
-      <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-gray-900 dark:text-white mb-4">
+      <h2
+        id={id}
+        className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-gray-900 dark:text-white mb-4"
+      >
         {title}
       </h2>
       {subtitle && (
@@ -25,3 +28,4 @@ export default function SectionHeading({ title, subtitle, align = "center" }) {
     </motion.div>
   );
 }
+

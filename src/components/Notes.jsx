@@ -159,6 +159,7 @@ export default function Notes() {
   return (
     <section
       id="notes"
+      aria-labelledby="notes-heading"
       className="py-24 md:py-32 bg-gray-50 dark:bg-gray-900/50 relative overflow-hidden"
     >
       {/* Decorative gradients */}
@@ -167,6 +168,7 @@ export default function Notes() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <SectionHeading
+          id="notes-heading"
           title="Handnotes & Cheat Sheets"
           subtitle="My detailed summaries of programming concepts, development guides, and tutorial walk-throughs"
         />

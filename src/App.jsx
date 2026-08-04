@@ -4,9 +4,14 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
+import GitHubStats from "./components/GitHubStats";
 import Resume from "./components/Resume";
+import Testimonials from "./components/Testimonials";
 import Contact from "./components/Contact";
+import Guestbook from "./components/Guestbook";
 import Footer from "./components/Footer";
+import NotFound from "./components/NotFound";
+import CommandPalette from "./components/CommandPalette";
 import { useDarkMode } from "./hooks/useDarkMode";
 import { useTheme } from "./hooks/useTheme";
 
@@ -27,7 +32,7 @@ function Portfolio({ isDark, toggle }) {
   return (
     <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
       <a
-        href="#about"
+        href="#projects"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-500 focus:text-white focus:rounded-lg"
       >
         Skip to content
@@ -37,16 +42,20 @@ function Portfolio({ isDark, toggle }) {
 
       <main>
         <Hero />
+        <Projects />
         <About />
         <Skills />
-        <Projects />
+        <GitHubStats />
         <Resume />
+        <Testimonials />
         <Notes />
         <Contact />
+        <Guestbook />
       </main>
 
       <Footer />
       <AIChatbot />
+      <CommandPalette />
     </div>
   );
 }
@@ -76,8 +85,8 @@ export default function App() {
         <Route path="vid" element={<VIDManager />} />
       </Route>
 
-      {/* Fallback redirect */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      {/* 404 page */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

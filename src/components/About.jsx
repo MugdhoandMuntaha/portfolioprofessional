@@ -27,6 +27,7 @@ export default function About() {
   return (
     <section
       id="about"
+      aria-labelledby="about-heading"
       className="py-24 md:py-32 bg-white dark:bg-gray-950 relative overflow-hidden"
     >
       {/* Subtle background gradient */}
@@ -35,6 +36,7 @@ export default function About() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <SectionHeading
+          id="about-heading"
           title="About Me"
           subtitle="Get to know me, my background, and what drives my passion for technology"
         />

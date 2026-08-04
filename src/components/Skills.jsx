@@ -105,6 +105,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
+      aria-labelledby="skills-heading"
       className="py-24 md:py-32 bg-gray-50 dark:bg-gray-900/50 relative overflow-hidden"
     >
       {/* Background decoration */}
@@ -112,6 +113,7 @@ export default function Skills() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <SectionHeading
+          id="skills-heading"
           title="Skills & Expertise"
           subtitle="Technologies and tools I use to bring ideas to life"
         />

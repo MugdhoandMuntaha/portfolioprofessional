@@ -5,9 +5,9 @@ import { usePersonalInfo } from "../hooks/useSupabaseData";
 import Logo from "./ui/Logo";
 
 const footerLinks = [
+  { label: "Projects", id: "projects" },
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
-  { label: "Projects", id: "projects" },
   { label: "Resume", id: "resume" },
   { label: "Notes", id: "notes" },
   { label: "Contact", id: "contact" },

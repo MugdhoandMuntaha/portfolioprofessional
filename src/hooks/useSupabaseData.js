@@ -117,6 +117,12 @@ export function useProjects() {
       liveUrl: p.live_url,
       image: p.image_url,
       featured: p.featured,
+      role: p.role || "",
+      problemStatement: p.problem_statement || "",
+      approach: p.approach || "",
+      results: p.results || "",
+      embedUrl: p.embed_url || "",
+      galleryImages: p.gallery_images || [],
     })),
   };
 }

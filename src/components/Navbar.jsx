@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Palette, Sparkles } from "lucide-react";
+import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check } from "lucide-react";
 import { useScrollspy } from "../hooks/useScrollspy";
 import { useTheme, themes } from "../hooks/useTheme";
 import Logo from "./ui/Logo";
@@ -8,9 +8,9 @@ import VirtualIdCard from "./VirtualIdCard";
 
 const navLinks = [
   { id: "hero", label: "Home" },
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "resume", label: "Resume" },
   { id: "notes", label: "Notes" },
   { id: "contact", label: "Contact" },
@@ -19,13 +19,20 @@ const navLinks = [
 export default function Navbar({ isDark, toggleDark }) {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [isVidOpen, setIsVidOpen] = useState(false);
   const { theme: currentTheme, setTheme } = useTheme();
   const activeSection = useScrollspy();
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (totalHeight > 0) {
+        setScrollProgress((window.scrollY / totalHeight) * 100);
+      }
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -33,7 +40,9 @@ export default function Navbar({ isDark, toggleDark }) {
   // Lock body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [isOpen]);
 
   const scrollTo = (id) => {
@@ -46,82 +55,113 @@ export default function Navbar({ isDark, toggleDark }) {
     }
   };
 
+  const triggerCmdK = () => {
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
+  };
+
   return (
     <>
+      {/* Top Reading Progress Bar */}
+      <div
+        className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500 z-[60] transition-all duration-150"
+        style={{ width: `${scrollProgress}%` }}
+        aria-hidden="true"
+      />
+
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/70 dark:bg-gray-950/70 backdrop-blur-xl border-b border-gray-200/50 dark:border-white/5 shadow-sm"
-            : "bg-transparent"
+          scrolled ? "py-2 sm:py-3" : "py-4 sm:py-6"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
+        <div
+          className={`mx-auto px-4 sm:px-6 transition-all duration-300 ${
+            scrolled
+              ? "max-w-6xl rounded-2xl md:rounded-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl border border-gray-200/60 dark:border-white/10 shadow-lg shadow-indigo-500/5"
+              : "max-w-7xl bg-transparent"
+          }`}
+        >
+          <div className="flex items-center justify-between h-14 sm:h-16 md:h-18">
             {/* Logo */}
             <button
               onClick={() => scrollTo("hero")}
-              className="flex items-center group w-auto cursor-pointer"
+              className="flex items-center group w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl"
               aria-label="Scroll to top"
             >
-              <Logo className="h-11 md:h-14 w-auto" />
+              <Logo className="h-9 sm:h-11 md:h-13 w-auto transition-transform group-hover:scale-105" />
             </button>
 
-            {/* Desktop Nav */}
-            <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => (
-                <button
-                  key={link.id}
-                  onClick={() => scrollTo(link.id)}
-                  className={`relative px-4 py-2 text-sm font-medium rounded-lg transition-colors ${
-                    activeSection === link.id
-                      ? "text-indigo-600 dark:text-indigo-400"
-                      : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-                  }`}
-                >
-                  {link.label}
-                  {activeSection === link.id && (
-                    <motion.span
-                      layoutId="navIndicator"
-                      className="absolute inset-0 bg-indigo-50 dark:bg-indigo-500/10 rounded-lg -z-10"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                </button>
-              ))}
+            {/* Desktop Nav Items */}
+            <div className="hidden md:flex items-center gap-1 bg-gray-100/50 dark:bg-white/5 p-1 rounded-full border border-gray-200/30 dark:border-white/5">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.id;
+                return (
+                  <button
+                    key={link.id}
+                    onClick={() => scrollTo(link.id)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? "text-indigo-600 dark:text-indigo-400"
+                        : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                    }`}
+                  >
+                    {link.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navIndicator"
+                        className="absolute inset-0 bg-white dark:bg-white/10 rounded-full shadow-sm -z-10"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Right side */}
-            <div className="flex items-center gap-2">
+            {/* Right side controls */}
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              {/* Cmd+K Search Button */}
+              <button
+                onClick={triggerCmdK}
+                className="hidden lg:flex items-center gap-2 px-3 py-1.5 text-xs text-gray-500 dark:text-gray-400 bg-gray-100/70 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-xl transition-all cursor-pointer"
+                aria-label="Open search command palette"
+              >
+                <Search size={13} className="text-indigo-500" />
+                <span className="font-medium">Search</span>
+                <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-[10px] font-mono font-bold shadow-xs">
+                  ⌘K
+                </kbd>
+              </button>
+
               {/* VID Button */}
               <motion.button
                 onClick={() => setIsVidOpen(true)}
                 whileTap={{ scale: 0.95 }}
-                className="hidden md:flex px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/5 dark:from-white/5 dark:via-white/10 dark:to-white/5 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-500/10 dark:hover:bg-white/15 transition-all duration-200 cursor-pointer shadow-sm relative overflow-hidden group select-none items-center gap-1 font-heading"
+                className="hidden sm:flex px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/5 dark:from-white/5 dark:via-white/10 dark:to-white/5 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-500/10 dark:hover:bg-white/15 transition-all duration-200 cursor-pointer shadow-xs items-center gap-1 font-heading"
                 aria-label="Open Virtual ID Card"
               >
-                <span className="absolute -inset-1 rounded-xl bg-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-[2px]" />
-                <Sparkles size={11} className="animate-pulse" />
+                <Sparkles size={11} className="animate-pulse text-indigo-500" />
                 VID
               </motion.button>
 
-              {/* Theme Selector */}
+              {/* Theme Selector Dropdown */}
               <div className="relative">
                 <motion.button
                   onClick={() => setThemeMenuOpen(!themeMenuOpen)}
                   whileTap={{ scale: 0.9 }}
-                  className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer"
+                  className="p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer"
                   aria-label="Select theme"
+                  aria-expanded={themeMenuOpen}
                 >
-                  <Palette size={18} />
+                  <Palette size={16} />
                 </motion.button>
 
                 <AnimatePresence>
                   {themeMenuOpen && (
                     <>
-                      {/* Backdrop to close menu */}
                       <div
                         className="fixed inset-0 z-30"
                         onClick={() => setThemeMenuOpen(false)}
@@ -146,14 +186,17 @@ export default function Navbar({ isDark, toggleDark }) {
                                   setTheme(t.id);
                                   setThemeMenuOpen(false);
                                 }}
-                                className={`w-full flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-colors text-left cursor-pointer ${
+                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors text-left cursor-pointer ${
                                   isSelected
                                     ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
                                     : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
                                 }`}
                               >
-                                <span className={`w-3.5 h-3.5 rounded-full ${t.color} border border-black/10`} />
-                                {t.label}
+                                <div className="flex items-center gap-2.5">
+                                  <span className={`w-3.5 h-3.5 rounded-full ${t.color} border border-black/10`} />
+                                  {t.label}
+                                </div>
+                                {isSelected && <Check size={14} className="text-indigo-500" />}
                               </button>
                             );
                           })}
@@ -164,11 +207,11 @@ export default function Navbar({ isDark, toggleDark }) {
                 </AnimatePresence>
               </div>
 
-              {/* Theme toggle */}
+              {/* Dark / Light Toggle */}
               <motion.button
                 onClick={toggleDark}
                 whileTap={{ scale: 0.9 }}
-                className="p-2.5 rounded-xl bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
+                className="p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Toggle dark mode"
               >
                 <AnimatePresence mode="wait">
@@ -180,7 +223,7 @@ export default function Navbar({ isDark, toggleDark }) {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Sun size={18} />
+                      <Sun size={16} />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -190,18 +233,19 @@ export default function Navbar({ isDark, toggleDark }) {
                       exit={{ rotate: -90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon size={18} />
+                      <Moon size={16} />
                     </motion.div>
                   )}
                 </AnimatePresence>
               </motion.button>
 
-              {/* Mobile menu button */}
+              {/* Mobile Menu Drawer Toggle */}
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
                 whileTap={{ scale: 0.9 }}
-                className="md:hidden p-2.5 rounded-xl bg-gray-100 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
+                className="md:hidden p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Toggle menu"
+                aria-expanded={isOpen}
               >
                 {isOpen ? <X size={18} /> : <Menu size={18} />}
               </motion.button>
@@ -210,7 +254,7 @@ export default function Navbar({ isDark, toggleDark }) {
         </div>
       </motion.nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Navigation Sheet */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -218,53 +262,72 @@ export default function Navbar({ isDark, toggleDark }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 md:hidden"
+            className="fixed inset-0 z-50 md:hidden"
           >
-            {/* Backdrop */}
             <div
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setIsOpen(false)}
             />
-            {/* Drawer */}
             <motion.div
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-72 bg-white dark:bg-gray-900 shadow-2xl border-l border-gray-200 dark:border-white/10 p-6 pt-20"
+              transition={{ type: "spring", damping: 25, stiffness: 220 }}
+              className="absolute right-0 top-0 bottom-0 w-80 bg-white dark:bg-gray-950 shadow-2xl border-l border-gray-200 dark:border-white/10 p-6 pt-20 flex flex-col justify-between"
             >
-              <div className="flex flex-col gap-2">
-                {navLinks.map((link, i) => (
-                  <motion.button
-                    key={link.id}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.05 * i }}
-                    onClick={() => scrollTo(link.id)}
-                    className={`text-left px-4 py-3 rounded-xl text-base font-medium transition-colors ${
-                      activeSection === link.id
-                        ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                        : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
-                    }`}
-                  >
-                    {link.label}
-                  </motion.button>
-                ))}
+              <div className="space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3 px-3">
+                  Navigation
+                </p>
+                {navLinks.map((link, i) => {
+                  const isActive = activeSection === link.id;
+                  return (
+                    <motion.button
+                      key={link.id}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.04 * i }}
+                      onClick={() => scrollTo(link.id)}
+                      className={`w-full flex items-center justify-between text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
+                        isActive
+                          ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
+                          : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
+                      }`}
+                    >
+                      {link.label}
+                      {isActive && <div className="w-2 h-2 rounded-full bg-indigo-500" />}
+                    </motion.button>
+                  );
+                })}
+              </div>
 
-                {/* Mobile VID Button */}
-                <motion.button
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.05 * navLinks.length }}
+              {/* Mobile Footer Actions */}
+              <div className="space-y-3 pt-6 border-t border-gray-100 dark:border-white/5">
+                <button
+                  onClick={() => {
+                    setIsOpen(false);
+                    triggerCmdK();
+                  }}
+                  className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 font-medium text-sm"
+                >
+                  <span className="flex items-center gap-2">
+                    <Search size={16} className="text-indigo-500" /> Search Palette
+                  </span>
+                  <kbd className="px-2 py-0.5 rounded bg-white dark:bg-white/10 text-xs font-mono font-bold">
+                    ⌘K
+                  </kbd>
+                </button>
+
+                <button
                   onClick={() => {
                     setIsOpen(false);
                     setIsVidOpen(true);
                   }}
-                  className="mt-4 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-base font-bold uppercase tracking-wider bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 text-white shadow-md cursor-pointer hover:opacity-95 transition-all font-heading"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 text-white font-bold text-sm shadow-md cursor-pointer hover:opacity-95 transition-all font-heading"
                 >
                   <Sparkles size={16} />
                   Virtual ID Card (VID)
-                </motion.button>
+                </button>
               </div>
             </motion.div>
           </motion.div>

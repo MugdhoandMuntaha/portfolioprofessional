@@ -33,6 +33,7 @@ function ProjectCard({ project, index, onViewDetails }) {
           <img
             src={project.image}
             alt={project.title}
+            loading="lazy"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         ) : (
@@ -133,10 +134,12 @@ export default function Projects() {
     return (
       <section
         id="projects"
+        aria-labelledby="projects-heading"
         className="py-24 md:py-32 bg-white dark:bg-gray-950 relative overflow-hidden"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <SectionHeading
+            id="projects-heading"
             title="Featured Projects"
             subtitle="A showcase of my recent work and side projects"
           />
@@ -154,6 +157,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
+      aria-labelledby="projects-heading"
       className="py-24 md:py-32 bg-white dark:bg-gray-950 relative overflow-hidden"
     >
       <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-to-br from-violet-500/5 to-transparent rounded-full blur-3xl" />
