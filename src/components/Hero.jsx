@@ -1,9 +1,11 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ExternalLink, Sparkles } from "lucide-react";
+import { ArrowDown, ExternalLink, Sparkles, Gauge, Zap } from "lucide-react";
 import Button from "./ui/Button";
 import { SectionSkeleton } from "./ui/LoadingSkeleton";
 import { usePersonalInfo, useHeroSubtitles } from "../hooks/useSupabaseData";
+import SakuraRain from "./ui/SakuraRain";
+import { useTheme } from "../hooks/useTheme";
 
 function useTypingAnimation(words, typingSpeed = 100, deletingSpeed = 60, pauseTime = 2000) {
   const [displayText, setDisplayText] = useState("");
@@ -79,7 +81,6 @@ function ParticleField() {
     resize();
     window.addEventListener("resize", resize);
 
-    // Create particles
     const count = Math.min(Math.floor((canvas.width * canvas.height) / 15000), 80);
     for (let i = 0; i < count; i++) {
       particles.push({
@@ -109,7 +110,6 @@ function ParticleField() {
         ctx.fill();
       });
 
-      // Draw connections
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -161,6 +161,7 @@ function GridPattern() {
 }
 
 export default function Hero() {
+  const { theme } = useTheme();
   const { data: personal, loading: pLoading } = usePersonalInfo();
   const { subtitles, loading: sLoading } = useHeroSubtitles();
 
@@ -182,31 +183,64 @@ export default function Hero() {
       aria-label="Hero introduction"
       className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950"
     >
+      {/* BMW M5 Cinematic Full-Bleed Background Image */}
+      {theme === "bmw" && (
+        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+          <div
+            className="absolute inset-0 bg-cover bg-center transform scale-105 transition-transform duration-1000"
+            style={{ backgroundImage: "url('/images/bmw_m5.jpg')" }}
+          />
+          {/* Dark Overlay vignette gradient for 100% text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/75 to-gray-950/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-gray-950/80 via-transparent to-gray-950/80" />
+        </div>
+      )}
+
       <FloatingShapes />
       <ParticleField />
       <GridPattern />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-50 dark:to-gray-950" />
+      <SakuraRain />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-50 dark:to-gray-950 pointer-events-none" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {pLoading || sLoading ? (
           <SectionSkeleton type="hero" />
         ) : (
           <>
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-medium mb-8"
-            >
-              <Sparkles size={14} />
-              Available for opportunities
-            </motion.div>
+            {/* BMW M5 Motorsport Header Pill */}
+            {theme === "bmw" ? (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/40 text-cyan-400 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(0,153,255,0.4)]"
+              >
+                <div className="flex gap-1">
+                  <span className="w-2 h-4 bg-[#0099ff] -skew-x-[20deg] rounded-xs" />
+                  <span className="w-2 h-4 bg-[#003399] -skew-x-[20deg] rounded-xs" />
+                  <span className="w-2 h-4 bg-[#ff0000] -skew-x-[20deg] rounded-xs" />
+                </div>
+                <span className="font-mono font-bold tracking-widest text-white italic">
+                  BMW M5 COMPETITION V8 TWINTURBO
+                </span>
+              </motion.div>
+            ) : (
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-medium mb-8"
+              >
+                <Sparkles size={14} />
+                Available for opportunities
+              </motion.div>
+            )}
 
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-6 tracking-tight"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-6 tracking-tight drop-shadow-lg"
             >
               Hi, I'm{" "}
               <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 bg-clip-text text-transparent">
@@ -218,7 +252,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
-              className="text-xl sm:text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-4 h-10 flex items-center justify-center font-heading"
+              className="text-xl sm:text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-4 h-10 flex items-center justify-center font-heading drop-shadow-md"
             >
               <span>{typedText}</span>
               <span className="ml-0.5 w-[3px] h-8 bg-indigo-500 animate-[blink_1s_infinite]" />
@@ -228,7 +262,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.7 }}
-              className="text-base sm:text-lg text-gray-500 dark:text-gray-400 max-w-xl mx-auto mb-10"
+              className="text-base sm:text-lg text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-10 drop-shadow-sm"
             >
               {personal?.tagline || ""}
             </motion.p>

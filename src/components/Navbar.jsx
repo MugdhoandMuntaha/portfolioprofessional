@@ -11,8 +11,8 @@ const navLinks = [
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "publications", label: "Publications" },
   { id: "resume", label: "Resume" },
-  { id: "notes", label: "Notes" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -73,13 +73,13 @@ export default function Navbar({ isDark, toggleDark }) {
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "py-2 sm:py-3" : "py-4 sm:py-6"
+          scrolled ? "py-2 sm:py-3" : "py-4 sm:py-5"
         }`}
       >
         <div
           className={`mx-auto px-4 sm:px-6 transition-all duration-300 ${
             scrolled
-              ? "max-w-6xl rounded-2xl md:rounded-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl border border-gray-200/60 dark:border-white/10 shadow-lg shadow-indigo-500/5"
+              ? "max-w-7xl rounded-2xl md:rounded-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl border border-gray-200/60 dark:border-white/10 shadow-lg shadow-indigo-500/5"
               : "max-w-7xl bg-transparent"
           }`}
         >
@@ -90,11 +90,11 @@ export default function Navbar({ isDark, toggleDark }) {
               className="flex items-center group w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl"
               aria-label="Scroll to top"
             >
-              <Logo className="h-9 sm:h-11 md:h-13 w-auto transition-transform group-hover:scale-105" />
+              <Logo className="h-9 sm:h-11 md:h-12 w-auto transition-transform group-hover:scale-105" />
             </button>
 
-            {/* Desktop Nav Items */}
-            <div className="hidden md:flex items-center gap-1 bg-gray-100/50 dark:bg-white/5 p-1 rounded-full border border-gray-200/30 dark:border-white/5">
+            {/* Desktop Nav Items (Upgraded Font Size & Spacing) */}
+            <div className="hidden lg:flex items-center gap-1.5 bg-gray-100/50 dark:bg-white/5 p-1.5 rounded-full border border-gray-200/30 dark:border-white/5 shadow-inner">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -102,7 +102,7 @@ export default function Navbar({ isDark, toggleDark }) {
                     key={link.id}
                     onClick={() => scrollTo(link.id)}
                     aria-current={isActive ? "page" : undefined}
-                    className={`relative px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all duration-200 cursor-pointer ${
+                    className={`relative px-4 py-2 text-sm font-bold rounded-full transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "text-indigo-600 dark:text-indigo-400"
                         : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
@@ -122,15 +122,15 @@ export default function Navbar({ isDark, toggleDark }) {
             </div>
 
             {/* Right side controls */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-2">
               {/* Cmd+K Search Button */}
               <button
                 onClick={triggerCmdK}
-                className="hidden lg:flex items-center gap-2 px-3 py-1.5 text-xs text-gray-500 dark:text-gray-400 bg-gray-100/70 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-xl transition-all cursor-pointer"
+                className="hidden xl:flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/70 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-2xl transition-all cursor-pointer shadow-xs"
                 aria-label="Open search command palette"
               >
-                <Search size={13} className="text-indigo-500" />
-                <span className="font-medium">Search</span>
+                <Search size={14} className="text-indigo-500" />
+                <span>Search</span>
                 <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-[10px] font-mono font-bold shadow-xs">
                   ⌘K
                 </kbd>
@@ -140,10 +140,10 @@ export default function Navbar({ isDark, toggleDark }) {
               <motion.button
                 onClick={() => setIsVidOpen(true)}
                 whileTap={{ scale: 0.95 }}
-                className="hidden sm:flex px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/5 dark:from-white/5 dark:via-white/10 dark:to-white/5 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-500/10 dark:hover:bg-white/15 transition-all duration-200 cursor-pointer shadow-xs items-center gap-1 font-heading"
+                className="hidden sm:flex px-4 py-2 text-xs font-extrabold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/5 dark:from-white/5 dark:via-white/10 dark:to-white/5 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-500/10 dark:hover:bg-white/15 transition-all duration-200 cursor-pointer shadow-xs items-center gap-1.5 font-heading"
                 aria-label="Open Virtual ID Card"
               >
-                <Sparkles size={11} className="animate-pulse text-indigo-500" />
+                <Sparkles size={13} className="animate-pulse text-indigo-500" />
                 VID
               </motion.button>
 
@@ -152,11 +152,11 @@ export default function Navbar({ isDark, toggleDark }) {
                 <motion.button
                   onClick={() => setThemeMenuOpen(!themeMenuOpen)}
                   whileTap={{ scale: 0.9 }}
-                  className="p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer"
+                  className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer"
                   aria-label="Select theme"
                   aria-expanded={themeMenuOpen}
                 >
-                  <Palette size={16} />
+                  <Palette size={17} />
                 </motion.button>
 
                 <AnimatePresence>
@@ -211,7 +211,7 @@ export default function Navbar({ isDark, toggleDark }) {
               <motion.button
                 onClick={toggleDark}
                 whileTap={{ scale: 0.9 }}
-                className="p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
+                className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Toggle dark mode"
               >
                 <AnimatePresence mode="wait">
@@ -223,7 +223,7 @@ export default function Navbar({ isDark, toggleDark }) {
                       exit={{ rotate: 90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Sun size={16} />
+                      <Sun size={17} />
                     </motion.div>
                   ) : (
                     <motion.div
@@ -233,7 +233,7 @@ export default function Navbar({ isDark, toggleDark }) {
                       exit={{ rotate: -90, opacity: 0 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Moon size={16} />
+                      <Moon size={17} />
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -243,11 +243,11 @@ export default function Navbar({ isDark, toggleDark }) {
               <motion.button
                 onClick={() => setIsOpen(!isOpen)}
                 whileTap={{ scale: 0.9 }}
-                className="md:hidden p-2 rounded-xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
+                className="lg:hidden p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
                 aria-label="Toggle menu"
                 aria-expanded={isOpen}
               >
-                {isOpen ? <X size={18} /> : <Menu size={18} />}
+                {isOpen ? <X size={20} /> : <Menu size={20} />}
               </motion.button>
             </div>
           </div>
@@ -262,7 +262,7 @@ export default function Navbar({ isDark, toggleDark }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 md:hidden"
+            className="fixed inset-0 z-50 lg:hidden"
           >
             <div
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -288,14 +288,14 @@ export default function Navbar({ isDark, toggleDark }) {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.04 * i }}
                       onClick={() => scrollTo(link.id)}
-                      className={`w-full flex items-center justify-between text-left px-4 py-3 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between text-left px-4 py-3.5 rounded-2xl text-base font-bold transition-all cursor-pointer ${
                         isActive
                           ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
                           : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
                       }`}
                     >
                       {link.label}
-                      {isActive && <div className="w-2 h-2 rounded-full bg-indigo-500" />}
+                      {isActive && <div className="w-2.5 h-2.5 rounded-full bg-indigo-500" />}
                     </motion.button>
                   );
                 })}
@@ -308,7 +308,7 @@ export default function Navbar({ isDark, toggleDark }) {
                     setIsOpen(false);
                     triggerCmdK();
                   }}
-                  className="w-full flex items-center justify-between px-4 py-3 rounded-2xl bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 font-medium text-sm"
+                  className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 font-bold text-sm"
                 >
                   <span className="flex items-center gap-2">
                     <Search size={16} className="text-indigo-500" /> Search Palette
@@ -323,7 +323,7 @@ export default function Navbar({ isDark, toggleDark }) {
                     setIsOpen(false);
                     setIsVidOpen(true);
                   }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 text-white font-bold text-sm shadow-md cursor-pointer hover:opacity-95 transition-all font-heading"
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 text-white font-bold text-sm shadow-md cursor-pointer hover:opacity-95 transition-all font-heading"
                 >
                   <Sparkles size={16} />
                   Virtual ID Card (VID)

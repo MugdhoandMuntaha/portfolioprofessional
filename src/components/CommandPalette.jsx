@@ -12,7 +12,7 @@ import {
   Mail,
   Sparkles,
 } from "lucide-react";
-import { useProjects, useNotes, usePersonalInfo } from "../hooks/useSupabaseData";
+import { useProjects, usePublications, usePersonalInfo } from "../hooks/useSupabaseData";
 
 const sectionCommands = [
   { id: "hero", label: "Home", icon: Hash, section: "hero", type: "section" },
@@ -20,7 +20,7 @@ const sectionCommands = [
   { id: "about", label: "About Shah Md Al Junaid", icon: User, section: "about", type: "section" },
   { id: "skills", label: "Skills & Technical Stack", icon: Hash, section: "skills", type: "section" },
   { id: "resume", label: "Experience & Resume", icon: Briefcase, section: "resume", type: "section" },
-  { id: "notes", label: "Handnotes & Cheat Sheets", icon: BookOpen, section: "notes", type: "section" },
+  { id: "publications", label: "Publications & Research Papers", icon: BookOpen, section: "publications", type: "section" },
   { id: "contact", label: "Get In Touch", icon: Mail, section: "contact", type: "section" },
 ];
 
@@ -41,7 +41,7 @@ export default function CommandPalette() {
   const listRef = useRef(null);
 
   const { projects } = useProjects();
-  const { notes } = useNotes();
+  const { publications } = usePublications();
   const { data: personal } = usePersonalInfo();
 
   // Check if query matches Junaid / Mugdho / Author search terms
@@ -64,17 +64,18 @@ export default function CommandPalette() {
       url: p.liveUrl || p.githubUrl,
     }));
 
-    const noteCommands = (notes || []).map((n) => ({
-      id: `note-${n.id}`,
-      label: n.title,
-      description: n.category,
+    const publicationCommands = (publications || []).map((pub) => ({
+      id: `publication-${pub.id}`,
+      label: pub.title,
+      description: `${pub.type} • ${pub.venue}`,
       icon: BookOpen,
-      type: "note",
-      action: () => scrollToSection("notes"),
+      type: "publication",
+      action: () => scrollToSection("publications"),
+      url: pub.url,
     }));
 
-    return [...sectionCommands, ...projectCommands, ...noteCommands];
-  }, [projects, notes]);
+    return [...sectionCommands, ...projectCommands, ...publicationCommands];
+  }, [projects, publications]);
 
   // Filter commands based on query
   const filtered = useMemo(() => {
@@ -155,7 +156,7 @@ export default function CommandPalette() {
   const groupedResults = useMemo(() => {
     const groups = {};
     filtered.forEach((cmd) => {
-      const group = cmd.type === "section" ? "Navigation" : cmd.type === "project" ? "Projects" : "Notes";
+      const group = cmd.type === "section" ? "Navigation" : cmd.type === "project" ? "Projects" : "Publications";
       if (!groups[group]) groups[group] = [];
       groups[group].push(cmd);
     });

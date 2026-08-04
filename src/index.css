@@ -40,6 +40,34 @@
   --color-gray-900-val: #111827;
   --color-gray-950-val: #030712;
   --color-white-val: #ffffff;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #6366f1 0%, #38bdf8 50%, #818cf8 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #4f46e5 0%, #0284c7 50%, #6366f1 100%);
+  --theme-scroll-track: rgba(15, 23, 42, 0.7);
+  --theme-scroll-shadow: rgba(99, 102, 241, 0.6);
+  --theme-scroll-border: rgba(99, 102, 241, 0.3);
+}
+
+:root.theme-bmw {
+  --color-indigo-50-val: #e0f2fe;
+  --color-indigo-100-val: #bae6fd;
+  --color-indigo-200-val: #7dd3fc;
+  --color-indigo-400-val: #38bdf8;
+  --color-indigo-500-val: #0099ff;
+  --color-indigo-600-val: #003399;
+  --color-indigo-700-val: #ff0000;
+  --color-violet-500-val: #003399;
+  --color-purple-500-val: #ff0000;
+  --color-gray-50-val: #f8fafc;
+  --color-gray-900-val: #090d16;
+  --color-gray-950-val: #040508;
+  --color-white-val: #ffffff;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #0099ff 0%, #003399 50%, #ff0000 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #38bdf8 0%, #002b80 50%, #cc0000 100%);
+  --theme-scroll-track: rgba(4, 5, 8, 0.8);
+  --theme-scroll-shadow: rgba(0, 153, 255, 0.6);
+  --theme-scroll-border: rgba(255, 0, 0, 0.4);
 }
 
 :root.theme-emerald {
@@ -56,6 +84,12 @@
   --color-gray-900-val: #062016;
   --color-gray-950-val: #020f0a;
   --color-white-val: #ffffff;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #10b981 0%, #34d399 50%, #059669 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #059669 0%, #6ee7b7 50%, #047857 100%);
+  --theme-scroll-track: rgba(6, 32, 22, 0.7);
+  --theme-scroll-shadow: rgba(16, 185, 129, 0.6);
+  --theme-scroll-border: rgba(16, 185, 129, 0.3);
 }
 
 :root.theme-sakura {
@@ -72,6 +106,12 @@
   --color-gray-900-val: #1e0b11;
   --color-gray-950-val: #0f0307;
   --color-white-val: #ffffff;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #f43f5e 0%, #f472b6 50%, #ec4899 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #e11d48 0%, #fb7185 50%, #d946ef 100%);
+  --theme-scroll-track: rgba(30, 11, 17, 0.7);
+  --theme-scroll-shadow: rgba(244, 63, 94, 0.6);
+  --theme-scroll-border: rgba(244, 63, 94, 0.3);
 }
 
 :root.theme-warm {
@@ -88,6 +128,12 @@
   --color-gray-900-val: #1f1610;
   --color-gray-950-val: #140e0a;
   --color-white-val: #fffcf9;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #f97316 0%, #f59e0b 50%, #ef4444 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #ea580c 0%, #fde68a 50%, #b45309 100%);
+  --theme-scroll-track: rgba(31, 22, 16, 0.7);
+  --theme-scroll-shadow: rgba(249, 115, 22, 0.6);
+  --theme-scroll-border: rgba(249, 115, 22, 0.3);
 }
 
 :root.theme-cyber {
@@ -104,6 +150,12 @@
   --color-gray-900-val: #0a0b10;
   --color-gray-950-val: #030408;
   --color-white-val: #ffffff;
+
+  --theme-scroll-thumb: linear-gradient(180deg, #06b6d4 0%, #d946ef 50%, #a855f7 100%);
+  --theme-scroll-hover: linear-gradient(180deg, #0891b2 0%, #f43f5e 50%, #7e22ce 100%);
+  --theme-scroll-track: rgba(10, 11, 16, 0.7);
+  --theme-scroll-shadow: rgba(6, 182, 212, 0.6);
+  --theme-scroll-border: rgba(6, 182, 212, 0.3);
 }
 
 /* ===== Base Styles ===== */
@@ -118,37 +170,60 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ===== Strip ALL OS Default Cursors ===== */
+@media (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none !important;
+  }
+}
+
 /* Selection color */
 ::selection {
-  background-color: rgba(99, 102, 241, 0.2);
+  background-color: rgba(99, 102, 241, 0.25);
   color: inherit;
 }
 
-/* ===== Custom Scrollbar ===== */
+/* ===== Ultra-Premium Theme-Matched Scrollbar ===== */
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: var(--theme-scroll-track);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c4c4c4;
-  border-radius: 999px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: #333;
+  background: var(--theme-scroll-thumb);
+  border-radius: 9999px;
+  border: 2.5px solid transparent;
+  background-clip: content-box;
+  box-shadow: 0 0 12px var(--theme-scroll-shadow), inset 0 0 4px rgba(255, 255, 255, 0.4);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #999;
+  background: var(--theme-scroll-hover);
+  background-clip: content-box;
+  box-shadow: 0 0 20px var(--theme-scroll-shadow), inset 0 0 6px rgba(255, 255, 255, 0.6);
 }
 
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+::-webkit-scrollbar-thumb:active {
+  background-clip: padding-box;
+  border: 1px solid var(--theme-scroll-border);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-indigo-500-val) var(--theme-scroll-track);
 }
 
 /* ===== Animations ===== */
@@ -170,7 +245,6 @@ body {
 
 /* ===== Utility Classes ===== */
 
-/* Line clamp for project descriptions */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -185,12 +259,10 @@ body {
   overflow: hidden;
 }
 
-/* Font heading utility */
 .font-heading {
   font-family: "Space Grotesk", sans-serif;
 }
 
-/* Glassmorphism */
 .glass {
   background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(20px);
@@ -201,16 +273,12 @@ body {
   background: rgba(0, 0, 0, 0.5);
 }
 
-/* ===== Accessibility: Keyboard Focus Rings ===== */
-
-/* Visible focus ring for keyboard navigation (not shown on mouse click) */
 *:focus-visible {
-  outline: 2px solid #6366f1;
+  outline: 2px solid var(--color-indigo-500-val);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Remove default outline — we're using focus-visible instead */
 *:focus:not(:focus-visible) {
   outline: none;
 }

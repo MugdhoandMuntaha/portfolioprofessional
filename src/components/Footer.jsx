@@ -1,20 +1,23 @@
 import { motion } from "framer-motion";
-import { Heart, ArrowUp } from "lucide-react";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "./ui/Icons";
+import { Heart, ArrowUp, Flame, Sparkles, Snowflake, Leaf, Zap } from "lucide-react";
+import { GithubIcon, LinkedinIcon, TwitterIcon, WhatsappIcon } from "./ui/Icons";
 import { usePersonalInfo } from "../hooks/useSupabaseData";
+import { useTheme } from "../hooks/useTheme";
 import Logo from "./ui/Logo";
+import FireCanvas from "./ui/FireCanvas";
 
 const footerLinks = [
   { label: "Projects", id: "projects" },
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
+  { label: "Publications", id: "publications" },
   { label: "Resume", id: "resume" },
-  { label: "Notes", id: "notes" },
   { label: "Contact", id: "contact" },
 ];
 
 export default function Footer() {
   const { data: personal, loading } = usePersonalInfo();
+  const { theme } = useTheme();
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -37,16 +40,51 @@ export default function Footer() {
     { icon: GithubIcon, url: personal?.social?.github || "#", label: "GitHub" },
     { icon: LinkedinIcon, url: personal?.social?.linkedin || "#", label: "LinkedIn" },
     { icon: TwitterIcon, url: personal?.social?.twitter || "#", label: "Twitter" },
+    { icon: WhatsappIcon, url: "https://wa.me/8801700000000", label: "WhatsApp" },
   ];
 
-  return (
-    <footer className="relative bg-gray-50 dark:bg-gray-900/80 border-t border-gray-200 dark:border-white/5">
-      {/* Gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-indigo-500/50 to-transparent" />
+  // Theme-aware styles
+  let themeBorder = "from-amber-500 via-orange-500 to-red-600 shadow-[0_0_25px_#f97316]";
+  let themeTextColor = "text-amber-400";
+  let ThemeIcon = Flame;
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  if (theme === "sakura") {
+    themeBorder = "from-rose-400 via-pink-500 to-rose-600 shadow-[0_0_25px_#f43f5e]";
+    themeTextColor = "text-rose-400";
+    ThemeIcon = Sparkles;
+  } else if (theme === "indigo") {
+    themeBorder = "from-sky-400 via-indigo-500 to-blue-600 shadow-[0_0_25px_#38bdf8]";
+    themeTextColor = "text-sky-400";
+    ThemeIcon = Snowflake;
+  } else if (theme === "emerald") {
+    themeBorder = "from-emerald-400 via-teal-500 to-green-600 shadow-[0_0_25px_#10b981]";
+    themeTextColor = "text-emerald-400";
+    ThemeIcon = Leaf;
+  } else if (theme === "cyber") {
+    themeBorder = "from-cyan-400 via-fuchsia-500 to-purple-600 shadow-[0_0_25px_#06b6d4]";
+    themeTextColor = "text-cyan-400";
+    ThemeIcon = Zap;
+  }
+
+  return (
+    <footer className="relative bg-black text-white overflow-hidden pt-16 pb-12 border-t border-white/10">
+      
+      {/* 1. Dynamic Theme Canvas Background */}
+      <div className="absolute inset-0 z-0 opacity-80 pointer-events-none overflow-hidden">
+        <FireCanvas />
+      </div>
+
+      {/* 2. Top Theme Glow Bar */}
+      <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${themeBorder}`} />
+
+      {/* 3. Dark Overlay Tint for Readable Text */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/40 z-10 pointer-events-none" />
+
+      {/* Main Footer Content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
         <div className="grid md:grid-cols-3 gap-8 items-start">
-          {/* Brand */}
+          
+          {/* Brand & Tagline */}
           <div>
             <button
               onClick={() => scrollTo("hero")}
@@ -55,22 +93,23 @@ export default function Footer() {
             >
               <Logo className="h-10 md:h-11 w-auto" />
             </button>
-            <p className="text-sm text-gray-500 dark:text-gray-400 max-w-xs">
+            <p className="text-sm text-gray-300 max-w-xs leading-relaxed drop-shadow-md">
               {tagline}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-              Quick Links
+            <h4 className={`text-xs font-bold uppercase tracking-wider ${themeTextColor} mb-4 flex items-center gap-1.5 drop-shadow-md`}>
+              <ThemeIcon size={15} className="animate-pulse" />
+              Quick Navigation
             </h4>
-            <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <div className="flex flex-wrap gap-x-6 gap-y-2.5">
               {footerLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className="text-sm text-gray-500 dark:text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors"
+                  className="text-sm text-gray-200 hover:text-white transition-colors font-medium cursor-pointer drop-shadow-sm"
                 >
                   {link.label}
                 </button>
@@ -78,10 +117,10 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Social */}
+          {/* Social Profiles */}
           <div className="md:text-right">
-            <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-4">
-              Connect
+            <h4 className={`text-xs font-bold uppercase tracking-wider ${themeTextColor} mb-4 drop-shadow-md`}>
+              Connect With Me
             </h4>
             <div className="flex md:justify-end gap-3">
               {socialIcons.map((social) => {
@@ -94,7 +133,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.1, y: -2 }}
                     whileTap={{ scale: 0.95 }}
-                    className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:text-indigo-500 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-colors"
+                    className="p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/20 text-gray-200 hover:text-white shadow-lg transition-all cursor-pointer"
                     aria-label={social.label}
                   >
                     <Icon size={18} />
@@ -103,22 +142,24 @@ export default function Footer() {
               })}
             </div>
           </div>
+
         </div>
 
-        {/* Bottom bar */}
-        <div className="mt-10 pt-6 border-t border-gray-200 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-gray-400 dark:text-gray-500 flex items-center gap-1">
+        {/* Bottom Bar */}
+        <div className="mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs text-gray-300 flex items-center gap-1.5 drop-shadow-sm">
             © {new Date().getFullYear()} {name}. Built with{" "}
-            <Heart size={14} className="text-red-400 fill-red-400 inline" /> and React.
+            <Heart size={14} className="text-red-500 fill-red-500 inline animate-pulse" /> and React.
           </p>
 
           <motion.button
             onClick={scrollToTop}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 text-sm text-gray-400 hover:text-indigo-500 transition-colors"
+            className={`flex items-center gap-2 text-xs font-bold ${themeTextColor} hover:text-white transition-colors px-4 py-2 rounded-full bg-black/70 backdrop-blur-md border border-white/20 shadow-lg cursor-pointer`}
           >
-            Back to top
+            <ThemeIcon size={14} className="animate-bounce" />
+            <span>Back to top</span>
             <ArrowUp size={14} />
           </motion.button>
         </div>

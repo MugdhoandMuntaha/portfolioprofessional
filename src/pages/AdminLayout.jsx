@@ -21,7 +21,7 @@ const menuItems = [
   { path: "/admin/projects", label: "Projects", icon: FolderKanban },
   { path: "/admin/skills", label: "Skills & Category", icon: Sliders },
   { path: "/admin/experiences", label: "Experiences", icon: Briefcase },
-  { path: "/admin/notes", label: "Study Notes", icon: BookOpen },
+  { path: "/admin/publications", label: "Publications & Books", icon: BookOpen },
   { path: "/admin/vid", label: "ID Card Manager", icon: CreditCard },
   { path: "/admin/messages", label: "Contact Messages", icon: Mail },
 ];

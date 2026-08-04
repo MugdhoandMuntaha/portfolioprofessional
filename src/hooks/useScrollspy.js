@@ -1,35 +1,34 @@
 import { useState, useEffect } from "react";
 
-const sectionIds = ["hero", "about", "skills", "projects", "resume", "contact"];
+const sectionIds = ["hero", "projects", "about", "skills", "publications", "github", "resume", "contact"];
 
 export function useScrollspy() {
   const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
-    const observers = [];
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 220; // Active section activation threshold
 
-    sectionIds.forEach((id) => {
-      const element = document.getElementById(id);
-      if (!element) return;
+      let currentSection = "hero";
 
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            setActiveSection(id);
+      for (const id of sectionIds) {
+        const element = document.getElementById(id);
+        if (element) {
+          const top = element.offsetTop;
+          if (scrollPosition >= top) {
+            currentSection = id;
           }
-        },
-        {
-          rootMargin: "-20% 0px -60% 0px",
-          threshold: 0,
         }
-      );
+      }
 
-      observer.observe(element);
-      observers.push(observer);
-    });
+      setActiveSection(currentSection);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // Run initial position check
 
     return () => {
-      observers.forEach((observer) => observer.disconnect());
+      window.removeEventListener("scroll", handleScroll);
     };
   }, []);
 

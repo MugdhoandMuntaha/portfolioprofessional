@@ -12,8 +12,11 @@ import Guestbook from "./components/Guestbook";
 import Footer from "./components/Footer";
 import NotFound from "./components/NotFound";
 import CommandPalette from "./components/CommandPalette";
+import FlameCursor from "./components/ui/FlameCursor";
+import AudioPlayer from "./components/ui/AudioPlayer";
+import ThemeIntroLoader from "./components/ui/ThemeIntroLoader";
 import { useDarkMode } from "./hooks/useDarkMode";
-import { useTheme } from "./hooks/useTheme";
+import { ThemeProvider } from "./hooks/useTheme";
 
 // Admin pages
 import AdminLogin from "./pages/AdminLogin";
@@ -23,8 +26,8 @@ import ProjectsManager from "./pages/admin/ProjectsManager";
 import SkillsManager from "./pages/admin/SkillsManager";
 import ExperiencesManager from "./pages/admin/ExperiencesManager";
 import MessagesViewer from "./pages/admin/MessagesViewer";
-import Notes from "./components/Notes";
-import NotesManager from "./pages/admin/NotesManager";
+import Publications from "./components/Publications";
+import PublicationsManager from "./pages/admin/PublicationsManager";
 import AIChatbot from "./components/AIChatbot";
 import VIDManager from "./pages/admin/VIDManager";
 
@@ -46,9 +49,9 @@ function Portfolio({ isDark, toggle }) {
         <About />
         <Skills />
         <GitHubStats />
+        <Publications />
         <Resume />
         <Testimonials />
-        <Notes />
         <Contact />
         <Guestbook />
       </main>
@@ -56,37 +59,41 @@ function Portfolio({ isDark, toggle }) {
       <Footer />
       <AIChatbot />
       <CommandPalette />
+      <FlameCursor />
+      <AudioPlayer />
+      <ThemeIntroLoader />
     </div>
   );
 }
 
 export default function App() {
   const { isDark, toggle } = useDarkMode();
-  useTheme();
 
   return (
-    <Routes>
-      {/* Portfolio Main Page */}
-      <Route path="/" element={<Portfolio isDark={isDark} toggle={toggle} />} />
+    <ThemeProvider>
+      <Routes>
+        {/* Portfolio Main Page */}
+        <Route path="/" element={<Portfolio isDark={isDark} toggle={toggle} />} />
 
-      {/* Admin Login */}
-      <Route path="/admin/login" element={<AdminLogin />} />
+        {/* Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
 
-      {/* Admin Panel (Nested & Protected) */}
-      <Route path="/admin" element={<AdminLayout />}>
-        {/* Default route redirects to personal info */}
-        <Route index element={<Navigate to="/admin/personal" replace />} />
-        <Route path="personal" element={<PersonalInfoEditor />} />
-        <Route path="projects" element={<ProjectsManager />} />
-        <Route path="skills" element={<SkillsManager />} />
-        <Route path="experiences" element={<ExperiencesManager />} />
-        <Route path="messages" element={<MessagesViewer />} />
-        <Route path="notes" element={<NotesManager />} />
-        <Route path="vid" element={<VIDManager />} />
-      </Route>
+        {/* Admin Panel (Nested & Protected) */}
+        <Route path="/admin" element={<AdminLayout />}>
+          {/* Default route redirects to personal info */}
+          <Route index element={<Navigate to="/admin/personal" replace />} />
+          <Route path="personal" element={<PersonalInfoEditor />} />
+          <Route path="projects" element={<ProjectsManager />} />
+          <Route path="skills" element={<SkillsManager />} />
+          <Route path="experiences" element={<ExperiencesManager />} />
+          <Route path="messages" element={<MessagesViewer />} />
+          <Route path="publications" element={<PublicationsManager />} />
+          <Route path="vid" element={<VIDManager />} />
+        </Route>
 
-      {/* 404 page */}
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+        {/* 404 page */}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </ThemeProvider>
   );
 }

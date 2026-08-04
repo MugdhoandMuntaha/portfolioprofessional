@@ -5,7 +5,7 @@ import {
   fetchSkillCategories,
   fetchProjects,
   fetchExperiences,
-  fetchNotes,
+  fetchPublications,
   fetchActiveVirtualIdCard,
   fetchVirtualIdCards,
 } from "../utils/supabaseClient";
@@ -131,17 +131,29 @@ export function useExperiences() {
   return useSupabaseFetch(fetchExperiences, []);
 }
 
-export function useNotes() {
-  const result = useSupabaseFetch(fetchNotes, []);
+export function usePublications() {
+  const result = useSupabaseFetch(fetchPublications, []);
   return {
     ...result,
-    notes: (result.data || []).map((n) => ({
-      id: n.id,
-      title: n.title,
-      category: n.category,
-      content: n.content,
-      videoUrl: n.video_url,
-      createdAt: n.created_at,
+    publications: (result.data || []).map((p) => ({
+      id: p.id,
+      title: p.title,
+      type: p.type,
+      category: p.category,
+      authors: p.authors,
+      venue: p.venue,
+      publisher: p.publisher,
+      year: p.year,
+      doi: p.doi,
+      isbn: p.isbn,
+      url: p.url,
+      pdfUrl: p.pdf_url,
+      citations: p.citations || 0,
+      isPeerReviewed: p.is_peer_reviewed ?? true,
+      isOpenAccess: p.is_open_access ?? true,
+      abstract: p.abstract,
+      keyContributions: p.key_contributions || "",
+      createdAt: p.created_at,
     })),
   };
 }
