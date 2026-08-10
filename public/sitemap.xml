@@ -3,12 +3,13 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://junaid.dev/</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2026-08-10</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://junaid.dev/favicon.svg</image:loc>
-      <image:title>Shah Md Al Junaid (Mugdho) Logo</image:title>
+      <image:loc>https://junaid.dev/images/junaid.png</image:loc>
+      <image:title>Shah Md Al Junaid (Mugdho) Profile Photo</image:title>
+      <image:caption>Official portrait photograph of Shah Md Al Junaid (Mugdho) - Full Stack Developer &amp; AI Engineer</image:caption>
     </image:image>
   </url>
 </urlset>
