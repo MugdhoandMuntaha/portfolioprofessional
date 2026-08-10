@@ -214,6 +214,19 @@ export default function AIChatbot() {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isLoading]);
 
+  useEffect(() => {
+    const handleOpenAiChatbot = (e) => {
+      setIsOpen(true);
+      if (e.detail?.prompt) {
+        setTimeout(() => {
+          handleSendMessage(e.detail.prompt);
+        }, 300);
+      }
+    };
+    window.addEventListener("open-ai-chatbot", handleOpenAiChatbot);
+    return () => window.removeEventListener("open-ai-chatbot", handleOpenAiChatbot);
+  }, [apiKeyMissing, messages]);
+
   const compileSystemPrompt = () => {
     const name = personal?.full_name || "Shah Md Al Junaid";
     const role = personal?.role_title || "Full Stack Developer & AI Engineer";

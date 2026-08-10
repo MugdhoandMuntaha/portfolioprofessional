@@ -310,13 +310,13 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className={isMadMode ? "mt-4 flex justify-center" : "absolute bottom-8 left-1/2 -translate-x-1/2"}
+          className="mt-8 sm:mt-12 flex justify-center"
         >
           <motion.button
             onClick={() => scrollTo("about")}
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="p-2 rounded-full text-gray-400 hover:text-indigo-500 transition-colors"
+            className="p-2 rounded-full text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-pointer"
             aria-label="Scroll to about section"
           >
             <ArrowDown size={24} />

@@ -35,6 +35,9 @@ import PublicationsManager from "./pages/admin/PublicationsManager";
 import AIChatbot from "./components/AIChatbot";
 import VIDManager from "./pages/admin/VIDManager";
 
+import FuturisticContextMenu from "./components/ui/FuturisticContextMenu";
+import CSEIntroLoader from "./components/ui/CSEIntroLoader";
+
 function Portfolio({ isDark, toggle }) {
   return (
     <div className="min-h-screen flex flex-col justify-between bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
@@ -66,8 +69,10 @@ function Portfolio({ isDark, toggle }) {
       <CommandPalette />
       <FlameCursor />
       <AudioPlayer />
+      <CSEIntroLoader />
       <ThemeIntroLoader />
       <MadModeOverlay />
+      <FuturisticContextMenu />
     </div>
   );
 }
