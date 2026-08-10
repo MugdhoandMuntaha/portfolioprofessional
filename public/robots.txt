@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://junaid.dev/sitemap.xml
+Sitemap: https://junaidxyz.tech/sitemap.xml
 
 # Disallow admin panel from indexing
 Disallow: /admin/
