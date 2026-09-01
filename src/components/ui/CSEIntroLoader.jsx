@@ -211,6 +211,10 @@ const cseCourses = [
 export default function CSEIntroLoader({ forceRun = false, onComplete }) {
   const [show, setShow] = useState(() => {
     if (typeof window === "undefined") return false;
+    // Automatically bypass intro loader for search engine crawlers (Googlebot, Bingbot, Lighthouse)
+    if (typeof navigator !== "undefined" && /bot|googlebot|crawler|spider|robot|crawling|lighthouse/i.test(navigator.userAgent)) {
+      return false;
+    }
     if (forceRun) return true;
     return !sessionStorage.getItem("cse-course-intro-seen");
   });

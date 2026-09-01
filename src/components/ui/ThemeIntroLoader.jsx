@@ -8,6 +8,10 @@ export default function ThemeIntroLoader() {
   const [activeTheme, setActiveTheme] = useState(theme);
   const [show, setShow] = useState(() => {
     if (typeof window === "undefined") return false;
+    // Automatically bypass intro loader for search engine crawlers (Googlebot, Bingbot, Lighthouse)
+    if (typeof navigator !== "undefined" && /bot|googlebot|crawler|spider|robot|crawling|lighthouse/i.test(navigator.userAgent)) {
+      return false;
+    }
     return !sessionStorage.getItem("theme-intro-seen");
   });
 

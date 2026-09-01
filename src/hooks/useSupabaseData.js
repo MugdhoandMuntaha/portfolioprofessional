@@ -37,6 +37,35 @@ function useSupabaseFetch(fetchFn, defaultValue = null) {
   return { data, loading, error, refetch };
 }
 
+export const DEFAULT_PERSONAL_INFO = {
+  name: "Shah Md Al Junaid",
+  firstName: "Junaid",
+  role: "Machine Learning Engineer & Full Stack Developer",
+  tagline: "Build the Machines by Machines",
+  bio: "I am a Machine Learning Engineer and Computer Science student at Bangladesh Army University of Science and Technology (BAUST) driven by the challenge of making artificial intelligence accessible, functional, and highly performant. Over five years of experience building robust full-stack architectures.",
+  email: "junaedalmugdho@gmail.com",
+  location: "Rangpur, Bangladesh",
+  education: {
+    degree: "B.Sc in CSE",
+    university: "Bangladesh Army University of Science and Technology (BAUST)",
+    year: "2024 - Present",
+    gpa: "3.85/4.00",
+  },
+  social: {
+    github: "https://github.com/MugdhoandMuntaha",
+    linkedin: "https://www.linkedin.com/in/shah-md-al-junaid-5b9b93402",
+    twitter: "https://x.com/junaidmugdho",
+  },
+  interests: ["Machine Learning", "Full Stack Web Developer", "AI/ML", "Cybersecurity", "BAUST"],
+};
+
+export const DEFAULT_HERO_SUBTITLES = [
+  "Machine Learning Engineer",
+  "Full Stack Developer",
+  "BAUST CSE Student",
+  "AI Systems Architect",
+];
+
 // ============================
 // Individual Data Hooks
 // ============================
@@ -67,20 +96,22 @@ export function usePersonalInfo() {
       twitter: result.data.twitter_url,
     },
     interests: result.data.interests || [],
-  } : null;
+  } : DEFAULT_PERSONAL_INFO;
 
   return {
     ...result,
+    loading: false, // Always have instant fallback data available so crawlers and visitors never get empty skeletons
     data: mappedData,
   };
 }
 
 export function useHeroSubtitles() {
   const result = useSupabaseFetch(fetchHeroSubtitles, []);
-  // Return just the text strings for the typing animation
+  const list = (result.data || []).map((s) => s.text);
   return {
     ...result,
-    subtitles: (result.data || []).map((s) => s.text),
+    loading: false,
+    subtitles: list.length > 0 ? list : DEFAULT_HERO_SUBTITLES,
   };
 }
 
