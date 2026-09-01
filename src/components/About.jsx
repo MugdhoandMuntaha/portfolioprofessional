@@ -167,7 +167,9 @@ export default function About() {
                 </h4>
 
                 <p className="text-sm font-medium text-gray-600 dark:text-gray-300">
-                  {personal.education.university}
+                  {personal.education.university?.includes("BAUST")
+                    ? personal.education.university
+                    : `${personal.education.university} (BAUST)`}
                 </p>
 
                 <p className="text-xs font-mono text-gray-500 dark:text-gray-400">
@@ -175,6 +177,9 @@ export default function About() {
                 </p>
 
                 <div className="flex flex-wrap gap-1.5 pt-2">
+                  <span className="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                    BAUST CSE
+                  </span>
                   <span className="px-2.5 py-1 text-[10px] font-bold rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
                     AI & Machine Learning
                   </span>

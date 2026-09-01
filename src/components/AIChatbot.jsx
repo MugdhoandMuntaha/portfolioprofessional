@@ -240,6 +240,7 @@ Your primary role is to answer questions from recruiters, clients, and visitors 
 Key Information about ${name} / Mugdho:
 - Full Name: ${name} (Shah Md Al Junaid)
 - Also Known As / Nickname: Mugdho
+- University / Alma Mater: Bangladesh Army University of Science and Technology (BAUST), Saidpur — B.Sc. in Computer Science and Engineering (CSE)
 - Current Role: ${role}
 - Location: ${location}
 - Contact Email: ${email}

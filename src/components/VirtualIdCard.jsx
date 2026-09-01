@@ -372,7 +372,9 @@ export default function VirtualIdCard({ isOpen, onClose, isDark }) {
                             {personal.education?.degree}
                           </p>
                           <p className="opacity-70 text-[10px]">
-                            {personal.education?.university} • {personal.education?.year}
+                            {personal.education?.university?.includes("BAUST")
+                              ? personal.education?.university
+                              : `${personal.education?.university || "BAUST"} (BAUST)`} • {personal.education?.year}
                           </p>
                         </div>
                       </div>
