@@ -188,7 +188,7 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="Hero introduction"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950 pt-28 sm:pt-32 pb-16"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950 pt-20 sm:pt-28 pb-16"
     >
       {/* BMW M5 Cinematic Full-Bleed Background Image */}
       {theme === "bmw" && (
@@ -214,22 +214,36 @@ export default function Hero() {
           <SectionSkeleton type="hero" />
         ) : (
           <>
+            {/* Primary Portrait Photo for User Identity & Google Snippet Indexing */}
+            <motion.div
+              initial={false}
+              animate={{ scale: 1, opacity: 1 }}
+              className="relative mx-auto mb-5 w-28 h-28 sm:w-32 sm:h-32 group"
+            >
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-pink-500 blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+              <img
+                src="/images/junaid.png"
+                alt="Shah Md Al Junaid (Mugdho)"
+                width="128"
+                height="128"
+                className="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-gray-900 shadow-2xl transition-transform duration-300 group-hover:scale-105"
+              />
+            </motion.div>
+
             {/* Header Pill */}
             {isMadMode ? (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="mb-8 flex justify-center"
+                className="mb-6 flex justify-center"
               >
                 <CIBuildStatusBadge />
               </motion.div>
             ) : theme === "bmw" ? (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/40 text-cyan-400 text-sm font-medium mb-8 shadow-[0_0_20px_rgba(0,153,255,0.4)]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/40 text-cyan-400 text-sm font-medium mb-6 shadow-[0_0_20px_rgba(0,153,255,0.4)]"
               >
                 <div className="flex gap-1">
                   <span className="w-2 h-4 bg-[#0099ff] -skew-x-[20deg] rounded-xs" />
@@ -242,52 +256,32 @@ export default function Hero() {
               </motion.div>
             ) : (
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-medium mb-8"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-medium mb-6"
               >
                 <Sparkles size={14} />
-                Available for opportunities
+                Available for opportunities • BAUST CSE
               </motion.div>
             )}
 
-            {/* Primary Portrait Photo for User Identity & Google Snippet Indexing */}
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
-              className="relative mx-auto mb-6 w-28 h-28 sm:w-32 sm:h-32 group"
-            >
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-pink-500 blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
-              <img
-                src="/images/junaid.png"
-                alt="Shah Md Al Junaid (Mugdho)"
-                width="128"
-                height="128"
-                className="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-gray-900 shadow-2xl transition-transform duration-300 group-hover:scale-105"
-              />
-            </motion.div>
-
             <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.3 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-6 tracking-tight drop-shadow-lg"
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-5 tracking-tight drop-shadow-lg"
             >
               Hi, I'm{" "}
               <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 bg-clip-text text-transparent">
-                {personal?.name || "Developer"}
+                {personal?.name || "Shah Md Al Junaid"}
               </span>
             </motion.h1>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.5 }}
               className="text-xl sm:text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-4 h-10 flex items-center justify-center font-heading drop-shadow-md"
             >
-              <span>{typedText}</span>
+              <span>{typedText || "Machine Learning Engineer"}</span>
               <span className="ml-0.5 w-[3px] h-8 bg-indigo-500 animate-[blink_1s_infinite]" />
             </motion.div>
 
