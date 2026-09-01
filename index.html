@@ -23,8 +23,13 @@
     <meta property="og:site_name" content="Shah Md Al Junaid (Mugdho)" />
     <meta property="og:title" content="Shah Md Al Junaid (Mugdho) — Full Stack Developer & AI Engineer" />
     <meta property="og:description" content="Official portfolio of Shah Md Al Junaid (Mugdho). Explore web applications, flagship projects, technical skills, and case studies." />
-    <meta property="og:url" content="https://junaidxyz.tech" />
+    <meta property="og:url" content="https://junaidxyz.tech/" />
     <meta property="og:image" content="https://junaidxyz.tech/images/junaid.png" />
+    <meta property="og:image:secure_url" content="https://junaidxyz.tech/images/junaid.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Shah Md Al Junaid (Mugdho) — Full Stack Developer & AI Engineer Portfolio" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter Card Meta -->
@@ -32,9 +37,13 @@
     <meta name="twitter:title" content="Shah Md Al Junaid (Mugdho) — Full Stack Developer" />
     <meta name="twitter:description" content="Official portfolio of Shah Md Al Junaid (Mugdho). Explore projects, case studies, and technical expertise." />
     <meta name="twitter:image" content="https://junaidxyz.tech/images/junaid.png" />
+    <meta name="twitter:image:alt" content="Shah Md Al Junaid (Mugdho) Portfolio" />
+    <meta name="twitter:creator" content="@MugdhoandMuntaha" />
+    <meta name="twitter:site" content="@MugdhoandMuntaha" />
 
     <!-- Theme Color -->
     <meta name="theme-color" content="#6366f1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#030712" />
 
     <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,7 +53,7 @@
     <!-- Analytics (Plausible — privacy-friendly, no cookies) -->
     <script defer data-domain="junaidxyz.tech" src="https://plausible.io/js/script.js"></script>
 
-    <!-- Canonical Link -->
+    <!-- Canonical Link (Standardized with trailing slash) -->
     <link rel="canonical" href="https://junaidxyz.tech/" />
 
     <!-- Rich JSON-LD Structured Data Schema for Google Search Engine -->
@@ -52,11 +61,21 @@
     [
       {
         "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": "https://junaidxyz.tech/#profilepage",
+        "url": "https://junaidxyz.tech/",
+        "name": "Shah Md Al Junaid (Mugdho) — Portfolio Profile",
+        "mainEntity": {
+          "@id": "https://junaidxyz.tech/#person"
+        }
+      },
+      {
+        "@context": "https://schema.org",
         "@type": "Person",
         "@id": "https://junaidxyz.tech/#person",
         "name": "Shah Md Al Junaid",
         "alternateName": ["Mugdho", "Junaid", "Shah Md Al Junaid (Mugdho)", "Mugdho and Muntaha", "Al Junaid"],
-        "url": "https://junaidxyz.tech",
+        "url": "https://junaidxyz.tech/",
         "jobTitle": "Full Stack Developer & AI Engineer",
         "description": "Official software developer portfolio of Shah Md Al Junaid (Mugdho). Full Stack Developer specializing in React, Node.js, TypeScript, Next.js, and AI.",
         "image": "https://junaidxyz.tech/images/junaid.png",
@@ -74,7 +93,7 @@
         "@context": "https://schema.org",
         "@type": "WebSite",
         "@id": "https://junaidxyz.tech/#website",
-        "url": "https://junaidxyz.tech",
+        "url": "https://junaidxyz.tech/",
         "name": "Shah Md Al Junaid (Mugdho) Portfolio",
         "alternateName": ["Junaid Portfolio", "Mugdho Portfolio", "Shah Md Al Junaid"],
         "description": "Official software developer portfolio of Shah Md Al Junaid (Mugdho)",
@@ -86,7 +105,45 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Semantic Static Fallback for Search Crawlers and Non-JS Browsers (Hydrated by React on mount) -->
+      <noscript>
+        <div style="padding: 2rem; text-align: center; font-family: sans-serif; color: #333;">
+          <p>This interactive portfolio works best with JavaScript enabled.</p>
+        </div>
+      </noscript>
+      <div class="sr-only">
+        <header>
+          <h1>Shah Md Al Junaid (Mugdho) — Full Stack Developer &amp; AI Engineer</h1>
+          <p>Official portfolio of Shah Md Al Junaid (Mugdho), a Full Stack Software Engineer and AI Developer specializing in React, Node.js, TypeScript, Next.js, Python, and Machine Learning.</p>
+        </header>
+        <nav aria-label="Main Navigation">
+          <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#projects">Featured Projects</a></li>
+            <li><a href="#about">About Me</a></li>
+            <li><a href="#skills">Technical Skills</a></li>
+            <li><a href="#publications">Research Publications</a></li>
+            <li><a href="#resume">Experience &amp; Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <main>
+          <section id="ssr-about">
+            <h2>About Shah Md Al Junaid</h2>
+            <p>Computer Science &amp; Engineering graduate and software developer passionate about architecting scalable full-stack applications, deep learning computer vision pipelines, and resilient cloud systems.</p>
+          </section>
+          <section id="ssr-projects">
+            <h2>Key Projects &amp; Software Systems</h2>
+            <p>Full-stack web applications, AI/ML models, real-time microservices, and interactive tools built with modern frameworks and robust security practices.</p>
+          </section>
+          <section id="ssr-publications">
+            <h2>Academic Research &amp; Publications</h2>
+            <p>Author and co-author of peer-reviewed papers and monographs on AI/ML security, medical image segmentation, and edge cloud architectures.</p>
+          </section>
+        </main>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
