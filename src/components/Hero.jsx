@@ -252,6 +252,23 @@ export default function Hero() {
               </motion.div>
             )}
 
+            {/* Primary Portrait Photo for User Identity & Google Snippet Indexing */}
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="relative mx-auto mb-6 w-28 h-28 sm:w-32 sm:h-32 group"
+            >
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-pink-500 blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+              <img
+                src="/images/junaid.png"
+                alt="Shah Md Al Junaid (Mugdho)"
+                width="128"
+                height="128"
+                className="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-gray-900 shadow-2xl transition-transform duration-300 group-hover:scale-105"
+              />
+            </motion.div>
+
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
