@@ -34,13 +34,17 @@ import Publications from "./components/Publications";
 import PublicationsManager from "./pages/admin/PublicationsManager";
 import AIChatbot from "./components/AIChatbot";
 import VIDManager from "./pages/admin/VIDManager";
+import AppsManager from "./pages/admin/AppsManager";
+
+import AppMarketplaceSection from "./components/AppMarketplaceSection";
+import StorePage from "./pages/StorePage";
 
 import FuturisticContextMenu from "./components/ui/FuturisticContextMenu";
 import CSEIntroLoader from "./components/ui/CSEIntroLoader";
 
 function Portfolio({ isDark, toggle }) {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="custom-cursor-active min-h-screen flex flex-col justify-between bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
       <a
         href="#projects"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-500 focus:text-white focus:rounded-lg"
@@ -53,6 +57,7 @@ function Portfolio({ isDark, toggle }) {
       <main className="flex-1">
         <Hero />
         <Projects />
+        <AppMarketplaceSection />
         <About />
         <Skills />
         <GitHubStats />
@@ -88,6 +93,10 @@ export default function App() {
           {/* Portfolio Main Page */}
           <Route path="/" element={<Portfolio isDark={isDark} toggle={toggle} />} />
 
+          {/* Dedicated Play Store Route */}
+          <Route path="/store" element={<StorePage isDark={isDark} toggle={toggle} />} />
+          <Route path="/apps" element={<Navigate to="/store" replace />} />
+
           {/* Admin Login */}
           <Route path="/admin/login" element={<AdminLogin />} />
 
@@ -97,6 +106,7 @@ export default function App() {
             <Route index element={<Navigate to="/admin/personal" replace />} />
             <Route path="personal" element={<PersonalInfoEditor />} />
             <Route path="projects" element={<ProjectsManager />} />
+            <Route path="apps" element={<AppsManager />} />
             <Route path="skills" element={<SkillsManager />} />
             <Route path="experiences" element={<ExperiencesManager />} />
             <Route path="messages" element={<MessagesViewer />} />

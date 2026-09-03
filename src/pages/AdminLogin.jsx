@@ -51,7 +51,7 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 flex flex-col items-center justify-center relative overflow-hidden px-4">
+    <div className="admin-view min-h-screen bg-gray-950 flex flex-col items-center justify-center relative overflow-hidden px-4">
       {/* Decorative gradients */}
       <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-tl from-violet-500/10 via-pink-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />

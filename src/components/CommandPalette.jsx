@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Search,
@@ -11,13 +12,17 @@ import {
   Briefcase,
   Mail,
   Sparkles,
+  Play,
+  ShoppingBag,
 } from "lucide-react";
-import { useProjects, usePublications, usePersonalInfo } from "../hooks/useSupabaseData";
+import { useProjects, usePublications, usePersonalInfo, useMarketplaceApps } from "../hooks/useSupabaseData";
 import { useMadMode } from "../hooks/useMadMode";
 
 const sectionCommands = [
   { id: "mad-toggle", label: "Toggle MAD Mode (Modular Advanced Dashboard)", icon: Sparkles, section: "mad", type: "system" },
+  { id: "store-page", label: "Open Play Store / App Marketplace", icon: Play, section: "store", type: "system" },
   { id: "hero", label: "Home", icon: Hash, section: "hero", type: "section" },
+  { id: "apps", label: "Apps Marketplace Section", icon: ShoppingBag, section: "apps", type: "section" },
   { id: "projects", label: "Projects Showcase", icon: Folder, section: "projects", type: "section" },
   { id: "about", label: "About Shah Md Al Junaid", icon: User, section: "about", type: "section" },
   { id: "skills", label: "Skills & Technical Stack", icon: Hash, section: "skills", type: "section" },
@@ -45,6 +50,8 @@ export default function CommandPalette() {
   const { projects } = useProjects();
   const { publications } = usePublications();
   const { data: personal } = usePersonalInfo();
+  const { apps } = useMarketplaceApps();
+  const navigate = useNavigate();
 
   // Check if query matches Junaid / Mugdho / Author search terms
   const isPersonSearch = useMemo(() => {
@@ -56,6 +63,15 @@ export default function CommandPalette() {
 
   // Build dynamic commands from data
   const allCommands = useMemo(() => {
+    const appCommands = (apps || []).map((app) => ({
+      id: `app-${app.id}`,
+      label: `${app.title} (${app.platform})`,
+      description: `${app.category} • ★ ${app.rating} • ${app.downloads}`,
+      icon: Play,
+      type: "application",
+      action: () => navigate(`/store?app=${app.slug}`),
+    }));
+
     const projectCommands = (projects || []).map((p) => ({
       id: `project-${p.id}`,
       label: p.title,
@@ -76,8 +92,8 @@ export default function CommandPalette() {
       url: pub.url,
     }));
 
-    return [...sectionCommands, ...projectCommands, ...publicationCommands];
-  }, [projects, publications]);
+    return [...sectionCommands, ...appCommands, ...projectCommands, ...publicationCommands];
+  }, [apps, projects, publications, navigate]);
 
   // Filter commands based on query
   const filtered = useMemo(() => {
@@ -138,10 +154,18 @@ export default function CommandPalette() {
       toggleMadMode();
       return;
     }
+    if (cmd.id === "store-page") {
+      navigate("/store");
+      return;
+    }
     if (cmd.action) {
       cmd.action();
     } else if (cmd.section) {
-      scrollToSection(cmd.section);
+      if (window.location.pathname !== "/") {
+        navigate("/#" + cmd.section);
+      } else {
+        scrollToSection(cmd.section);
+      }
     }
     if (cmd.url) {
       setTimeout(() => window.open(cmd.url, "_blank"), 300);

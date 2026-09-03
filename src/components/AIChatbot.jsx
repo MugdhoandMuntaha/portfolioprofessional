@@ -253,7 +253,8 @@ Instructions for Conversation:
 4. You are also a fully capable AI assistant (similar to ChatGPT or GPT models). If the user asks general questions, requests programming/coding assistance, needs code debugging, wants formulas, recipes, or translations, you MUST answer them fully and directly rather than refusing. Maintain your polite persona as Junaid's assistant.
 5. If the user asks about contact details, provide the email address (${email}) and suggest filling out the Contact form at the bottom of the page.
 6. Format your answers clearly using Markdown syntax (headings, bold text, bullet points, and code blocks using triple backticks with language specifier).
-7. Support Banglish (Bengali language written using the English/Latin alphabet, e.g., "Kemon achen?", "apnar projects dekhaw", "ami website banate chai"). You MUST fully understand and interpret these questions and respond back in standard Bengali, natural Banglish, or English.`;
+7. Support Banglish (Bengali language written using the English/Latin alphabet, e.g., "Kemon achen?", "apnar projects dekhaw", "ami website banate chai"). You MUST fully understand and interpret these questions and respond back in standard Bengali, natural Banglish, or English.
+8. If the user asks about software applications, mobile apps, or downloads, tell them about the **Junaid Play Store / App Marketplace** (accessible at /store or the Apps section), featuring apps like DeepShield AI, BAUST Campus Connect (Android APK), NeuroVision MRI, CodePulse CLI, SmartResume AI, and OmniSync Vault.`;
   };
 
   const handleSendMessage = async (textToSend) => {

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check, Terminal } from "lucide-react";
+import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check, Terminal, Play, ShoppingBag } from "lucide-react";
 import { useScrollspy } from "../hooks/useScrollspy";
 import { useTheme, themes } from "../hooks/useTheme";
 import Logo from "./ui/Logo";
@@ -10,6 +11,7 @@ import TerminalOverlay from "./ui/TerminalOverlay";
 const navLinks = [
   { id: "hero", label: "Home" },
   { id: "projects", label: "Projects" },
+  { id: "apps", label: "Apps" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "publications", label: "Publications" },
@@ -26,6 +28,8 @@ export default function Navbar({ isDark, toggleDark }) {
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const { theme: currentTheme, setTheme } = useTheme();
   const activeSection = useScrollspy();
+  const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,6 +53,10 @@ export default function Navbar({ isDark, toggleDark }) {
 
   const scrollTo = (id) => {
     setIsOpen(false);
+    if (location.pathname !== "/") {
+      navigate("/#" + id);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) {
       const offset = 80;
@@ -148,6 +156,16 @@ export default function Navbar({ isDark, toggleDark }) {
                   ⌘K
                 </kbd>
               </button>
+
+              {/* Play Store Button */}
+              <Link
+                to="/store"
+                className="flex items-center gap-1.5 px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 hover:from-indigo-500/20 hover:to-pink-500/20 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 transition-all shadow-xs cursor-pointer font-heading"
+                title="Open Junaid Play Store"
+              >
+                <Play size={12} className="fill-indigo-500 text-indigo-500" />
+                <span className="hidden sm:inline">Store</span>
+              </Link>
 
               {/* VID Button */}
               <motion.button
@@ -316,6 +334,15 @@ export default function Navbar({ isDark, toggleDark }) {
 
               {/* Mobile Footer Actions */}
               <div className="space-y-3 pt-6 border-t border-gray-100 dark:border-white/5">
+                <Link
+                  to="/store"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm shadow-md cursor-pointer hover:bg-indigo-700 transition-all font-heading"
+                >
+                  <Play size={15} className="fill-white" />
+                  Junaid Play Store (Apps)
+                </Link>
+
                 <button
                   onClick={() => {
                     setIsOpen(false);

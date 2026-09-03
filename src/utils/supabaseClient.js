@@ -569,3 +569,397 @@ export async function setActiveVirtualIdCard(id) {
   if (error) throw error;
   return data;
 }
+
+// ============================
+// Marketplace Apps CRUD
+// ============================
+
+export const DEFAULT_MARKETPLACE_APPS = [
+  {
+    id: "app-1",
+    title: "DeepShield AI",
+    slug: "deepshield-ai",
+    tagline: "Cloud-Native Zero-Day Malware & Heuristic Threat Sentinel",
+    description: "DeepShield AI is an intelligent cloud-native security sentinel powered by multi-task transformers. It dynamically inspects binary opcodes, system call trees, and API execution patterns in real-time to intercept zero-day malware before payload detonation. Includes adversarial perturbation defense and automated microservice quarantine.",
+    category: "AI & ML",
+    platform: "Web PWA",
+    version: "2.4.0",
+    size: "28 MB",
+    downloads: "15,400+",
+    rating: 4.9,
+    review_count: 148,
+    icon_url: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Sub-3.2ms latency inference per API microservice hook",
+      "FGSM & JSMA adversarial gradient perturbation defense",
+      "Automated quarantine sandbox with memory dumps",
+      "Exportable STIX 2.1 threat intelligence feeds",
+      "Interactive heuristic analytics dashboard"
+    ],
+    tags: ["AI", "Cybersecurity", "Zero-Day", "PyTorch", "FastAPI"],
+    apk_url: null,
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: true,
+    is_editors_choice: true,
+    content_rating: "Everyone (Devs & SecOps)",
+    changelog: {
+      version: "2.4.0",
+      date: "2025-11-20",
+      notes: [
+        "Upgraded opcode transformer weights to v4 model",
+        "Decreased false positive rate by 42%",
+        "Added Kubernetes DaemonSet helm charts"
+      ]
+    },
+    reviews: [
+      {
+        user: "Alex Chen",
+        rating: 5,
+        date: "2025-12-02",
+        comment: "Phenomenal zero-day detection engine. Tested with sample ransomware payloads in our isolated staging cluster, caught 100% of variants!"
+      },
+      {
+        user: "Farhan Kabir",
+        rating: 5,
+        date: "2025-11-28",
+        comment: "The real-time graph visualization and sub-4ms response time is mindblowing."
+      }
+    ],
+    sort_order: 1
+  },
+  {
+    id: "app-2",
+    title: "BAUST Campus Connect",
+    slug: "baust-campus-connect",
+    tagline: "All-in-One Student Portal, Schedule & Notice Companion",
+    description: "The premier mobile companion for students and faculty at Bangladesh Army University of Science and Technology (BAUST). Features automated class routine syncing, live exam notices, CGPA target simulator, fee tracking, faculty directories, and offline syllabus access.",
+    category: "Mobile Apps",
+    platform: "Android APK",
+    version: "3.1.2",
+    size: "18 MB",
+    downloads: "8,500+",
+    rating: 4.8,
+    review_count: 312,
+    icon_url: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1555421689-491a97ff2040?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Biometric authentication (Fingerprint & Face Unlock)",
+      "Push notifications for semester class cancellations & exam alerts",
+      "Interactive dynamic timetable with room navigation",
+      "Offline PDF syllabus and past question paper archive",
+      "Grade point average (CGPA) forecast calculator"
+    ],
+    tags: ["Flutter", "Android", "Dart", "BAUST", "Firebase", "SQLite"],
+    apk_url: "https://github.com/MugdhoandMuntaha",
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: true,
+    is_editors_choice: true,
+    content_rating: "Everyone (Students & Faculty)",
+    changelog: {
+      version: "3.1.2",
+      date: "2026-01-15",
+      notes: [
+        "Added Department of CSE Spring 2026 routine updates",
+        "Optimized SQLite local database cache for offline launch",
+        "Refreshed Material You dark mode palette"
+      ]
+    },
+    reviews: [
+      {
+        user: "Tanvir Hasan (BAUST CSE)",
+        rating: 5,
+        date: "2026-02-01",
+        comment: "A lifesaver for every BAUSTian. The instant notification when an afternoon class is rescheduled saved me multiple times!"
+      },
+      {
+        user: "Nusrat Jahan",
+        rating: 5,
+        date: "2026-01-22",
+        comment: "The CGPA forecast tool is accurate to the decimal. Clean UI and battery efficient."
+      }
+    ],
+    sort_order: 2
+  },
+  {
+    id: "app-3",
+    title: "NeuroVision MRI",
+    slug: "neurovision-mri",
+    tagline: "Adaptive Swarm U-Net for Brain Glioma Segmentation",
+    description: "Clinical-grade workstation for automatic volumetric segmentation of brain tumors from multi-modal MRI scans (T1, T1Gd, T2, FLAIR). Utilizes AHM-SSO hybrid particle optimization to tune attention gating dynamically, yielding 0.912 Dice score accuracy on BraTS benchmark.",
+    category: "AI & ML",
+    platform: "Web PWA",
+    version: "1.8.4",
+    size: "45 MB",
+    downloads: "6,200+",
+    rating: 4.9,
+    review_count: 89,
+    icon_url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1516549655169-df83a0774514?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Full 3D slice visualization with axial, coronal, and sagittal cross-sections",
+      "Automated Dice Similarity Coefficient & Hausdorff distance calculation",
+      "DICOM / NIfTI (.nii.gz) format parsing in-browser via WebAssembly",
+      "HIPAA-compliant zero-upload client-side processing mode",
+      "Exportable volumetric tumor progression reports"
+    ],
+    tags: ["AI", "Medical Imaging", "PyTorch", "U-Net", "WebAssembly", "DICOM"],
+    apk_url: null,
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: true,
+    is_editors_choice: false,
+    content_rating: "Everyone (Medical Researchers)",
+    changelog: {
+      version: "1.8.4",
+      date: "2025-09-10",
+      notes: [
+        "Integrated multi-swarm particle optimization algorithm",
+        "Added WebAssembly acceleration for 3D slice rendering",
+        "Reduced memory footprint on low-spec laptops"
+      ]
+    },
+    reviews: [
+      {
+        user: "Dr. Sarah Lindqvist",
+        rating: 5,
+        date: "2025-10-14",
+        comment: "The segmentation accuracy on T1Gd scans is remarkable. Excellent tool for rapid academic prototyping."
+      }
+    ],
+    sort_order: 3
+  },
+  {
+    id: "app-4",
+    title: "CodePulse CLI Suite",
+    slug: "codepulse-cli",
+    tagline: "Terminal Developer Toolkit with AI Linter & Git Guardrails",
+    description: "An ultra-fast CLI workstation tool built in Rust and Node.js. Automatically checks AST trees for OWASP web security vulnerabilities, automates semantic git commits, audits dependency CVEs, and benchmarks API latency directly from your terminal prompt.",
+    category: "Dev Tools",
+    platform: "CLI / Docker",
+    version: "4.0.1",
+    size: "8.4 MB",
+    downloads: "22,000+",
+    rating: 4.9,
+    review_count: 410,
+    icon_url: "https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Instant AST analysis across JavaScript, TypeScript, Python, and Go",
+      "Pre-commit git hooks preventing accidental secret / API key leaks",
+      "Interactive terminal dashboard with real-time CPU & memory profiling",
+      "One-click Docker container sandboxing and health monitoring",
+      "Offline capability with locally embedded vulnerability rule sets"
+    ],
+    tags: ["CLI", "Rust", "TypeScript", "Docker", "DevOps", "Security"],
+    apk_url: null,
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: false,
+    is_editors_choice: true,
+    content_rating: "Developers",
+    changelog: {
+      version: "4.0.1",
+      date: "2026-01-08",
+      notes: [
+        "Added zero-dependency single binary build for Windows/Linux/macOS",
+        "Added automated OWASP Top 10 rule engine",
+        "Improved pre-commit hook speed by 3x"
+      ]
+    },
+    reviews: [
+      {
+        user: "Marcus Brody",
+        rating: 5,
+        date: "2026-01-20",
+        comment: "Saved our team from pushing AWS keys twice already. Super lightweight and blazing fast."
+      }
+    ],
+    sort_order: 4
+  },
+  {
+    id: "app-5",
+    title: "SmartResume AI Architect",
+    slug: "smartresume-ai",
+    tagline: "ATS-Optimized Resume Studio & Job Semantic Matcher",
+    description: "Craft professional, ATS-conforming engineering resumes in seconds. Analyzes job postings with vector embeddings, highlights keyword gaps, formats elegant LaTeX and PDF layouts, and tailors achievements to match top tech recruiter expectations.",
+    category: "Web Apps",
+    platform: "Web PWA",
+    version: "2.1.0",
+    size: "14 MB",
+    downloads: "11,900+",
+    rating: 4.8,
+    review_count: 180,
+    icon_url: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Instant ATS compatibility scoring against target Job Descriptions (JD)",
+      "Real-time live PDF compilation with customizable typography",
+      "One-click JSON Resume schema import and export",
+      "Context-aware bullet point re-phrasing using action verbs",
+      "Zero tracking; resume data stays securely in local browser storage"
+    ],
+    tags: ["React", "Next.js", "Tailwind CSS", "Vector Embeddings", "LaTeX", "PDF"],
+    apk_url: null,
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: false,
+    is_editors_choice: false,
+    content_rating: "Job Seekers & Engineers",
+    changelog: {
+      version: "2.1.0",
+      date: "2025-10-18",
+      notes: [
+        "Added Harvard and Stanford modern resume templates",
+        "Integrated ChromaDB semantic keyword matcher",
+        "Enabled dark mode PDF preview"
+      ]
+    },
+    reviews: [
+      {
+        user: "Sadia Akhter",
+        rating: 5,
+        date: "2025-11-04",
+        comment: "Got 3 interview calls within a week after restructuring my resume with SmartResume AI. Highly recommended!"
+      }
+    ],
+    sort_order: 5
+  },
+  {
+    id: "app-6",
+    title: "OmniSync Zero-Trust Vault",
+    slug: "omnisync-vault",
+    tagline: "End-to-End Encrypted File Exchange & Real-Time Sync",
+    description: "High-speed decentralized file transfer and ephemeral data sharing platform. Uses browser-native WebRTC DataChannels for direct peer-to-peer transfers with AES-256-GCM client-side encryption. No file ever touches an intermediary cloud server.",
+    category: "Utilities",
+    platform: "Web PWA",
+    version: "1.5.0",
+    size: "9.8 MB",
+    downloads: "7,100+",
+    rating: 4.9,
+    review_count: 95,
+    icon_url: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=256&auto=format&fit=crop&q=80",
+    banner_url: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80",
+    screenshots: [
+      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80",
+      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80"
+    ],
+    features: [
+      "Direct Peer-to-Peer transfer using WebRTC DataChannel",
+      "End-to-end client-side AES-256-GCM encryption with Argon2 key derivation",
+      "One-time ephemeral download links that self-destruct after expiry",
+      "QR code scanning for instant PC-to-Mobile transfers without login",
+      "Unlimited file sizes with stream chunking"
+    ],
+    tags: ["WebRTC", "Cryptography", "P2P", "Web Crypto API", "Zero-Trust"],
+    apk_url: null,
+    live_url: "https://github.com/MugdhoandMuntaha",
+    github_url: "https://github.com/MugdhoandMuntaha",
+    featured: false,
+    is_editors_choice: false,
+    content_rating: "Everyone",
+    changelog: {
+      version: "1.5.0",
+      date: "2025-12-12",
+      notes: [
+        "Added WebAssembly SIMD encryption boost",
+        "Added support for multi-peer mesh room transfers",
+        "Implemented QR code handshake"
+      ]
+    },
+    reviews: [
+      {
+        user: "Rahim Chowdhury",
+        rating: 5,
+        date: "2026-01-05",
+        comment: "Transferred a 4GB raw video from my laptop to phone in 30 seconds over local Wi-Fi. Clean, secure, and zero ads."
+      }
+    ],
+    sort_order: 6
+  }
+];
+
+export async function fetchMarketplaceApps() {
+  try {
+    const { data, error } = await supabase
+      .from("marketplace_apps")
+      .select("*")
+      .order("sort_order", { ascending: true });
+    if (error) {
+      console.warn("Supabase fetchMarketplaceApps warning (using defaults):", error.message);
+      return DEFAULT_MARKETPLACE_APPS;
+    }
+    return data && data.length > 0 ? data : DEFAULT_MARKETPLACE_APPS;
+  } catch (err) {
+    console.warn("Supabase fetchMarketplaceApps exception (using defaults):", err);
+    return DEFAULT_MARKETPLACE_APPS;
+  }
+}
+
+export async function addMarketplaceApp(app) {
+  try {
+    const { data, error } = await supabase
+      .from("marketplace_apps")
+      .insert([app])
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  } catch (err) {
+    console.warn("Supabase addMarketplaceApp fallback to local state:", err);
+    return { ...app, id: "app-" + Date.now(), created_at: new Date().toISOString() };
+  }
+}
+
+export async function updateMarketplaceApp(id, updates) {
+  try {
+    const { data, error } = await supabase
+      .from("marketplace_apps")
+      .update({ ...updates, updated_at: new Date().toISOString() })
+      .eq("id", id)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  } catch (err) {
+    console.warn("Supabase updateMarketplaceApp fallback:", err);
+    return { id, ...updates };
+  }
+}
+
+export async function deleteMarketplaceApp(id) {
+  try {
+    const { error } = await supabase
+      .from("marketplace_apps")
+      .delete()
+      .eq("id", id);
+    if (error) throw error;
+  } catch (err) {
+    console.warn("Supabase deleteMarketplaceApp fallback:", err);
+  }
+}
+

@@ -170,10 +170,43 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== Strip ALL OS Default Cursors ===== */
+/* ===== Strip OS Default Cursors ONLY when custom cursor is active ===== */
 @media (pointer: fine) {
-  *, *::before, *::after {
+  .custom-cursor-active,
+  .custom-cursor-active *:not(input):not(textarea):not(select):not([contenteditable="true"]),
+  .custom-cursor-active *::before,
+  .custom-cursor-active *::after {
     cursor: none !important;
+  }
+
+  /* Explicitly restore default OS cursors for Admin Panel & Interactive Controls */
+  .admin-view,
+  .admin-view *,
+  .admin-view *::before,
+  .admin-view *::after {
+    cursor: auto !important;
+  }
+
+  .admin-view a,
+  .admin-view button,
+  .admin-view [role="button"],
+  .admin-view select,
+  .admin-view label,
+  .admin-view input[type="checkbox"],
+  .admin-view input[type="radio"],
+  .admin-view .cursor-pointer {
+    cursor: pointer !important;
+  }
+
+  .admin-view input[type="text"],
+  .admin-view input[type="email"],
+  .admin-view input[type="password"],
+  .admin-view input[type="number"],
+  .admin-view input[type="url"],
+  .admin-view input[type="search"],
+  .admin-view textarea,
+  .admin-view [contenteditable="true"] {
+    cursor: text !important;
   }
 }
 

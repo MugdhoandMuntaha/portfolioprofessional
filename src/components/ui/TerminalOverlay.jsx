@@ -8,6 +8,8 @@ import { useMadMode } from "../../hooks/useMadMode";
 const COMMAND_LIST = [
   { cmd: "help", desc: "List all available CLI commands" },
   { cmd: "whoami", desc: "Display developer identity & background" },
+  { cmd: "apps", desc: "List published applications in Junaid Play Store" },
+  { cmd: "apps --open <slug>", desc: "Open/launch specific application in Play Store" },
   { cmd: "skills --list", desc: "Output technical stack & core competencies" },
   { cmd: "projects", desc: "List all portfolio project case studies" },
   { cmd: "projects --open <slug>", desc: "Open/navigate to a specific project" },
@@ -137,6 +139,48 @@ export default function TerminalOverlay({ isOpen, onClose }) {
           );
         } else {
           output = <span className="text-rose-400">Invalid syntax. Use 'skills --list'.</span>;
+        }
+        break;
+
+      case "apps":
+      case "store":
+        if (subCmd.startsWith("--open")) {
+          const target = subCmd.replace("--open", "").trim();
+          output = (
+            <div className="text-xs font-mono text-emerald-400 py-1">
+              <p>🚀 Launching App from Play Store: <span className="font-bold underline">{target}</span>...</p>
+              <p className="text-gray-400">Navigating to /store?app={target}</p>
+            </div>
+          );
+          setTimeout(() => {
+            window.location.href = `/store?app=${target}`;
+          }, 600);
+        } else if (subCmd === "--store" || subCmd === "open") {
+          output = (
+            <div className="text-xs font-mono text-emerald-400 py-1">
+              <p>🛍️ Redirecting to Junaid Play Store...</p>
+            </div>
+          );
+          setTimeout(() => {
+            window.location.href = "/store";
+          }, 500);
+        } else {
+          output = (
+            <div className="space-y-2 text-xs font-mono py-1">
+              <p className="text-cyan-400 font-bold">JUNAID PLAY STORE — PUBLISHED APPLICATIONS:</p>
+              <div className="space-y-1.5 border-l-2 border-indigo-500/40 pl-3">
+                <p><span className="text-emerald-400 font-bold">1. deepshield-ai</span> — Zero-Day Threat Sentinel (Web PWA • ★ 4.9)</p>
+                <p><span className="text-amber-400 font-bold">2. baust-campus-connect</span> — Student Portal & Schedule (Android APK • ★ 4.8)</p>
+                <p><span className="text-cyan-400 font-bold">3. neurovision-mri</span> — Brain Tumor Glioma Segmentation (Web PWA • ★ 4.9)</p>
+                <p><span className="text-purple-400 font-bold">4. codepulse-cli</span> — Terminal Linter & Git Guardrails (CLI/Docker • ★ 4.9)</p>
+                <p><span className="text-rose-400 font-bold">5. smartresume-ai</span> — ATS Resume Studio & Matcher (Web PWA • ★ 4.8)</p>
+                <p><span className="text-indigo-400 font-bold">6. omnisync-vault</span> — Zero-Trust Encrypted P2P Vault (Web PWA • ★ 4.9)</p>
+              </div>
+              <p className="text-gray-400 text-[11px] pt-1">
+                Commands: <kbd className="text-amber-300">apps --open &lt;slug&gt;</kbd> or <kbd className="text-amber-300">apps --store</kbd> to visit full store.
+              </p>
+            </div>
+          );
         }
         break;
 

@@ -14,11 +14,13 @@ import {
   Code2,
   BookOpen,
   CreditCard,
+  ShoppingBag,
 } from "lucide-react";
 
 const menuItems = [
   { path: "/admin/personal", label: "Personal Info", icon: User },
   { path: "/admin/projects", label: "Projects", icon: FolderKanban },
+  { path: "/admin/apps", label: "App Store / Market", icon: ShoppingBag },
   { path: "/admin/skills", label: "Skills & Category", icon: Sliders },
   { path: "/admin/experiences", label: "Experiences", icon: Briefcase },
   { path: "/admin/publications", label: "Publications & Books", icon: BookOpen },
@@ -80,7 +82,7 @@ export default function AdminLayout() {
 
   if (checkingAuth) {
     return (
-      <div className="min-h-screen bg-gray-950 flex flex-col items-center justify-center text-white">
+      <div className="admin-view min-h-screen bg-gray-950 flex flex-col items-center justify-center text-white">
         <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4" />
         <p className="text-gray-400 text-sm">Authenticating session...</p>
       </div>
@@ -90,7 +92,7 @@ export default function AdminLayout() {
   if (!session) return null;
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 flex">
+    <div className="admin-view min-h-screen bg-gray-950 text-gray-100 flex">
       {/* Sidebar - Desktop */}
       <aside className="hidden lg:flex flex-col w-64 bg-gray-900 border-r border-white/5">
         {/* Brand */}

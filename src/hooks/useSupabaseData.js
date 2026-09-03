@@ -8,6 +8,8 @@ import {
   fetchPublications,
   fetchActiveVirtualIdCard,
   fetchVirtualIdCards,
+  fetchMarketplaceApps,
+  DEFAULT_MARKETPLACE_APPS,
 } from "../utils/supabaseClient";
 
 // Generic hook factory
@@ -253,3 +255,46 @@ export function useVirtualIdCards() {
     cards: mappedList,
   };
 }
+
+export function useMarketplaceApps() {
+  const result = useSupabaseFetch(fetchMarketplaceApps, DEFAULT_MARKETPLACE_APPS);
+
+  const rawList = result.data && result.data.length > 0 ? result.data : DEFAULT_MARKETPLACE_APPS;
+
+  const mappedList = rawList.map((app) => ({
+    id: app.id,
+    title: app.title,
+    slug: app.slug,
+    tagline: app.tagline,
+    description: app.description,
+    category: app.category,
+    platform: app.platform,
+    version: app.version,
+    size: app.size,
+    downloads: app.downloads,
+    rating: Number(app.rating) || 4.9,
+    reviewCount: Number(app.review_count) || (app.reviews ? app.reviews.length : 0),
+    iconUrl: app.icon_url,
+    bannerUrl: app.banner_url,
+    screenshots: app.screenshots || [],
+    features: app.features || [],
+    tags: app.tags || [],
+    apkUrl: app.apk_url,
+    liveUrl: app.live_url,
+    githubUrl: app.github_url,
+    featured: Boolean(app.featured),
+    isEditorsChoice: Boolean(app.is_editors_choice),
+    contentRating: app.content_rating || "Everyone",
+    changelog: app.changelog || { version: app.version, date: "2025", notes: ["Stable release"] },
+    reviews: app.reviews || [],
+    sortOrder: app.sort_order ?? 0,
+    createdAt: app.created_at,
+  }));
+
+  return {
+    ...result,
+    loading: false, // Instant hydration with rich defaults
+    apps: mappedList,
+  };
+}
+
