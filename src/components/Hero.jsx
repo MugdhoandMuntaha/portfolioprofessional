@@ -115,7 +115,7 @@ export default function Hero() {
       {/* Light Ribbon (#FAFAFA) crossing right diagonal, clear of logo & H1 at all desktop widths */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden md:block absolute left-[calc(100%-150px)] xl:left-[calc(100%-190px)] 2xl:left-[calc(100%-260px)] -translate-x-1/2 top-[34%] w-[1600px] lg:w-[1900px] rotate-[43deg] z-[5] origin-center"
+        className="pointer-events-none select-none hidden md:block absolute left-[calc(100%-60px)] xl:left-[calc(100%-70px)] 2xl:left-[calc(100%-260px)] -translate-x-1/2 top-[34%] w-[1600px] lg:w-[1900px] rotate-[43deg] z-[5] origin-center"
       >
         <div className="w-full overflow-hidden bg-[#fafafa] border-y border-black/10 py-3.5 lg:py-4.5 shadow-2xl">
           <div className="animate-marquee-left">

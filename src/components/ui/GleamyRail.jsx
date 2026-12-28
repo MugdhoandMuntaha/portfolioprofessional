@@ -11,7 +11,7 @@ export default function GleamyRail() {
   return (
     <aside
       aria-label="Portfolio discipline rail"
-      className="hidden xl:flex fixed left-8 top-[128px] bottom-10 z-30 flex-col items-center justify-start gap-16 pointer-events-none select-none"
+      className="hidden xl:flex fixed left-8 top-[120px] bottom-24 z-30 flex-col items-center justify-start gap-8 2xl:gap-16 pointer-events-none select-none overflow-hidden"
     >
       {/* Circular Stamp Badge */}
       <button
@@ -49,7 +49,7 @@ export default function GleamyRail() {
       </button>
 
       {/* Vertical Discipline Tags */}
-      <div className="flex flex-col items-center gap-10 font-label text-[11px] uppercase tracking-[0.14em] text-gray-500 dark:text-white/75">
+      <div className="flex flex-col items-center gap-6 2xl:gap-10 font-label text-[11px] uppercase tracking-[0.14em] text-gray-500 dark:text-white/75">
         <span className="vertical-text whitespace-nowrap hover:text-[#ff7e21] transition-colors pointer-events-auto">
           AI &amp; ML Engineering
         </span>
