@@ -165,8 +165,8 @@ export default function Hero() {
           >
             <div className="flex items-center gap-3">
               <img
-                src="/images/junaid-square.jpg"
-                alt="Shah Md Al Junaid (Mugdho)"
+                src="/images/shah-md-al-junaid-mugdho-baust.jpg"
+                alt="Shah Md Al Junaid (Mugdho) — BAUST"
                 width="48"
                 height="48"
                 className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#ff7e21]/70 shadow-md shrink-0"

@@ -7,19 +7,22 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://junaidxyz.tech/images/og-image.jpg</image:loc>
-      <image:title>Shah Md Al Junaid (Mugdho) — BAUST CSE | AI &amp; Full-Stack Engineer</image:title>
-      <image:caption>Official portfolio card of Shah Md Al Junaid (Mugdho), Computer Science &amp; Engineering student at BAUST</image:caption>
+      <image:loc>https://junaidxyz.tech/images/shah-md-al-junaid-mugdho-baust.jpg</image:loc>
+      <image:title>Shah Md Al Junaid (Mugdho) — Junaid BAUST | Mugdho BAUST</image:title>
+      <image:caption>Official portrait photograph of Shah Md Al Junaid (Mugdho), Computer Science &amp; Engineering (CSE) student at Bangladesh Army University of Science and Technology (BAUST)</image:caption>
+      <image:geo_location>Saidpur, Bangladesh</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://junaidxyz.tech/images/junaid-square.jpg</image:loc>
-      <image:title>Shah Md Al Junaid (Mugdho) Portrait</image:title>
-      <image:caption>Official square portrait photograph of Shah Md Al Junaid (Mugdho) — BAUST CSE</image:caption>
+      <image:loc>https://junaidxyz.tech/images/shah-md-al-junaid-mugdho-baust-card.jpg</image:loc>
+      <image:title>Shah Md Al Junaid (Mugdho) — BAUST CSE | AI &amp; Full-Stack Engineer</image:title>
+      <image:caption>Portfolio card of Shah Md Al Junaid (Mugdho) at Bangladesh Army University of Science and Technology (BAUST)</image:caption>
+      <image:geo_location>Saidpur, Bangladesh</image:geo_location>
     </image:image>
     <image:image>
       <image:loc>https://junaidxyz.tech/images/junaid.png</image:loc>
-      <image:title>Shah Md Al Junaid (Mugdho) — Full Portrait</image:title>
+      <image:title>Shah Md Al Junaid (Mugdho) — BAUST Portrait</image:title>
       <image:caption>Portrait photograph of Shah Md Al Junaid (Mugdho), AI &amp; Full-Stack Engineer at BAUST</image:caption>
+      <image:geo_location>Saidpur, Bangladesh</image:geo_location>
     </image:image>
   </url>
 </urlset>

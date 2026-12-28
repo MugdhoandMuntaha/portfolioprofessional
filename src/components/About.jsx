@@ -38,7 +38,7 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left column: Giant Outlined Watermark + Prominent Editorial Portrait + Location meta */}
           <div className="lg:col-span-4 relative flex flex-col items-start gap-8">
-            <div className="hidden lg:block relative w-[220px] mb-2">
+            <figure className="hidden lg:block relative w-[220px] mb-2">
               <span
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute -top-16 -left-12 font-heading lowercase font-normal text-[280px] leading-[0.8] gleamy-outline-text -z-10"
@@ -51,33 +51,36 @@ export default function About() {
                   className="absolute inset-0 translate-x-3 translate-y-3 border border-[#ff7e21]"
                 />
                 <img
-                  src="/images/junaid-square.jpg"
-                  alt="Shah Md Al Junaid (Mugdho) — BAUST CSE, AI & Full-Stack Engineer"
+                  src="/images/shah-md-al-junaid-mugdho-baust.jpg"
+                  alt="Shah Md Al Junaid (Mugdho) — Junaid BAUST, Mugdho BAUST, CSE Student & AI Engineer"
                   width="220"
                   height="220"
                   loading="eager"
                   className="relative w-[220px] h-[220px] object-cover border border-white/15 bg-[#111111]"
                 />
               </div>
-            </div>
+              <figcaption className="mt-5 font-label text-[10px] uppercase tracking-[0.12em] text-gray-500 dark:text-[#7e7e7e]">
+                Shah Md Al Junaid (Mugdho) — BAUST CSE
+              </figcaption>
+            </figure>
 
-            <div className="lg:hidden flex items-center gap-4">
+            <figure className="lg:hidden flex items-center gap-4">
               <img
-                src="/images/junaid-square.jpg"
-                alt="Shah Md Al Junaid (Mugdho) — BAUST CSE, AI & Full-Stack Engineer"
+                src="/images/shah-md-al-junaid-mugdho-baust.jpg"
+                alt="Shah Md Al Junaid (Mugdho) — Junaid BAUST, Mugdho BAUST, CSE Student & AI Engineer"
                 width="96"
                 height="96"
                 className="w-24 h-24 object-cover border border-[#ff7e21]/70 shrink-0"
               />
-              <div>
+              <figcaption>
                 <p className="font-heading text-lg uppercase tracking-[0.04em]">
-                  {personal.name}
+                  {personal.name} (Mugdho)
                 </p>
                 <p className="font-label text-xs uppercase tracking-[0.08em] text-[#ff7e21]">
                   BAUST • CSE
                 </p>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
 
             <div className="space-y-4 border-t border-black/10 dark:border-white/15 pt-6 w-full max-w-xs">
               <div className="flex items-start gap-3 text-sm">
