@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import { GithubIcon } from "./ui/Icons";
@@ -25,12 +25,21 @@ function PortfolioCard({ project, index, onSelectProject }) {
   return (
     <motion.article
       layout
+      role="button"
+      tabIndex={0}
+      aria-label={`View case study: ${project.title}`}
       initial={{ opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.4, delay: index * 0.05 }}
       onClick={() => onSelectProject(project)}
-      className="group cursor-pointer flex flex-col items-center text-center"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelectProject(project);
+        }
+      }}
+      className="group cursor-pointer flex flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-[#ff7e21] focus-visible:outline-offset-4"
     >
       {/* Sharp 4:3 Thumbnail (Figma Rectangle 73) */}
       <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#111111]">
@@ -196,34 +205,50 @@ export default function Projects() {
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
 
-  // Use remote Supabase projects when populated; seamlessly fall back to curated portfolio apps
-  const displayProjects =
-    remoteProjects && remoteProjects.length > 0
-      ? remoteProjects.map((p) => ({
-          ...p,
-          categoryLabel: p.category,
-        }))
-      : fallbackApps.map((app) => ({
-          id: app.id,
-          title: app.title,
-          shortDescription: app.tagline,
-          description: app.description,
-          category: app.category,
-          categoryLabel: app.category,
-          image: app.bannerUrl || app.iconUrl,
-          techStack: app.tags || [],
-          githubUrl: app.githubUrl,
-          liveUrl: app.liveUrl,
-        }));
+  // Keyboard Escape + body scroll lock when project case study modal is open
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [selectedProject]);
 
-  const filtered =
-    activeFilter === "all"
-      ? displayProjects
-      : displayProjects.filter(
-          (p) =>
-            (p.category || "").toLowerCase() === activeFilter.toLowerCase() ||
-            (p.category || "").toLowerCase().includes(activeFilter.split(" ")[0].toLowerCase())
-        );
+  // Use remote Supabase projects when populated; seamlessly fall back to curated portfolio apps
+  const displayProjects = useMemo(
+    () =>
+      remoteProjects && remoteProjects.length > 0
+        ? remoteProjects.map((p) => ({
+            ...p,
+            categoryLabel: p.category,
+          }))
+        : fallbackApps.map((app) => ({
+            id: app.id,
+            title: app.title,
+            shortDescription: app.tagline,
+            description: app.description,
+            category: app.category,
+            categoryLabel: app.category,
+            image: app.bannerUrl || app.iconUrl,
+            techStack: app.tags || [],
+            githubUrl: app.githubUrl,
+            liveUrl: app.liveUrl,
+          })),
+    [remoteProjects, fallbackApps]
+  );
+
+  const matchesCategory = (project, catId) =>
+    catId === "all" ||
+    (project.category || "").toLowerCase() === catId.toLowerCase() ||
+    (project.category || "").toLowerCase().includes(catId.split(" ")[0].toLowerCase());
+
+  const filtered = displayProjects.filter((p) => matchesCategory(p, activeFilter));
 
   return (
     <section
@@ -255,18 +280,24 @@ export default function Projects() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-2 md:mb-16">
             {FILTER_OPTIONS.map((cat) => {
               const isActive = activeFilter === cat.id;
+              const count = displayProjects.filter((p) => matchesCategory(p, cat.id)).length;
+              if (cat.id !== "all" && count === 0) return null;
               return (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setActiveFilter(cat.id)}
-                  className={`relative font-label text-xs uppercase tracking-[0.12em] pb-1.5 transition-colors cursor-pointer ${
+                  aria-pressed={isActive}
+                  className={`relative font-label text-xs uppercase tracking-[0.12em] pb-1.5 transition-colors cursor-pointer inline-flex items-baseline gap-1.5 ${
                     isActive
                       ? "text-gray-950 dark:text-white"
                       : "text-gray-500 dark:text-[#7e7e7e] hover:text-gray-950 dark:hover:text-white"
                   }`}
                 >
-                  {cat.label}
+                  <span>{cat.label}</span>
+                  <span className={`text-[10px] ${isActive ? "text-[#ff7e21]" : "text-gray-400 dark:text-[#555]"}`}>
+                    {count}
+                  </span>
                   {isActive && (
                     <motion.span
                       layoutId="gleamyPortfolioUnderline"

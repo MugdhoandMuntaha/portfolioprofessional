@@ -181,6 +181,8 @@ export default function Contact() {
                     id="contact-name"
                     type="text"
                     name="name"
+                    autoComplete="name"
+                    aria-invalid={Boolean(errors.name)}
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Alex Morgan"
@@ -190,7 +192,11 @@ export default function Contact() {
                         : "border-black/20 dark:border-white/25 focus:border-[#ff7e21]"
                     }`}
                   />
-                  {errors.name && <p className="mt-1.5 text-xs text-red-500">{errors.name}</p>}
+                  {errors.name && (
+                    <p role="alert" className="mt-1.5 text-xs text-red-500">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -204,6 +210,8 @@ export default function Contact() {
                     id="contact-email"
                     type="email"
                     name="email"
+                    autoComplete="email"
+                    aria-invalid={Boolean(errors.email)}
                     value={form.email}
                     onChange={handleChange}
                     placeholder="alex@studio.com"
@@ -213,7 +221,11 @@ export default function Contact() {
                         : "border-black/20 dark:border-white/25 focus:border-[#ff7e21]"
                     }`}
                   />
-                  {errors.email && <p className="mt-1.5 text-xs text-red-500">{errors.email}</p>}
+                  {errors.email && (
+                    <p role="alert" className="mt-1.5 text-xs text-red-500">
+                      {errors.email}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -233,6 +245,7 @@ export default function Contact() {
                   id="contact-message"
                   name="message"
                   rows={5}
+                  aria-invalid={Boolean(errors.message)}
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project, idea, or research inquiry..."
@@ -242,7 +255,11 @@ export default function Contact() {
                       : "border-black/20 dark:border-white/25 focus:border-[#ff7e21]"
                   }`}
                 />
-                {errors.message && <p className="mt-1.5 text-xs text-red-500">{errors.message}</p>}
+                {errors.message && (
+                  <p role="alert" className="mt-1.5 text-xs text-red-500">
+                    {errors.message}
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-6 pt-2">

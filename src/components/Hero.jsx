@@ -1,5 +1,5 @@
-import { useState, useEffect, useCallback } from "react";
-import { motion } from "framer-motion";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Play } from "lucide-react";
 import { usePersonalInfo, useHeroSubtitles } from "../hooks/useSupabaseData";
 import { useMadMode } from "../hooks/useMadMode";
@@ -87,6 +87,13 @@ export default function Hero() {
   const { isMadMode } = useMadMode();
   const { data: personal } = usePersonalInfo();
   const { subtitles } = useHeroSubtitles();
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const watermarkY = useTransform(scrollYProgress, [0, 1], [0, 90]);
+  const watermarkOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
 
   const typedText = useTypingAnimation(
     subtitles.length > 0 ? subtitles : ["Machine Learning Engineer"]
@@ -103,9 +110,10 @@ export default function Hero() {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       aria-label="Hero introduction"
-      className="relative min-h-screen w-full overflow-hidden bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white flex flex-col justify-center pt-28 pb-36 lg:pb-28"
+      className="gleamy-grain relative min-h-screen w-full overflow-hidden bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white flex flex-col justify-center pt-28 pb-36 lg:pb-28"
     >
       {/* Ambient Radial Ellipse Glow (matching Figma Ellipse 2) */}
       <div className="absolute inset-0 gleamy-radial-glow pointer-events-none" />
@@ -139,13 +147,14 @@ export default function Hero() {
       {/* ===== MAIN EDITORIAL TYPOGRAPHIC HERO CONTENT ===== */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 pb-20 sm:pb-24">
         <div className="relative max-w-2xl xl:max-w-3xl">
-          {/* Giant Faint Outlined Watermark Letter "j" (matching Figma "g" 1:155) */}
-          <span
+          {/* Giant Faint Outlined Watermark Letter "j" with subtle scroll parallax */}
+          <motion.span
+            style={{ y: watermarkY, opacity: watermarkOpacity }}
             aria-hidden="true"
-            className="hidden sm:block absolute -top-20 -left-10 lg:-left-16 text-[240px] md:text-[320px] lg:text-[400px] font-heading lowercase font-normal leading-none gleamy-outline-text select-none pointer-events-none -z-10"
+            className="hidden sm:block absolute -top-20 -left-10 lg:-left-16 text-[240px] md:text-[320px] lg:text-[400px] font-heading lowercase font-normal leading-none gleamy-outline-text select-none pointer-events-none -z-10 will-change-transform"
           >
             j
-          </span>
+          </motion.span>
 
           {/* Subtle status / identity pill */}
           <motion.div
@@ -168,6 +177,13 @@ export default function Hero() {
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
               <span>{typedText || "Machine Learning Engineer"}</span>
               <span className="inline-block w-[2px] h-3.5 bg-[#ff7e21] animate-[blink_1s_infinite]" />
+              <span className="inline-flex items-center gap-1.5 text-[10px] text-[#ff7e21] px-2 py-0.5 border border-[#ff7e21]/30 bg-[#ff7e21]/5">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff7e21] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ff7e21]" />
+                </span>
+                Available
+              </span>
             </div>
             {isMadMode && <CIBuildStatusBadge />}
           </motion.div>

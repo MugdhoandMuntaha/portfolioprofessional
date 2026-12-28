@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signIn, signUp, getSession } from "../utils/supabaseClient";
-import { Mail, Lock, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
+import { Mail, Lock, Loader2, ArrowRight, ArrowLeft, Eye, EyeOff } from "lucide-react";
 import Logo from "../components/ui/Logo";
 import Toast from "../components/ui/Toast";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isSignUp, setIsSignUp] = useState(false);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState(null);
@@ -57,7 +58,7 @@ export default function AdminLogin() {
       {/* Giant faint outlined watermark letter */}
       <span
         aria-hidden="true"
-        className="hidden sm:block pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading lowercase text-[380px] lg:text-[520px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)]"
+        className="hidden sm:block pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading lowercase text-[420px] lg:text-[580px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.11)]"
       >
         j
       </span>
@@ -114,6 +115,7 @@ export default function AdminLogin() {
                 <input
                   id="admin-email"
                   type="email"
+                  autoComplete="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="admin@junaidxyz.tech"
@@ -137,13 +139,22 @@ export default function AdminLogin() {
                 />
                 <input
                   id="admin-password"
-                  type="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete={isSignUp ? "new-password" : "current-password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-6 pr-2 py-3 bg-transparent border-b border-white/25 focus:border-[#ff7e21] text-sm text-white placeholder-white/25 outline-none transition-colors"
+                  className="w-full pl-6 pr-9 py-3 bg-transparent border-b border-white/25 focus:border-[#ff7e21] text-sm text-white placeholder-white/25 outline-none transition-colors"
                   required
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-0 top-1/2 -translate-y-1/2 p-1.5 text-[#7e7e7e] hover:text-[#ff7e21] transition-colors cursor-pointer"
+                >
+                  {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
+                </button>
               </div>
             </div>
 

@@ -244,7 +244,15 @@ export default function AdminLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
+            <Link
+              to="/"
+              target="_blank"
+              className="hidden md:inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.1em] px-3.5 py-1.5 border border-white/15 text-[#cbcbcb] hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors"
+            >
+              <ExternalLink size={12} className="text-[#ff7e21]" />
+              Live Site
+            </Link>
             <span className="hidden sm:inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.1em] text-[#cbcbcb] px-3.5 py-1.5 border border-white/15 bg-white/[0.02]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
               {session.user?.email || "Administrator"}
