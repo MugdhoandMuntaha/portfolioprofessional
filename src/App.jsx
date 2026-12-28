@@ -12,9 +12,9 @@ import Guestbook from "./components/Guestbook";
 import Footer from "./components/Footer";
 import NotFound from "./components/NotFound";
 import CommandPalette from "./components/CommandPalette";
-import FlameCursor from "./components/ui/FlameCursor";
 import AudioPlayer from "./components/ui/AudioPlayer";
-import ThemeIntroLoader from "./components/ui/ThemeIntroLoader";
+import GleamyLoader from "./components/ui/GleamyLoader";
+import GleamyRail from "./components/ui/GleamyRail";
 import MadModeOverlay from "./components/mad/MadModeOverlay";
 import MadModeSections from "./components/mad/MadModeSections";
 import { useDarkMode } from "./hooks/useDarkMode";
@@ -39,27 +39,25 @@ import AppsManager from "./pages/admin/AppsManager";
 import AppMarketplaceSection from "./components/AppMarketplaceSection";
 import StorePage from "./pages/StorePage";
 
-import FuturisticContextMenu from "./components/ui/FuturisticContextMenu";
-import CSEIntroLoader from "./components/ui/CSEIntroLoader";
-
 function Portfolio({ isDark, toggle }) {
   return (
-    <div className="custom-cursor-active min-h-screen flex flex-col justify-between bg-white dark:bg-gray-950 text-gray-900 dark:text-white transition-colors duration-300">
+    <div className="min-h-screen flex flex-col justify-between bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white transition-colors duration-300 selection:bg-[#ff7e21]/30 selection:text-white">
       <a
         href="#projects"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-indigo-500 focus:text-white focus:rounded-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#ff7e21] focus:text-black focus:font-semibold"
       >
         Skip to content
       </a>
 
       <Navbar isDark={isDark} toggleDark={toggle} />
+      <GleamyRail />
 
       <main className="flex-1">
         <Hero />
-        <Projects />
-        <AppMarketplaceSection />
         <About />
         <Skills />
+        <Projects />
+        <AppMarketplaceSection />
         <GitHubStats />
         <Publications />
         <Resume />
@@ -72,12 +70,9 @@ function Portfolio({ isDark, toggle }) {
       <Footer />
       <AIChatbot />
       <CommandPalette />
-      <FlameCursor />
       <AudioPlayer />
-      <CSEIntroLoader />
-      <ThemeIntroLoader />
+      <GleamyLoader />
       <MadModeOverlay />
-      <FuturisticContextMenu />
     </div>
   );
 }
@@ -102,7 +97,6 @@ export default function App() {
 
           {/* Admin Panel (Nested & Protected) */}
           <Route path="/admin" element={<AdminLayout />}>
-            {/* Default route redirects to personal info */}
             <Route index element={<Navigate to="/admin/personal" replace />} />
             <Route path="personal" element={<PersonalInfoEditor />} />
             <Route path="projects" element={<ProjectsManager />} />

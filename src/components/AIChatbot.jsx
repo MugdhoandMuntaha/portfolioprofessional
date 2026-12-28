@@ -375,17 +375,10 @@ Instructions for Conversation:
         }}
         whileTap={{ scale: 0.95 }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-        className="fixed bottom-6 right-6 z-40 h-14 bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-2xl border border-white/20 cursor-pointer overflow-hidden group shadow-indigo-500/20"
+        className="fixed bottom-6 right-6 sm:bottom-[136px] sm:right-9 z-40 h-12 bg-[#141414] hover:bg-[#ff7e21] text-white hover:text-black flex items-center justify-center shadow-xl border border-white/20 hover:border-[#ff7e21] cursor-pointer overflow-hidden group transition-colors"
         aria-label="Toggle AI Assistant"
       >
-        {/* Glow Ring Effect */}
-        <div className="absolute inset-0 rounded-full bg-indigo-500/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 animate-ping" />
-        
-        {/* Conic Spinner border (underneath button) */}
-        {!isOpen && (
-          <div className="absolute inset-[-2px] rounded-full bg-gradient-to-r from-indigo-400 via-pink-500 to-violet-400 opacity-75 group-hover:opacity-100 blur-[1px] animate-spin -z-10 [animation-duration:3s]" />
-        )}
-
+        {/* Minimal active dot */}
         <div className="flex items-center justify-center gap-2.5 px-4 whitespace-nowrap">
           <AnimatePresence mode="wait">
             {isOpen ? (
@@ -397,7 +390,7 @@ Instructions for Conversation:
                 transition={{ duration: 0.2 }}
                 className="flex items-center justify-center"
               >
-                <X size={20} />
+                <X size={18} />
               </motion.div>
             ) : (
               <motion.div
@@ -408,14 +401,11 @@ Instructions for Conversation:
                 transition={{ duration: 0.2 }}
                 className="flex items-center justify-center relative"
               >
-                {/* Glowing Sparkle Bot SVG Icon */}
-                <svg className="w-5 h-5 text-white animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                <svg className="w-4 h-4 text-[#ff7e21] group-hover:text-black transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 21l-.813-5.096L3 15l5.187-.813L9 9l.813 5.187L15 15l-5.187.813zM18 10.5l-.563 3.563L14 14.5l3.437.438L18 18.5l.563-3.563L22 14.5l-3.438-.437L18 10.5z" />
                 </svg>
-                {/* Ping notification */}
-                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                <span className="absolute -top-1 -right-1 flex h-2 w-2">
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff7e21] group-hover:bg-black"></span>
                 </span>
               </motion.div>
             )}
@@ -446,7 +436,7 @@ Instructions for Conversation:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed bottom-24 right-6 z-40 w-[380px] max-w-[calc(100vw-2rem)] h-[520px] max-h-[70vh] flex flex-col bg-white/90 dark:bg-gray-950/85 border border-gray-200/70 dark:border-white/10 rounded-3xl shadow-[0_20px_50px_rgba(99,102,241,0.12)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden glass backdrop-blur-2xl"
+            className="fixed bottom-24 right-6 sm:bottom-[196px] sm:right-9 z-40 w-[380px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[68vh] flex flex-col bg-white/95 dark:bg-[#0a0a0a]/95 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden backdrop-blur-2xl"
           >
             {/* Ambient Background Glows */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 opacity-30 dark:opacity-20">

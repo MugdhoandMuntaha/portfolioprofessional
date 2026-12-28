@@ -1,31 +1,59 @@
 import { motion } from "framer-motion";
 
-export default function SectionHeading({ title, subtitle, align = "center", id }) {
+/**
+ * Gleamy editorial section eyebrow heading matching Figma "ABOUT US", "SERVICES", "PORTFOLIO"
+ * with crisp uppercase Poppins text and a 61px hairline underline.
+ */
+export default function SectionHeading({
+  title,
+  subtitle,
+  align = "left",
+  id,
+  watermark,
+}) {
+  const isCenter = align === "center";
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`mb-16 ${align === "center" ? "text-center" : "text-left"}`}
+      transition={{ duration: 0.55, ease: "easeOut" }}
+      className={`relative mb-12 md:mb-16 ${isCenter ? "text-center" : "text-left"}`}
     >
-      <h2
-        id={id}
-        className="text-3xl md:text-4xl lg:text-5xl font-bold font-heading text-gray-900 dark:text-white mb-4"
-      >
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">
-          {subtitle}
-        </p>
+      {watermark && (
+        <span
+          aria-hidden="true"
+          className="hidden md:block absolute -top-20 -left-8 text-[220px] lg:text-[320px] font-heading font-normal leading-none gleamy-outline-text select-none pointer-events-none -z-0"
+        >
+          {watermark}
+        </span>
       )}
-      <div className="mt-4 flex items-center gap-2 justify-center">
-        <span className="h-1 w-8 rounded-full bg-indigo-500/40" />
-        <span className="h-1 w-16 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" />
-        <span className="h-1 w-8 rounded-full bg-violet-500/40" />
+
+      <div className={`relative z-10 flex flex-col ${isCenter ? "items-center" : "items-start"}`}>
+        <h2
+          id={id}
+          className="text-2xl sm:text-3xl md:text-[40px] font-heading font-normal uppercase tracking-[0.04em] leading-[1.35] text-gray-950 dark:text-white"
+        >
+          {title}
+        </h2>
+
+        {/* Signature 61px hairline rule */}
+        <span
+          aria-hidden="true"
+          className="mt-3 block h-[1px] w-[61px] bg-gray-900 dark:bg-white/80"
+        />
+
+        {subtitle && (
+          <p
+            className={`mt-5 text-sm sm:text-base font-sans text-gray-600 dark:text-[#cbcbcb] leading-relaxed ${
+              isCenter ? "max-w-2xl mx-auto" : "max-w-xl"
+            }`}
+          >
+            {subtitle}
+          </p>
+        )}
       </div>
     </motion.div>
   );
 }
-

@@ -204,23 +204,7 @@ export default function CommandPalette() {
 
   return (
     <>
-      {/* Trigger hint pill */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2, duration: 0.5 }}
-        className="fixed bottom-6 left-6 z-30 hidden md:flex items-center gap-2 px-3.5 py-2.5 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border border-gray-200/50 dark:border-white/10 text-gray-500 dark:text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:border-indigo-500/30 transition-all duration-300 shadow-xl text-xs font-medium cursor-pointer group"
-        aria-label="Open command palette"
-      >
-        <Search size={14} className="group-hover:text-indigo-500 transition-colors" />
-        <span className="font-semibold">Search</span>
-        <kbd className="ml-1 px-1.5 py-0.5 rounded-md bg-gray-100 dark:bg-white/10 text-[10px] font-mono font-bold border border-gray-200/50 dark:border-white/5 text-gray-600 dark:text-gray-300">
-          ⌘K
-        </kbd>
-      </motion.button>
-
-      {/* Modal Overlay */}
+      {/* Modal Overlay (triggered via Header Search icon, Menu overlay, or Cmd/Ctrl+K) */}
       <AnimatePresence>
         {isOpen && (
           <div className="fixed inset-0 z-[70] flex items-start justify-center pt-[12vh] px-4">

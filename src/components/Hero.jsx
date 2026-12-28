@@ -1,19 +1,32 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ExternalLink, Sparkles, Gauge, Zap } from "lucide-react";
-import Button from "./ui/Button";
-import { SectionSkeleton } from "./ui/LoadingSkeleton";
+import { Play } from "lucide-react";
 import { usePersonalInfo, useHeroSubtitles } from "../hooks/useSupabaseData";
-import SakuraRain from "./ui/SakuraRain";
-import { useTheme } from "../hooks/useTheme";
 import { useMadMode } from "../hooks/useMadMode";
+import GleamyButton from "./ui/GleamyButton";
 import ThreeHeroScene from "./ui/ThreeHeroScene";
-import CIBuildStatusBadge from "./ui/CIBuildStatusBadge";
 import LiveCodingFeed from "./mad/LiveCodingFeed";
-import HeroTypingIndicator from "./mad/cs/HeroTypingIndicator";
-import HeroLoadBalancer from "./mad/cs/HeroLoadBalancer";
+import CIBuildStatusBadge from "./ui/CIBuildStatusBadge";
 
-function useTypingAnimation(words, typingSpeed = 100, deletingSpeed = 60, pauseTime = 2000) {
+const MARQUEE_LIGHT_WORDS = [
+  "AI & ML",
+  "Full-Stack",
+  "UI/UX",
+  "Cloud Systems",
+  "Cybersecurity",
+  "Research",
+];
+
+const MARQUEE_DARK_WORDS = [
+  "Creative Engineering",
+  "Machine Learning",
+  "React & Node",
+  "FastAPI",
+  "Computer Vision",
+  "BAUST CSE",
+];
+
+function useTypingAnimation(words, typingSpeed = 95, deletingSpeed = 55, pauseTime = 2000) {
   const [displayText, setDisplayText] = useState("");
   const [wordIndex, setWordIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
@@ -47,138 +60,42 @@ function useTypingAnimation(words, typingSpeed = 100, deletingSpeed = 60, pauseT
   return displayText;
 }
 
-function FloatingShapes() {
-  const shapes = [
-    { size: 300, x: "10%", y: "20%", delay: 0, color: "from-indigo-500/20 to-violet-500/20" },
-    { size: 200, x: "70%", y: "60%", delay: 2, color: "from-violet-500/15 to-pink-500/15" },
-    { size: 150, x: "80%", y: "10%", delay: 4, color: "from-cyan-500/15 to-indigo-500/15" },
-    { size: 100, x: "20%", y: "70%", delay: 1, color: "from-pink-500/10 to-orange-500/10" },
-  ];
-
+function MarqueeItems({ words, darkText = false }) {
+  const repeated = [...words, ...words, ...words, ...words];
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {shapes.map((shape, i) => (
-        <motion.div
-          key={i}
-          className={`absolute rounded-full bg-gradient-to-br ${shape.color} blur-3xl`}
-          style={{ width: shape.size, height: shape.size, left: shape.x, top: shape.y }}
-          animate={{ y: [0, -30, 0], x: [0, 15, 0], scale: [1, 1.1, 1] }}
-          transition={{ duration: 8, delay: shape.delay, repeat: Infinity, ease: "easeInOut" }}
-        />
+    <div className="flex items-center shrink-0">
+      {repeated.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="inline-flex items-center shrink-0">
+          <span
+            className={`font-label text-xl sm:text-2xl lg:text-[30px] font-normal uppercase tracking-[0.04em] whitespace-nowrap px-7 sm:px-10 ${
+              darkText ? "text-[#212121]" : "text-white"
+            }`}
+          >
+            {word}
+          </span>
+          <span
+            aria-hidden="true"
+            className="inline-block w-3.5 h-3.5 rounded-full bg-[#ff7e21] shrink-0"
+          />
+        </span>
       ))}
     </div>
   );
 }
 
-function ParticleField() {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let animationId;
-    let particles = [];
-
-    const resize = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
-    const count = Math.min(Math.floor((canvas.width * canvas.height) / 15000), 80);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        r: Math.random() * 1.5 + 0.5,
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const isDark = document.documentElement.classList.contains("dark");
-      const dotColor = isDark ? "rgba(99,102,241,0.35)" : "rgba(99,102,241,0.2)";
-      const lineColor = isDark ? "rgba(99,102,241,0.08)" : "rgba(99,102,241,0.05)";
-
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = dotColor;
-        ctx.fill();
-      });
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const dx = particles[i].x - particles[j].x;
-          const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = lineColor;
-            ctx.lineWidth = 0.5;
-            ctx.stroke();
-          }
-        }
-      }
-
-      animationId = requestAnimationFrame(animate);
-    };
-    animate();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-none"
-      aria-hidden="true"
-    />
-  );
-}
-
-function GridPattern() {
-  return (
-    <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05]">
-      <svg width="100%" height="100%">
-        <defs>
-          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" strokeWidth="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" className="text-gray-900 dark:text-white" />
-      </svg>
-    </div>
-  );
-}
-
 export default function Hero() {
-  const { theme } = useTheme();
   const { isMadMode } = useMadMode();
-  const { data: personal, loading: pLoading } = usePersonalInfo();
-  const { subtitles, loading: sLoading } = useHeroSubtitles();
+  const { data: personal } = usePersonalInfo();
+  const { subtitles } = useHeroSubtitles();
 
-  const fallbackSubtitles = subtitles.length > 0 ? subtitles : ["Developer"];
-  const typedText = useTypingAnimation(fallbackSubtitles);
+  const typedText = useTypingAnimation(
+    subtitles.length > 0 ? subtitles : ["Machine Learning Engineer"]
+  );
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      const offset = 80;
+      const offset = 64;
       const y = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -188,152 +105,170 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="Hero introduction"
-      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-gray-50 dark:bg-gray-950 pt-20 sm:pt-28 pb-16"
+      className="relative min-h-screen w-full overflow-hidden bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white flex flex-col justify-center pt-28 pb-36 lg:pb-28"
     >
-      {/* BMW M5 Cinematic Full-Bleed Background Image */}
-      {theme === "bmw" && (
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <div
-            className="absolute inset-0 bg-cover bg-center transform scale-105 transition-transform duration-1000"
-            style={{ backgroundImage: "url('/images/bmw_m5.jpg')" }}
-          />
-          {/* Dark Overlay vignette gradient for 100% text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-950 via-gray-950/75 to-gray-950/50" />
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-950/80 via-transparent to-gray-950/80" />
+      {/* Ambient Radial Ellipse Glow (matching Figma Ellipse 2) */}
+      <div className="absolute inset-0 gleamy-radial-glow pointer-events-none" />
+
+      {/* ===== SIGNATURE CROSSING DIAGONAL MARQUEE RIBBONS (Figma Strap2 & Strap1) ===== */}
+
+      {/* Light Ribbon (#FAFAFA) crossing right diagonal, clear of logo & H1 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden md:block absolute -right-[560px] lg:-right-[470px] xl:-right-[390px] top-[34%] w-[1500px] lg:w-[1650px] rotate-[43deg] z-[5] origin-center"
+      >
+        <div className="w-full overflow-hidden bg-[#fafafa] border-y border-black/10 py-4 lg:py-5 shadow-2xl">
+          <div className="animate-marquee-left">
+            <MarqueeItems words={MARQUEE_LIGHT_WORDS} darkText />
+          </div>
         </div>
-      )}
+      </div>
 
-      <FloatingShapes />
-      <ParticleField />
-      <GridPattern />
-      <SakuraRain />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-gray-50 dark:to-gray-950 pointer-events-none" />
+      {/* Dark Ribbon (#212121) crossing lower edge, clear of Hero CTAs */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute -left-[160px] -bottom-[26px] sm:-bottom-[18px] w-[1800px] lg:w-[2400px] -rotate-[6.5deg] sm:-rotate-[7.5deg] z-[8] origin-center"
+      >
+        <div className="w-full overflow-hidden bg-[#212121] border-y-[4px] border-white/10 py-3.5 sm:py-4 lg:py-5 shadow-2xl">
+          <div className="animate-marquee-right">
+            <MarqueeItems words={MARQUEE_DARK_WORDS} />
+          </div>
+        </div>
+      </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {pLoading || sLoading ? (
-          <SectionSkeleton type="hero" />
-        ) : (
-          <>
-            {/* Primary Portrait Photo for User Identity & Google Snippet Indexing */}
-            <motion.div
-              initial={false}
-              animate={{ scale: 1, opacity: 1 }}
-              className="relative mx-auto mb-5 w-28 h-28 sm:w-32 sm:h-32 group"
-            >
-              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-indigo-500 via-violet-500 to-pink-500 blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
-              <img
-                src="/images/junaid.png"
-                alt="Shah Md Al Junaid (Mugdho)"
-                width="128"
-                height="128"
-                className="relative w-full h-full rounded-full object-cover border-4 border-white dark:border-gray-900 shadow-2xl transition-transform duration-300 group-hover:scale-105"
-              />
-            </motion.div>
+      {/* ===== MAIN EDITORIAL TYPOGRAPHIC HERO CONTENT ===== */}
+      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 pb-20 sm:pb-24">
+        <div className="relative max-w-3xl">
+          {/* Giant Faint Outlined Watermark Letter "j" (matching Figma "g" 1:155) */}
+          <span
+            aria-hidden="true"
+            className="hidden sm:block absolute -top-20 -left-10 lg:-left-16 text-[240px] md:text-[320px] lg:text-[400px] font-heading lowercase font-normal leading-none gleamy-outline-text select-none pointer-events-none -z-10"
+          >
+            j
+          </span>
 
-            {/* Header Pill */}
-            {isMadMode ? (
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                className="mb-6 flex justify-center"
-              >
-                <CIBuildStatusBadge />
-              </motion.div>
-            ) : theme === "bmw" ? (
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/80 backdrop-blur-md border border-cyan-500/40 text-cyan-400 text-sm font-medium mb-6 shadow-[0_0_20px_rgba(0,153,255,0.4)]"
-              >
-                <div className="flex gap-1">
-                  <span className="w-2 h-4 bg-[#0099ff] -skew-x-[20deg] rounded-xs" />
-                  <span className="w-2 h-4 bg-[#003399] -skew-x-[20deg] rounded-xs" />
-                  <span className="w-2 h-4 bg-[#ff0000] -skew-x-[20deg] rounded-xs" />
-                </div>
-                <span className="font-mono font-bold tracking-widest text-white italic">
-                  BMW M5 COMPETITION V8 TWINTURBO
-                </span>
-              </motion.div>
-            ) : (
-              <motion.div
-                initial={false}
-                animate={{ opacity: 1, y: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-sm font-medium mb-6"
-              >
-                <Sparkles size={14} />
-                Available for opportunities • BAUST CSE
-              </motion.div>
-            )}
-
-            <motion.h1
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold font-heading text-gray-900 dark:text-white mb-5 tracking-tight drop-shadow-lg"
-            >
-              Hi, I'm{" "}
-              <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 bg-clip-text text-transparent">
+          {/* Subtle status / identity pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-wrap items-center gap-4 mb-5"
+          >
+            <img
+              src="/images/junaid.png"
+              alt="Shah Md Al Junaid (Mugdho)"
+              width="48"
+              height="48"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#ff7e21]/70 shadow-md"
+            />
+            <div className="font-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-gray-600 dark:text-[#cbcbcb] flex flex-wrap items-center gap-2.5">
+              <span className="text-gray-950 dark:text-white font-medium">
                 {personal?.name || "Shah Md Al Junaid"}
               </span>
-            </motion.h1>
-
-            <motion.div
-              initial={false}
-              animate={{ opacity: 1, y: 0 }}
-              className="text-xl sm:text-2xl md:text-3xl text-gray-600 dark:text-gray-300 mb-4 h-10 flex items-center justify-center font-heading drop-shadow-md"
-            >
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
               <span>{typedText || "Machine Learning Engineer"}</span>
-              <span className="ml-0.5 w-[3px] h-8 bg-indigo-500 animate-[blink_1s_infinite]" />
-            </motion.div>
+              <span className="inline-block w-[2px] h-3.5 bg-[#ff7e21] animate-[blink_1s_infinite]" />
+            </div>
+            {isMadMode && <CIBuildStatusBadge />}
+          </motion.div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="text-base sm:text-lg text-gray-500 dark:text-gray-300 max-w-xl mx-auto mb-8 drop-shadow-sm"
-            >
-              {personal?.tagline || ""}
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.9 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Button onClick={() => scrollTo("projects")} variant="primary" size="lg" icon={ExternalLink} iconPosition="right">
-                View Projects
-              </Button>
-              <Button onClick={() => scrollTo("contact")} variant="outline" size="lg">
-                Contact Me
-              </Button>
-            </motion.div>
-
-            {isMadMode && (
-              <div className="mb-12 space-y-6">
-                <ThreeHeroScene />
-                <LiveCodingFeed />
-              </div>
-            )}
-          </>
-        )}
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="mt-8 sm:mt-12 flex justify-center"
-        >
-          <motion.button
-            onClick={() => scrollTo("about")}
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-            className="p-2 rounded-full text-gray-400 hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors cursor-pointer"
-            aria-label="Scroll to about section"
+          {/* Iconic Staggered Headline with alternating White / Gray words (Figma 1:156) */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: "easeOut" }}
+            className="font-heading font-normal capitalize text-[38px] sm:text-[54px] md:text-[64px] lg:text-[74px] leading-[1.16] sm:leading-[1.18] tracking-[-0.015em]"
           >
-            <ArrowDown size={24} />
-          </motion.button>
-        </motion.div>
+            <span className="block">
+              <span className="text-gray-950 dark:text-white">AI.</span>
+              <span className="text-gray-400 dark:text-[#7e7e7e]">Systems</span>
+              <span className="text-gray-950 dark:text-white">.</span>
+              <span className="text-gray-500 dark:text-[#6f6f6f]">Product</span>
+              <span className="text-gray-700 dark:text-[#d0d0d0]">.</span>
+            </span>
+            <span className="block text-gray-950 dark:text-white">
+              Full-Stack Engineering.
+            </span>
+            <span className="block text-gray-950 dark:text-white">
+              &amp;More<span className="text-[#ff7e21]">.</span>
+            </span>
+          </motion.h1>
+
+          {/* Tagline + Editorial CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-6 sm:mt-7 flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-10"
+          >
+            <p className="text-sm sm:text-base font-sans text-gray-600 dark:text-[#cbcbcb] max-w-md leading-relaxed">
+              {personal?.tagline || "Build the Machines by Machines"} — B.Sc in CSE at BAUST, architecting performant web platforms and applied AI systems.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.35 }}
+            className="mt-7 flex flex-wrap items-center gap-8 sm:gap-12"
+          >
+            <GleamyButton onClick={() => scrollTo("projects")} alwaysShowAccent>
+              View Portfolio
+            </GleamyButton>
+            <GleamyButton
+              onClick={() => scrollTo("contact")}
+              alwaysShowAccent={false}
+              className="text-gray-700 dark:text-white/85 hover:text-white"
+            >
+              Contact us
+            </GleamyButton>
+          </motion.div>
+
+          {isMadMode && (
+            <div className="mt-12 space-y-6 max-w-3xl">
+              <ThreeHeroScene />
+              <LiveCodingFeed />
+            </div>
+          )}
+        </div>
       </div>
+
+      {/* ===== BOTTOM-RIGHT CIRCULAR WATCH/SCROLL BADGE (Figma Node 1:133) ===== */}
+      <button
+        type="button"
+        onClick={() => scrollTo("about")}
+        aria-label="Scroll to About Us section"
+        className="hidden sm:flex fixed right-7 bottom-7 z-30 w-[96px] h-[96px] items-center justify-center rounded-full bg-white/80 dark:bg-black/75 backdrop-blur-md p-1 shadow-xl group cursor-pointer"
+      >
+        <svg
+          viewBox="0 0 110 110"
+          className="w-full h-full animate-spin-slow text-gray-800 dark:text-white"
+        >
+          <defs>
+            <path
+              id="gleamyWatchPath"
+              d="M 55, 55 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"
+            />
+          </defs>
+          <text
+            fill="currentColor"
+            fontSize="9.2"
+            fontFamily="Roboto, sans-serif"
+            letterSpacing="3.3"
+            className="uppercase"
+          >
+            <textPath href="#gleamyWatchPath" startOffset="0%">
+              SCROLL • TO • EXPLORE •
+            </textPath>
+          </text>
+        </svg>
+        <span className="absolute w-[58px] h-[58px] rounded-full bg-gray-900 dark:bg-white flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-105">
+          <Play
+            size={16}
+            className="fill-[#ff7e21] text-[#ff7e21] rotate-90 transition-transform duration-300 group-hover:translate-y-0.5"
+          />
+        </span>
+      </button>
     </section>
   );
 }

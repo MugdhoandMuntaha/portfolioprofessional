@@ -1,39 +1,40 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Sun, Moon, Palette, Sparkles, Search, Check, Terminal, Play, ShoppingBag } from "lucide-react";
+import { Search, X, Sun, Moon, Terminal, Sparkles, ShoppingBag, ArrowUpRight, Palette, Check } from "lucide-react";
 import { useScrollspy } from "../hooks/useScrollspy";
 import { useTheme, themes } from "../hooks/useTheme";
+import { usePersonalInfo } from "../hooks/useSupabaseData";
 import Logo from "./ui/Logo";
 import VirtualIdCard from "./VirtualIdCard";
 import TerminalOverlay from "./ui/TerminalOverlay";
 
 const navLinks = [
-  { id: "hero", label: "Home" },
-  { id: "projects", label: "Projects" },
-  { id: "apps", label: "Apps" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "publications", label: "Publications" },
-  { id: "resume", label: "Resume" },
-  { id: "contact", label: "Contact" },
+  { id: "hero", label: "Home", index: "01" },
+  { id: "about", label: "About Us", index: "02" },
+  { id: "skills", label: "Expertise", index: "03" },
+  { id: "projects", label: "Portfolio", index: "04" },
+  { id: "apps", label: "Apps", index: "05" },
+  { id: "publications", label: "Research", index: "06" },
+  { id: "resume", label: "Resume", index: "07" },
+  { id: "contact", label: "Contact", index: "08" },
 ];
 
 export default function Navbar({ isDark, toggleDark }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [themeMenuOpen, setThemeMenuOpen] = useState(false);
   const [isVidOpen, setIsVidOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
   const { theme: currentTheme, setTheme } = useTheme();
+  const { data: personal } = usePersonalInfo();
   const activeSection = useScrollspy();
   const navigate = useNavigate();
   const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 36);
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       if (totalHeight > 0) {
         setScrollProgress((window.scrollY / totalHeight) * 100);
@@ -43,23 +44,27 @@ export default function Navbar({ isDark, toggleDark }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const handleEsc = (e) => {
+      if (e.key === "Escape" && menuOpen) setMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleEsc);
     };
-  }, [isOpen]);
+  }, [menuOpen]);
 
   const scrollTo = (id) => {
-    setIsOpen(false);
+    setMenuOpen(false);
     if (location.pathname !== "/") {
       navigate("/#" + id);
       return;
     }
     const el = document.getElementById(id);
     if (el) {
-      const offset = 80;
+      const offset = 64;
       const y = el.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
@@ -69,307 +74,294 @@ export default function Navbar({ isDark, toggleDark }) {
     window.dispatchEvent(new KeyboardEvent("keydown", { key: "k", metaKey: true }));
   };
 
+  const socialItems = [
+    { label: "GH", title: "GitHub", href: personal?.social?.github || "https://github.com/MugdhoandMuntaha" },
+    { label: "LI", title: "LinkedIn", href: personal?.social?.linkedin || "https://www.linkedin.com/in/shah-md-al-junaid-5b9b93402" },
+    { label: "TW", title: "Twitter / X", href: personal?.social?.twitter || "https://x.com/junaidmugdho" },
+    { label: "ML", title: "Email", href: `mailto:${personal?.email || "junaedalmugdho@gmail.com"}` },
+  ];
+
   return (
     <>
-      {/* Top Reading Progress Bar */}
+      {/* Subtle 2px signature orange reading progress hairline */}
       <div
-        className="fixed top-0 left-0 right-0 h-0.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-pink-500 z-[60] transition-all duration-150"
-        style={{ width: `${scrollProgress}%` }}
+        className="fixed top-0 left-0 right-0 h-[2px] z-[70] pointer-events-none"
         aria-hidden="true"
-      />
-
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "py-2 sm:py-3" : "py-4 sm:py-5"
-        }`}
       >
         <div
-          className={`mx-auto px-4 sm:px-6 transition-all duration-300 ${
-            scrolled
-              ? "max-w-7xl rounded-2xl md:rounded-full bg-white/80 dark:bg-gray-950/80 backdrop-blur-2xl border border-gray-200/60 dark:border-white/10 shadow-lg shadow-indigo-500/5"
-              : "max-w-7xl bg-transparent"
-          }`}
-        >
-          <div className="flex items-center justify-between h-14 sm:h-16 md:h-18">
-            {/* Logo */}
+          className="h-full bg-[#ff7e21] transition-all duration-150"
+          style={{ width: `${scrollProgress}%` }}
+        />
+      </div>
+
+      {/* Gleamy 3-column Minimalist Header matching Figma Frame 1:45 */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-white/90 dark:bg-black/85 backdrop-blur-xl border-b border-black/10 dark:border-white/10 py-3.5"
+            : "bg-transparent py-6"
+        }`}
+      >
+        <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 flex items-center justify-between">
+          {/* Left: Uppercase Social Links with #FF7E21 dot separators */}
+          <div className="hidden md:flex items-center gap-3.5 lg:gap-4 font-heading text-[13px] tracking-[0.06em] uppercase text-gray-800 dark:text-white">
+            {socialItems.map((item, idx) => (
+              <div key={item.label} className="flex items-center gap-3.5 lg:gap-4">
+                <a
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  title={item.title}
+                  className="hover:text-[#ff7e21] transition-colors cursor-pointer"
+                >
+                  {item.label}
+                </a>
+                {idx < socialItems.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="w-[5px] h-[5px] rounded-full bg-[#ff7e21] shrink-0"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Mobile left spacer / compact brand link on small screens */}
+          <div className="md:hidden flex items-center gap-3">
             <button
-              onClick={() => scrollTo("hero")}
-              className="flex items-center group w-auto cursor-pointer focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl"
-              aria-label="Scroll to top"
+              type="button"
+              onClick={triggerCmdK}
+              aria-label="Search"
+              className="p-2 text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
             >
-              <Logo className="h-9 sm:h-11 md:h-12 w-auto transition-transform group-hover:scale-105" />
+              <Search size={18} />
+            </button>
+          </div>
+
+          {/* Center: Minimalist Wordmark Logo */}
+          <button
+            type="button"
+            onClick={() => scrollTo("hero")}
+            className="cursor-pointer focus-visible:ring-2 focus-visible:ring-[#ff7e21] rounded-md px-1"
+            aria-label="Scroll to top"
+          >
+            <Logo />
+          </button>
+
+          {/* Right: Search Icon | Vertical Hairline | MENU + Asymmetric Bars */}
+          <div className="flex items-center gap-4 sm:gap-7">
+            <button
+              type="button"
+              onClick={triggerCmdK}
+              aria-label="Open command search (Cmd+K)"
+              title="Search (⌘K)"
+              className="hidden md:inline-flex items-center justify-center text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
+            >
+              <Search size={18} strokeWidth={1.75} />
             </button>
 
-            {/* Desktop Nav Items (Upgraded Font Size & Spacing) */}
-            <div className="hidden lg:flex items-center gap-1.5 bg-gray-100/50 dark:bg-white/5 p-1.5 rounded-full border border-gray-200/30 dark:border-white/5 shadow-inner">
-              {navLinks.map((link) => {
-                const isActive = activeSection === link.id;
-                return (
-                  <button
-                    key={link.id}
-                    onClick={() => scrollTo(link.id)}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`relative px-4 py-2 text-sm font-bold rounded-full transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "text-indigo-600 dark:text-indigo-400"
-                        : "text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-                    }`}
-                  >
-                    {link.label}
-                    {isActive && (
-                      <motion.span
-                        layoutId="navIndicator"
-                        className="absolute inset-0 bg-white dark:bg-white/10 rounded-full shadow-sm -z-10"
-                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+            <span
+              aria-hidden="true"
+              className="hidden md:block h-8 w-[1px] bg-black/15 dark:bg-white/25"
+            />
 
-            {/* Right side controls */}
-            <div className="flex items-center gap-2">
-              {/* Terminal CLI Button */}
-              <motion.button
-                onClick={() => setIsTerminalOpen(true)}
-                whileTap={{ scale: 0.95 }}
-                className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-emerald-600 dark:text-emerald-400 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer border border-emerald-500/20 shadow-xs"
-                aria-label="Open Terminal CLI Mode"
-                title="Terminal Mode (Ctrl+T)"
-              >
-                <Terminal size={17} />
-              </motion.button>
-
-              {/* Cmd+K Search Button */}
-              <button
-                onClick={triggerCmdK}
-                className="hidden xl:flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-500 dark:text-gray-400 bg-gray-100/70 dark:bg-white/5 hover:bg-gray-200 dark:hover:bg-white/10 border border-gray-200/50 dark:border-white/10 rounded-2xl transition-all cursor-pointer shadow-xs"
-                aria-label="Open search command palette"
-              >
-                <Search size={14} className="text-indigo-500" />
-                <span>Search</span>
-                <kbd className="px-1.5 py-0.5 rounded bg-white dark:bg-white/10 text-[10px] font-mono font-bold shadow-xs">
-                  ⌘K
-                </kbd>
-              </button>
-
-              {/* Play Store Button */}
-              <Link
-                to="/store"
-                className="flex items-center gap-1.5 px-3 py-2 text-xs font-extrabold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-pink-500/10 hover:from-indigo-500/20 hover:to-pink-500/20 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 transition-all shadow-xs cursor-pointer font-heading"
-                title="Open Junaid Play Store"
-              >
-                <Play size={12} className="fill-indigo-500 text-indigo-500" />
-                <span className="hidden sm:inline">Store</span>
-              </Link>
-
-              {/* VID Button */}
-              <motion.button
-                onClick={() => setIsVidOpen(true)}
-                whileTap={{ scale: 0.95 }}
-                className="hidden sm:flex px-4 py-2 text-xs font-extrabold uppercase tracking-wider rounded-2xl bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-indigo-500/5 dark:from-white/5 dark:via-white/10 dark:to-white/5 border border-indigo-500/20 dark:border-white/10 text-indigo-600 dark:text-indigo-400 hover:border-indigo-500 dark:hover:border-indigo-400 hover:bg-indigo-500/10 dark:hover:bg-white/15 transition-all duration-200 cursor-pointer shadow-xs items-center gap-1.5 font-heading"
-                aria-label="Open Virtual ID Card"
-              >
-                <Sparkles size={13} className="animate-pulse text-indigo-500" />
-                VID
-              </motion.button>
-
-              {/* Theme Selector Dropdown */}
-              <div className="relative">
-                <motion.button
-                  onClick={() => setThemeMenuOpen(!themeMenuOpen)}
-                  whileTap={{ scale: 0.9 }}
-                  className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors flex items-center justify-center cursor-pointer"
-                  aria-label="Select theme"
-                  aria-expanded={themeMenuOpen}
-                >
-                  <Palette size={17} />
-                </motion.button>
-
-                <AnimatePresence>
-                  {themeMenuOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-30"
-                        onClick={() => setThemeMenuOpen(false)}
-                      />
-                      <motion.div
-                        initial={{ opacity: 0, y: 10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                        transition={{ duration: 0.15 }}
-                        className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-900 border border-gray-200/50 dark:border-white/10 rounded-2xl shadow-xl p-2 z-40"
-                      >
-                        <p className="text-xs font-semibold text-gray-400 dark:text-gray-500 px-3 py-1.5 uppercase tracking-wider">
-                          Themes
-                        </p>
-                        <div className="space-y-0.5">
-                          {themes.map((t) => {
-                            const isSelected = currentTheme === t.id;
-                            return (
-                              <button
-                                key={t.id}
-                                onClick={() => {
-                                  setTheme(t.id);
-                                  setThemeMenuOpen(false);
-                                }}
-                                className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors text-left cursor-pointer ${
-                                  isSelected
-                                    ? "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400"
-                                    : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
-                                }`}
-                              >
-                                <div className="flex items-center gap-2.5">
-                                  <span className={`w-3.5 h-3.5 rounded-full ${t.color} border border-black/10`} />
-                                  {t.label}
-                                </div>
-                                {isSelected && <Check size={14} className="text-indigo-500" />}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    </>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Dark / Light Toggle */}
-              <motion.button
-                onClick={toggleDark}
-                whileTap={{ scale: 0.9 }}
-                className="p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label="Toggle dark mode"
-              >
-                <AnimatePresence mode="wait">
-                  {isDark ? (
-                    <motion.div
-                      key="sun"
-                      initial={{ rotate: -90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: 90, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Sun size={17} />
-                    </motion.div>
-                  ) : (
-                    <motion.div
-                      key="moon"
-                      initial={{ rotate: 90, opacity: 0 }}
-                      animate={{ rotate: 0, opacity: 1 }}
-                      exit={{ rotate: -90, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      <Moon size={17} />
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.button>
-
-              {/* Mobile Menu Drawer Toggle */}
-              <motion.button
-                onClick={() => setIsOpen(!isOpen)}
-                whileTap={{ scale: 0.9 }}
-                className="lg:hidden p-2.5 rounded-2xl bg-gray-100/70 dark:bg-white/10 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20 transition-colors cursor-pointer"
-                aria-label="Toggle menu"
-                aria-expanded={isOpen}
-              >
-                {isOpen ? <X size={20} /> : <Menu size={20} />}
-              </motion.button>
-            </div>
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open navigation menu"
+              className="inline-flex items-center gap-4 group cursor-pointer text-gray-900 dark:text-white hover:text-[#ff7e21] transition-colors"
+            >
+              <span className="font-heading text-[13px] tracking-[0.06em] uppercase hidden sm:inline">
+                Menu
+              </span>
+              {/* Iconic 2-line asymmetric menu bars matching Figma Group 8710 */}
+              <span className="flex flex-col items-end gap-[6px] w-7">
+                <span className="block h-[2px] w-7 bg-current transition-all duration-300 group-hover:bg-[#ff7e21]" />
+                <span className="block h-[2px] w-[19px] bg-current transition-all duration-300 group-hover:w-7 group-hover:bg-[#ff7e21]" />
+              </span>
+            </button>
           </div>
         </div>
-      </motion.nav>
+      </header>
 
-      {/* Mobile Navigation Sheet */}
+      {/* Fullscreen Editorial Gleamy Navigation Overlay */}
       <AnimatePresence>
-        {isOpen && (
+        {menuOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 lg:hidden"
+            transition={{ duration: 0.28 }}
+            className="fixed inset-0 z-[80] bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white overflow-y-auto"
           >
-            <div
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setIsOpen(false)}
-            />
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 25, stiffness: 220 }}
-              className="absolute right-0 top-0 bottom-0 w-80 bg-white dark:bg-gray-950 shadow-2xl border-l border-gray-200 dark:border-white/10 p-6 pt-20 flex flex-col justify-between"
+            {/* Ambient radial glow + giant watermark */}
+            <div className="fixed inset-0 gleamy-radial-glow pointer-events-none" />
+            <span
+              aria-hidden="true"
+              className="hidden md:block fixed -bottom-24 right-8 text-[360px] font-heading lowercase leading-none gleamy-outline-text pointer-events-none select-none"
             >
-              <div className="space-y-1">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3 px-3">
-                  Navigation
-                </p>
+              j
+            </span>
+
+            {/* Overlay Header */}
+            <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 py-6 flex items-center justify-between relative z-10 border-b border-black/10 dark:border-white/10">
+              <Logo />
+
+              <div className="flex items-center gap-5">
+                <button
+                  type="button"
+                  onClick={toggleDark}
+                  className="p-2 text-gray-700 dark:text-white/80 hover:text-[#ff7e21] transition-colors cursor-pointer"
+                  aria-label="Toggle light or dark mode"
+                >
+                  {isDark ? <Sun size={18} /> : <Moon size={18} />}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setMenuOpen(false)}
+                  className="inline-flex items-center gap-3 font-heading text-[13px] tracking-[0.06em] uppercase hover:text-[#ff7e21] transition-colors cursor-pointer"
+                  aria-label="Close navigation menu"
+                >
+                  <span>Close</span>
+                  <X size={20} />
+                </button>
+              </div>
+            </div>
+
+            {/* Overlay Body */}
+            <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-12 lg:py-16 grid lg:grid-cols-12 gap-12 relative z-10">
+              {/* Primary Navigation Links */}
+              <nav className="lg:col-span-7 flex flex-col gap-3 sm:gap-4" aria-label="Primary navigation">
                 {navLinks.map((link, i) => {
                   const isActive = activeSection === link.id;
                   return (
                     <motion.button
                       key={link.id}
-                      initial={{ opacity: 0, x: 20 }}
+                      initial={{ opacity: 0, x: -24 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.04 * i }}
+                      transition={{ delay: 0.03 * i, duration: 0.3 }}
                       onClick={() => scrollTo(link.id)}
-                      className={`w-full flex items-center justify-between text-left px-4 py-3.5 rounded-2xl text-base font-bold transition-all cursor-pointer ${
-                        isActive
-                          ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
-                          : "text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-white/5"
+                      className={`group flex items-baseline gap-5 text-left py-1.5 cursor-pointer transition-colors ${
+                        isActive ? "text-[#ff7e21]" : "text-gray-900 dark:text-white hover:text-[#ff7e21]"
                       }`}
                     >
-                      {link.label}
-                      {isActive && <div className="w-2.5 h-2.5 rounded-full bg-indigo-500" />}
+                      <span className="font-label text-xs tracking-[0.1em] text-[#ff7e21]">
+                        {link.index}
+                      </span>
+                      <span className="font-heading text-3xl sm:text-5xl font-normal uppercase tracking-[0.02em] transition-transform duration-200 group-hover:translate-x-2">
+                        {link.label}
+                      </span>
+                      <ArrowUpRight
+                        size={24}
+                        className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-[#ff7e21]"
+                      />
                     </motion.button>
                   );
                 })}
+              </nav>
+
+              {/* Secondary Tools & Info Column */}
+              <div className="lg:col-span-5 flex flex-col justify-between gap-10 lg:pl-10 lg:border-l border-black/10 dark:border-white/10">
+                <div className="space-y-6">
+                  <p className="font-label text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-[#7e7e7e]">
+                    Interactive Tools &amp; Routes
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <Link
+                      to="/store"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center justify-between px-5 py-4 bg-black/5 dark:bg-[#141414] border border-black/10 dark:border-white/10 hover:border-[#ff7e21] transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-3 font-heading text-sm uppercase tracking-[0.04em]">
+                        <ShoppingBag size={16} className="text-[#ff7e21]" />
+                        App Marketplace
+                      </span>
+                      <ArrowUpRight size={16} className="text-[#ff7e21]" />
+                    </Link>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setIsVidOpen(true);
+                      }}
+                      className="flex items-center justify-between px-5 py-4 bg-black/5 dark:bg-[#141414] border border-black/10 dark:border-white/10 hover:border-[#ff7e21] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="flex items-center gap-3 font-heading text-sm uppercase tracking-[0.04em]">
+                        <Sparkles size={16} className="text-[#ff7e21]" />
+                        Virtual ID Card
+                      </span>
+                      <ArrowUpRight size={16} className="text-[#ff7e21]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setIsTerminalOpen(true);
+                      }}
+                      className="flex items-center justify-between px-5 py-4 bg-black/5 dark:bg-[#141414] border border-black/10 dark:border-white/10 hover:border-[#ff7e21] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="flex items-center gap-3 font-heading text-sm uppercase tracking-[0.04em]">
+                        <Terminal size={16} className="text-[#ff7e21]" />
+                        Terminal CLI Mode
+                      </span>
+                      <ArrowUpRight size={16} className="text-[#ff7e21]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        triggerCmdK();
+                      }}
+                      className="flex items-center justify-between px-5 py-4 bg-black/5 dark:bg-[#141414] border border-black/10 dark:border-white/10 hover:border-[#ff7e21] transition-colors cursor-pointer text-left"
+                    >
+                      <span className="flex items-center gap-3 font-heading text-sm uppercase tracking-[0.04em]">
+                        <Search size={16} className="text-[#ff7e21]" />
+                        Command Palette
+                      </span>
+                      <kbd className="text-[11px] font-mono text-gray-500 dark:text-[#cbcbcb]">⌘K</kbd>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Color Accent Themes */}
+                <div className="space-y-3">
+                  <p className="font-label text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-[#7e7e7e] flex items-center gap-2">
+                    <Palette size={13} /> Accent Palette
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {themes.map((t) => {
+                      const active = currentTheme === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => setTheme(t.id)}
+                          className={`inline-flex items-center gap-2 px-3 py-1.5 text-xs font-label uppercase tracking-[0.05em] border transition-colors cursor-pointer ${
+                            active
+                              ? "border-[#ff7e21] text-[#ff7e21] bg-[#ff7e21]/10"
+                              : "border-black/15 dark:border-white/15 text-gray-600 dark:text-[#cbcbcb] hover:border-black/40 dark:hover:border-white/40"
+                          }`}
+                        >
+                          <span className={`w-2.5 h-2.5 rounded-full ${t.color}`} />
+                          {t.label}
+                          {active && <Check size={12} />}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-black/10 dark:border-white/10 text-xs font-label uppercase tracking-[0.08em] text-gray-500 dark:text-[#7e7e7e] space-y-1">
+                  <p className="text-gray-900 dark:text-white">{personal?.email || "junaedalmugdho@gmail.com"}</p>
+                  <p>{personal?.location || "Rangpur, Bangladesh"} • BAUST CSE</p>
+                </div>
               </div>
-
-              {/* Mobile Footer Actions */}
-              <div className="space-y-3 pt-6 border-t border-gray-100 dark:border-white/5">
-                <Link
-                  to="/store"
-                  onClick={() => setIsOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-indigo-600 text-white font-bold text-sm shadow-md cursor-pointer hover:bg-indigo-700 transition-all font-heading"
-                >
-                  <Play size={15} className="fill-white" />
-                  Junaid Play Store (Apps)
-                </Link>
-
-                <button
-                  onClick={() => {
-                    setIsOpen(false);
-                    triggerCmdK();
-                  }}
-                  className="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 font-bold text-sm"
-                >
-                  <span className="flex items-center gap-2">
-                    <Search size={16} className="text-indigo-500" /> Search Palette
-                  </span>
-                  <kbd className="px-2 py-0.5 rounded bg-white dark:bg-white/10 text-xs font-mono font-bold">
-                    ⌘K
-                  </kbd>
-                </button>
-
-                <button
-                  onClick={() => {
-                    setIsOpen(false);
-                    setIsVidOpen(true);
-                  }}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-indigo-600 to-violet-600 text-white font-bold text-sm shadow-md cursor-pointer hover:opacity-95 transition-all font-heading"
-                >
-                  <Sparkles size={16} />
-                  Virtual ID Card (VID)
-                </button>
-              </div>
-            </motion.div>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

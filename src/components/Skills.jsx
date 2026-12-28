@@ -1,267 +1,206 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import {
-  Code2,
-  Layout,
-  Server,
-  Wrench,
-  Brain,
-  ShieldCheck,
-  Cloud,
-  Cpu,
-  Flame,
-  Sparkles,
-  Zap,
-  Globe,
-  Database,
-  Lock,
-  Boxes,
-  Terminal,
-  CheckCircle2,
-  Layers,
-  Award,
-} from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
-import ScrollReveal from "./ui/ScrollReveal";
+import GleamyButton from "./ui/GleamyButton";
 import { useSkills } from "../hooks/useSupabaseData";
-import { SectionSkeleton } from "./ui/LoadingSkeleton";
 
-const categoryIconMap = {
-  Code2: Code2,
-  Layout: Layout,
-  Server: Server,
-  Wrench: Wrench,
-  Brain: Brain,
-  ShieldCheck: ShieldCheck,
-  Cloud: Cloud,
-  Cpu: Cpu,
-  Flame: Flame,
-  Globe: Globe,
-};
-
-// Skill-specific gradient palettes
-const gradientPairs = [
-  { start: "#6366f1", end: "#a855f7", text: "text-indigo-400", border: "hover:border-indigo-500/50", glow: "hover:shadow-indigo-500/20" }, // Indigo -> Purple
-  { start: "#3b82f6", end: "#06b6d4", text: "text-cyan-400", border: "hover:border-cyan-500/50", glow: "hover:shadow-cyan-500/20" },     // Blue -> Cyan
-  { start: "#10b981", end: "#14b8a6", text: "text-emerald-400", border: "hover:border-emerald-500/50", glow: "hover:shadow-emerald-500/20" }, // Emerald -> Teal
-  { start: "#f59e0b", end: "#ef4444", text: "text-amber-400", border: "hover:border-amber-500/50", glow: "hover:shadow-amber-500/20" },   // Amber -> Red
-  { start: "#ec4899", end: "#8b5cf6", text: "text-pink-400", border: "hover:border-pink-500/50", glow: "hover:shadow-pink-500/20" },    // Pink -> Violet
-  { start: "#8b5cf6", end: "#6366f1", text: "text-violet-400", border: "hover:border-violet-500/50", glow: "hover:shadow-violet-500/20" }, // Violet -> Indigo
+/**
+ * Editorial Services & Technical Expertise section directly mirroring
+ * Figma frame 1:257 ("Services"):
+ * - Giant outlined "S" watermark
+ * - 3-column typographic layout with clean descriptions & "Know more" CTAs
+ * - Dynamic Supabase skill bars reveal seamlessly underneath when available
+ * - Giant faint outlined background text "THE CRE8TIVE" / "THE ENGINEER"
+ */
+const CORE_SERVICES = [
+  {
+    id: "ai",
+    title: "AI & ML Systems.",
+    description:
+      "Architecting deep learning transformers, medical imaging U-Nets, RAG semantic search pipelines, and production-ready inference APIs built for speed and accuracy.",
+    stack: [
+      { name: "PyTorch / TensorFlow", level: 92 },
+      { name: "Computer Vision (U-Net / OpenCV)", level: 88 },
+      { name: "LangChain & Vector RAG", level: 86 },
+      { name: "Python & FastAPI Inference", level: 94 },
+    ],
+  },
+  {
+    id: "tech",
+    title: "Full-Stack Tech.",
+    description:
+      "Building responsive, resilient web platforms and mobile applications from pixel-accurate React interfaces to scalable PostgreSQL, Supabase, and Node.js edge backends.",
+    stack: [
+      { name: "React / Next.js / Vite", level: 95 },
+      { name: "TypeScript & Node.js", level: 90 },
+      { name: "Tailwind CSS & Motion", level: 93 },
+      { name: "PostgreSQL & Supabase", level: 89 },
+    ],
+  },
+  {
+    id: "security",
+    title: "Security & UX.",
+    description:
+      "Combining zero-trust defense, adversarial robustness, and clean human-centered design systems to ship software that feels effortless and stays hardened against threats.",
+    stack: [
+      { name: "Zero-Trust & OAuth2 / JWT", level: 87 },
+      { name: "Malware & Threat Analysis", level: 84 },
+      { name: "Figma & Design Systems", level: 90 },
+      { name: "Docker & CI/CD Pipelines", level: 85 },
+    ],
+  },
 ];
 
-function getLevelBadge(level) {
-  if (level >= 90) return { label: "Master", color: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" };
-  if (level >= 82) return { label: "Expert", color: "bg-indigo-500/10 text-indigo-400 border-indigo-500/30" };
-  if (level >= 75) return { label: "Advanced", color: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30" };
-  return { label: "Proficient", color: "bg-violet-500/10 text-violet-400 border-violet-500/30" };
-}
-
-function SkillCard({ skill, index }) {
-  const radius = 34;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (skill.level / 100) * circumference;
-
-  const palette = gradientPairs[index % gradientPairs.length];
-  const gradientId = `skillGradient-${skill.name.replace(/[^a-zA-Z0-9]/g, "")}-${index}`;
-  const badge = getLevelBadge(skill.level);
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 25, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -15, scale: 0.95 }}
-      transition={{ duration: 0.35, delay: index * 0.04 }}
-      whileHover={{ y: -6, scale: 1.03 }}
-      className={`group relative flex flex-col items-center p-6 rounded-3xl bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 ${palette.border} transition-all duration-300 shadow-xl shadow-black/5 hover:shadow-2xl ${palette.glow}`}
-    >
-      {/* Ambient background glow on hover */}
-      <div
-        className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl pointer-events-none -z-10"
-        style={{
-          background: `radial-gradient(circle at center, ${palette.start}15 0%, transparent 70%)`,
-        }}
-      />
-
-      {/* Top Level Badge */}
-      <div className="w-full flex items-center justify-between mb-3 text-[10px] font-bold">
-        <span className={`px-2 py-0.5 rounded-full border ${badge.color} uppercase tracking-wider`}>
-          {badge.label}
-        </span>
-        <Sparkles size={12} className={`${palette.text} opacity-0 group-hover:opacity-100 transition-opacity`} />
-      </div>
-
-      {/* Circular Progress Ring */}
-      <div className="relative w-22 h-22 my-2">
-        <svg className="w-full h-full transform -rotate-90 drop-shadow-md" viewBox="0 0 88 88">
-          {/* Track Circle */}
-          <circle
-            cx="44"
-            cy="44"
-            r={radius}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="5"
-            className="text-gray-100 dark:text-white/10"
-          />
-          {/* Dynamic Progress Circle */}
-          <motion.circle
-            cx="44"
-            cy="44"
-            r={radius}
-            fill="none"
-            stroke={`url(#${gradientId})`}
-            strokeWidth="5.5"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            initial={{ strokeDashoffset: circumference }}
-            whileInView={{ strokeDashoffset }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: index * 0.05, ease: "easeOut" }}
-          />
-          <defs>
-            <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor={palette.start} />
-              <stop offset="100%" stopColor={palette.end} />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        {/* Center Percentage Display */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <span className="text-base font-extrabold text-gray-900 dark:text-white tracking-tight font-mono">
-            {skill.level}%
-          </span>
-        </div>
-      </div>
-
-      {/* Skill Name */}
-      <h4 className="text-xs md:text-sm font-bold text-gray-800 dark:text-gray-100 text-center mt-2 group-hover:text-indigo-500 dark:group-hover:text-indigo-400 transition-colors font-heading leading-tight">
-        {skill.name}
-      </h4>
-    </motion.div>
-  );
-}
-
 export default function Skills() {
-  const { categories: skillCategories, loading } = useSkills();
-  const [activeCategory, setActiveCategory] = useState(null);
+  const { categories: skillCategories } = useSkills();
+  const [activeServiceId, setActiveServiceId] = useState("ai");
 
-  useEffect(() => {
-    if (skillCategories && skillCategories.length > 0 && !activeCategory) {
-      setActiveCategory(skillCategories[0].id);
-    }
-  }, [skillCategories, activeCategory]);
+  const activeService =
+    CORE_SERVICES.find((s) => s.id === activeServiceId) || CORE_SERVICES[0];
 
-  if (loading) {
-    return (
-      <section
-        id="skills"
-        className="py-24 md:py-32 bg-gray-50 dark:bg-gray-900/50 relative overflow-hidden"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <SectionSkeleton type="skills" />
-        </div>
-      </section>
-    );
-  }
-
-  if (!skillCategories || skillCategories.length === 0) {
-    return null;
-  }
-
-  const currentCategory = skillCategories.find((c) => c.id === activeCategory) || skillCategories[0];
+  const hasRemoteSkills = skillCategories && skillCategories.length > 0;
 
   return (
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="py-24 md:py-32 bg-gray-50 dark:bg-gray-900/50 relative overflow-hidden"
+      className="relative py-28 md:py-36 bg-[#fafafa] dark:bg-black text-gray-950 dark:text-white overflow-hidden border-t border-black/5 dark:border-white/5"
     >
-      {/* Dynamic Background Mesh Gradients */}
-      <div className="absolute top-1/3 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-indigo-500/10 via-violet-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/3 right-1/4 translate-x-1/2 translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-l from-pink-500/10 via-cyan-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+      {/* Ambient radial glow */}
+      <div className="absolute inset-0 gleamy-radial-glow pointer-events-none" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeading
-          id="skills-heading"
-          title="Skills & Expertise"
-          subtitle="A comprehensive overview of tools, frameworks, security protocols, and machine learning architectures I engineer with"
-        />
+      {/* Giant faint outlined bottom banner typography matching Figma 1:349 */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden sm:block absolute -bottom-10 left-0 right-0 whitespace-nowrap font-heading font-bold uppercase text-[110px] md:text-[150px] lg:text-[190px] leading-none tracking-[0.02em] gleamy-outline-text-strong"
+      >
+        THE CRE8TIVE ENGINEER
+      </span>
 
-        {/* Feature Highlight Pills */}
-        <ScrollReveal className="mb-10 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-gray-500 dark:text-gray-400">
-          <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-white/5 border border-gray-200/60 dark:border-white/10 flex items-center gap-1.5 shadow-xs">
-            <Zap size={14} className="text-amber-500" /> High-Performance Full Stack
-          </span>
-          <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-white/5 border border-gray-200/60 dark:border-white/10 flex items-center gap-1.5 shadow-xs">
-            <Brain size={14} className="text-violet-500" /> Deep Learning & Computer Vision
-          </span>
-          <span className="px-3.5 py-1.5 rounded-full bg-white dark:bg-white/5 border border-gray-200/60 dark:border-white/10 flex items-center gap-1.5 shadow-xs">
-            <ShieldCheck size={14} className="text-emerald-500" /> Zero-Trust Security & Cryptography
-          </span>
-        </ScrollReveal>
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 relative z-10">
+        <SectionHeading id="skills-heading" title="Services" align="left" />
 
-        {/* Category Tabs Bar */}
-        <ScrollReveal>
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mb-12">
-            {skillCategories.map((category) => {
-              // Try to map icon, fallback to default
-              let Icon = categoryIconMap[category.icon];
-              if (!Icon) {
-                const lowerTitle = category.title.toLowerCase();
-                if (lowerTitle.includes("ai") || lowerTitle.includes("intelligence") || lowerTitle.includes("data")) Icon = Brain;
-                else if (lowerTitle.includes("cyber") || lowerTitle.includes("security")) Icon = ShieldCheck;
-                else if (lowerTitle.includes("cloud") || lowerTitle.includes("devops") || lowerTitle.includes("infra")) Icon = Cloud;
-                else if (lowerTitle.includes("hardware") || lowerTitle.includes("iot")) Icon = Cpu;
-                else if (lowerTitle.includes("game") || lowerTitle.includes("graphics")) Icon = Flame;
-                else Icon = Code2;
-              }
-
-              const isActive = activeCategory === category.id;
-
-              return (
-                <motion.button
-                  key={category.id}
-                  onClick={() => setActiveCategory(category.id)}
-                  whileTap={{ scale: 0.95 }}
-                  className={`relative flex items-center gap-2 px-5 py-3 rounded-2xl text-xs md:text-sm font-bold transition-all duration-300 cursor-pointer ${
-                    isActive
-                      ? "text-white shadow-lg shadow-indigo-500/25"
-                      : "text-gray-600 dark:text-gray-400 bg-white/80 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 hover:bg-gray-100 dark:hover:bg-white/10 hover:border-indigo-300 dark:hover:border-indigo-500/30"
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="skillActiveTab"
-                      className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-600 rounded-2xl"
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10 flex items-center gap-2">
-                    <Icon size={16} />
-                    {category.title}
-                  </span>
-                </motion.button>
-              );
-            })}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Watermark Letter "S" (Figma Node 1:346) */}
+          <div className="hidden lg:flex lg:col-span-3 items-start">
+            <span
+              aria-hidden="true"
+              className="font-heading font-normal text-[320px] xl:text-[390px] leading-[0.8] gleamy-outline-text select-none -ml-4 -mt-6"
+            >
+              S
+            </span>
           </div>
-        </ScrollReveal>
 
-        {/* Skills Grid */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeCategory}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5"
-          >
-            {currentCategory?.skills.map((skill, index) => (
-              <SkillCard key={skill.name} skill={skill} index={index} />
-            ))}
-          </motion.div>
-        </AnimatePresence>
+          {/* Right 3-Column Services Grid (Figma Node 1:350) */}
+          <div className="lg:col-span-9 space-y-16">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-12">
+              {CORE_SERVICES.map((service, index) => {
+                const isSelected = activeServiceId === service.id;
+                return (
+                  <motion.div
+                    key={service.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.45, delay: index * 0.08 }}
+                    className="flex flex-col justify-between gap-7"
+                  >
+                    <div className="space-y-4">
+                      <h3 className="font-heading font-normal capitalize text-2xl sm:text-[30px] leading-[1.4] tracking-[0.02em] text-gray-950 dark:text-white">
+                        {service.title}
+                      </h3>
+                      <p className="font-sans text-[15px] leading-[1.85] text-gray-600 dark:text-[#cbcbcb]">
+                        {service.description}
+                      </p>
+                    </div>
+
+                    <div>
+                      <GleamyButton
+                        onClick={() => setActiveServiceId(service.id)}
+                        alwaysShowAccent={isSelected}
+                        className={
+                          isSelected
+                            ? "text-gray-950 dark:text-white"
+                            : "text-gray-600 dark:text-white/80 hover:text-gray-950 dark:hover:text-white"
+                        }
+                      >
+                        Know more
+                      </GleamyButton>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            {/* Minimalist Technical Stack Breakdown for Selected Service */}
+            <div className="pt-10 border-t border-black/10 dark:border-white/15">
+              <div className="flex flex-wrap items-baseline justify-between gap-3 mb-7">
+                <p className="font-label text-xs uppercase tracking-[0.14em] text-[#ff7e21]">
+                  Core Stack — {activeService.title}
+                </p>
+                <span className="font-label text-[11px] uppercase tracking-[0.1em] text-gray-500 dark:text-[#7e7e7e]">
+                  Select any discipline above to inspect
+                </span>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeService.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25 }}
+                  className="grid sm:grid-cols-2 gap-x-12 gap-y-6"
+                >
+                  {activeService.stack.map((skill, idx) => (
+                    <div key={skill.name} className="space-y-2.5">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="font-heading font-normal text-gray-900 dark:text-white">
+                          {skill.name}
+                        </span>
+                        <span className="font-label text-xs text-gray-500 dark:text-[#d0d0d0]">
+                          {skill.level}%
+                        </span>
+                      </div>
+                      <div className="h-[2px] w-full bg-black/10 dark:bg-white/15 overflow-hidden">
+                        <motion.div
+                          initial={{ width: 0 }}
+                          animate={{ width: `${skill.level}%` }}
+                          transition={{ duration: 0.65, delay: idx * 0.06, ease: "easeOut" }}
+                          className="h-full bg-[#ff7e21]"
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Also show remote Supabase skill categories seamlessly if connected */}
+              {hasRemoteSkills && (
+                <div className="mt-14 pt-10 border-t border-black/10 dark:border-white/10 grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {skillCategories.map((cat) => (
+                    <div key={cat.id} className="space-y-3">
+                      <h4 className="font-heading text-sm uppercase tracking-[0.06em] text-[#ff7e21]">
+                        {cat.title}
+                      </h4>
+                      <ul className="space-y-2">
+                        {cat.skills.map((s) => (
+                          <li
+                            key={s.name}
+                            className="flex items-center justify-between text-sm text-gray-700 dark:text-[#cbcbcb] border-b border-black/5 dark:border-white/5 pb-1.5"
+                          >
+                            <span>{s.name}</span>
+                            <span className="font-label text-xs text-gray-400">{s.level}%</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

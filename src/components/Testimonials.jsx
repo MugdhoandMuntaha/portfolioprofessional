@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Quote, ChevronLeft, ChevronRight, Star, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
-import ScrollReveal from "./ui/ScrollReveal";
 import { supabase } from "../utils/supabaseClient";
 
 const defaultTestimonials = [
@@ -12,86 +11,26 @@ const defaultTestimonials = [
     role: "Associate Professor & AI Researcher",
     company: "Dept. of Computer Science",
     text: "Shah Md Al Junaid demonstrates exceptional mastery in building production-ready Machine Learning pipelines and full-stack web architectures. His work on real-time face verification systems and specialized RAG applications displays deep technical rigor.",
-    rating: 5,
   },
   {
     id: "def-2",
     name: "Tanvir Ahmed",
     role: "Senior Full-Stack Lead",
     company: "TechVerse Solutions",
-    text: "An remarkably fast learner and proactive systems architect. Junaid's ability to seamlessly bridge high-performance Python FastAPI microservices with modern Next.js interfaces makes him an outstanding collaborator.",
-    rating: 5,
+    text: "A remarkably fast learner and proactive systems architect. Junaid's ability to seamlessly bridge high-performance Python FastAPI microservices with modern React interfaces makes him an outstanding collaborator.",
   },
   {
     id: "def-3",
     name: "Ayesha Rahman",
     role: "Product Manager",
     company: "Innovate AI Labs",
-    text: "Junaid's commitment to clean code, modular architecture, and slick user interfaces is top-notch. He reliably delivers robust end-to-end solutions ahead of schedule.",
-    rating: 5,
+    text: "Junaid's commitment to clean code, modular architecture, and refined user interfaces is top-notch. He reliably delivers robust end-to-end solutions ahead of schedule.",
   },
 ];
 
-function TestimonialCard({ testimonial }) {
-  const initials = testimonial.name
-    .split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-  return (
-    <div className="relative p-7 sm:p-9 rounded-3xl bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-gray-200/60 dark:border-white/10 shadow-xl overflow-hidden space-y-6">
-      
-      {/* Top Header: Quote Icon & Stars */}
-      <div className="flex items-center justify-between">
-        <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-          <Quote size={22} />
-        </div>
-
-        <div className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 px-3 py-1 rounded-full">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <Star
-              key={i}
-              size={13}
-              className={`${
-                i < (testimonial.rating || 5)
-                  ? "text-amber-400 fill-amber-400"
-                  : "text-gray-300 dark:text-gray-700"
-              }`}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Quote Text */}
-      <blockquote className="text-gray-700 dark:text-gray-200 text-sm sm:text-base md:text-lg leading-relaxed italic font-serif">
-        "{testimonial.text}"
-      </blockquote>
-
-      {/* Author Information Footer */}
-      <div className="flex items-center gap-4 pt-4 border-t border-gray-100 dark:border-white/5">
-        <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-pink-500 flex items-center justify-center text-white text-sm font-bold shadow-md shrink-0 font-heading">
-          {initials}
-        </div>
-        <div>
-          <h4 className="text-base font-bold text-gray-900 dark:text-white font-heading">
-            {testimonial.name}
-          </h4>
-          <p className="text-xs text-indigo-500 dark:text-indigo-400 font-mono mt-0.5">
-            {testimonial.role}
-            {testimonial.company && ` • ${testimonial.company}`}
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 export default function Testimonials() {
-  const [testimonials, setTestimonials] = useState([]);
+  const [testimonials, setTestimonials] = useState(defaultTestimonials);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
   const autoPlayRef = useRef(null);
 
   useEffect(() => {
@@ -103,28 +42,21 @@ export default function Testimonials() {
           .eq("visible", true)
           .order("created_at", { ascending: false });
 
-        if (error || !data || data.length === 0) {
-          setTestimonials(defaultTestimonials);
-        } else {
+        if (!error && data && data.length > 0) {
           setTestimonials(data);
         }
-      } catch (err) {
-        console.warn("Testimonials fetch fallback activated:", err.message);
-        setTestimonials(defaultTestimonials);
-      } finally {
-        setLoading(false);
+      } catch {
+        // Keep default editorial testimonials
       }
     };
-
     fetchTestimonials();
   }, []);
 
-  // Auto-rotate carousel
   useEffect(() => {
     if (testimonials.length <= 1) return;
     autoPlayRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(autoPlayRef.current);
   }, [testimonials.length]);
 
@@ -133,81 +65,86 @@ export default function Testimonials() {
     clearInterval(autoPlayRef.current);
     autoPlayRef.current = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
+    }, 6500);
   };
 
-  const prev = () => goTo((activeIndex - 1 + testimonials.length) % testimonials.length);
-  const next = () => goTo((activeIndex + 1) % testimonials.length);
-
-  if (loading) return null;
+  const current = testimonials[activeIndex] || defaultTestimonials[0];
 
   return (
-    <section id="testimonials" className="py-24 md:py-32 bg-white dark:bg-gray-950 relative overflow-hidden">
-      {/* Background decoration */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-b from-indigo-500/5 via-violet-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="testimonials"
+      className="relative py-28 md:py-36 bg-[#f3f3f3] dark:bg-[#080808] text-gray-950 dark:text-white border-t border-black/5 dark:border-white/5 overflow-hidden"
+    >
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16">
+        <SectionHeading title="Endorsements" align="left" />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-        <SectionHeading
-          title="What Collaborators Say"
-          subtitle="Endorsements, recommendations, and feedback from research advisors, tech leads, and project partners"
-        />
+        <div className="max-w-4xl">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.35 }}
+              className="space-y-8"
+            >
+              <blockquote className="font-heading font-normal text-2xl sm:text-3xl md:text-[34px] leading-[1.55] tracking-[0.01em] text-gray-950 dark:text-white">
+                &ldquo;{current.text}&rdquo;
+              </blockquote>
 
-        {/* Carousel Container */}
-        <ScrollReveal direction="up">
-          <div className="relative">
-            {/* Animated Active Card */}
-            <div className="overflow-hidden">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeIndex}
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -30 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                >
-                  <TestimonialCard testimonial={testimonials[activeIndex]} />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Navigation Bar */}
-            {testimonials.length > 1 && (
-              <div className="flex items-center justify-between mt-6 px-2">
-                <button
-                  onClick={prev}
-                  className="p-3 rounded-2xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-indigo-500 hover:border-indigo-500/30 transition-all cursor-pointer shadow-sm"
-                  aria-label="Previous testimonial"
-                >
-                  <ChevronLeft size={18} />
-                </button>
-
-                {/* Pagination Dots */}
-                <div className="flex items-center gap-2">
-                  {testimonials.map((_, i) => (
-                    <button
-                      key={i}
-                      onClick={() => goTo(i)}
-                      className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-                        i === activeIndex
-                          ? "w-8 bg-gradient-to-r from-indigo-500 to-violet-500"
-                          : "w-2.5 bg-gray-300 dark:bg-white/20 hover:bg-gray-400"
-                      }`}
-                      aria-label={`Go to testimonial ${i + 1}`}
-                    />
-                  ))}
+              <div className="flex items-center gap-4 pt-2">
+                <span aria-hidden="true" className="w-8 h-[2px] bg-[#ff7e21]" />
+                <div>
+                  <p className="font-heading text-base uppercase tracking-[0.06em] text-gray-950 dark:text-white">
+                    {current.name}
+                  </p>
+                  <p className="font-label text-xs uppercase tracking-[0.1em] text-gray-500 dark:text-[#7e7e7e] mt-0.5">
+                    {current.role}
+                    {current.company ? ` • ${current.company}` : ""}
+                  </p>
                 </div>
-
-                <button
-                  onClick={next}
-                  className="p-3 rounded-2xl bg-gray-100 dark:bg-white/5 border border-gray-200/60 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:text-indigo-500 hover:border-indigo-500/30 transition-all cursor-pointer shadow-sm"
-                  aria-label="Next testimonial"
-                >
-                  <ChevronRight size={18} />
-                </button>
               </div>
-            )}
-          </div>
-        </ScrollReveal>
+            </motion.div>
+          </AnimatePresence>
+
+          {testimonials.length > 1 && (
+            <div className="flex items-center gap-6 mt-12 pt-6 border-t border-black/10 dark:border-white/10">
+              <button
+                type="button"
+                onClick={() => goTo((activeIndex - 1 + testimonials.length) % testimonials.length)}
+                aria-label="Previous testimonial"
+                className="p-2.5 border border-black/15 dark:border-white/20 text-gray-800 dark:text-white hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors cursor-pointer"
+              >
+                <ChevronLeft size={18} />
+              </button>
+
+              <div className="flex items-center gap-3">
+                {testimonials.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Go to testimonial ${i + 1}`}
+                    className={`transition-all duration-300 cursor-pointer h-[3px] ${
+                      i === activeIndex
+                        ? "w-10 bg-[#ff7e21]"
+                        : "w-4 bg-black/20 dark:bg-white/20 hover:bg-[#ff7e21]/60"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => goTo((activeIndex + 1) % testimonials.length)}
+                aria-label="Next testimonial"
+                className="p-2.5 border border-black/15 dark:border-white/20 text-gray-800 dark:text-white hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors cursor-pointer"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
