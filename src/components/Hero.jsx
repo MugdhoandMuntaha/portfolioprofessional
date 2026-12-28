@@ -249,12 +249,12 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ===== BOTTOM-RIGHT CIRCULAR WATCH/SCROLL BADGE (Figma Node 1:133) ===== */}
+      {/* ===== BOTTOM-RIGHT CIRCULAR WATCH/SCROLL BADGE (Figma Node 1:133, anchored in Hero) ===== */}
       <button
         type="button"
         onClick={() => scrollTo("about")}
         aria-label="Scroll to About Us section"
-        className="hidden sm:flex fixed right-7 bottom-7 z-30 w-[96px] h-[96px] items-center justify-center rounded-full bg-white/80 dark:bg-black/75 backdrop-blur-md p-1 shadow-xl group cursor-pointer"
+        className="hidden sm:flex absolute right-7 bottom-10 lg:bottom-12 z-30 w-[92px] h-[92px] items-center justify-center rounded-full bg-white/80 dark:bg-black/75 backdrop-blur-md p-1 shadow-xl group cursor-pointer"
       >
         <svg
           viewBox="0 0 110 110"

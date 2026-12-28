@@ -375,7 +375,7 @@ Instructions for Conversation:
         }}
         whileTap={{ scale: 0.95 }}
         transition={{ type: "spring", stiffness: 350, damping: 25 }}
-        className="fixed bottom-6 right-6 sm:bottom-[136px] sm:right-9 z-40 h-12 bg-[#141414] hover:bg-[#ff7e21] text-white hover:text-black flex items-center justify-center shadow-xl border border-white/20 hover:border-[#ff7e21] cursor-pointer overflow-hidden group transition-colors"
+        className="fixed bottom-6 right-6 z-40 h-12 bg-[#141414] hover:bg-[#ff7e21] text-white hover:text-black flex items-center justify-center shadow-xl border border-white/20 hover:border-[#ff7e21] cursor-pointer overflow-hidden group transition-colors"
         aria-label="Toggle AI Assistant"
       >
         {/* Minimal active dot */}
@@ -436,7 +436,7 @@ Instructions for Conversation:
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 350, damping: 25 }}
-            className="fixed bottom-24 right-6 sm:bottom-[196px] sm:right-9 z-40 w-[380px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[68vh] flex flex-col bg-white/95 dark:bg-[#0a0a0a]/95 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden backdrop-blur-2xl"
+            className="fixed bottom-22 right-6 z-40 w-[380px] max-w-[calc(100vw-2rem)] h-[500px] max-h-[68vh] flex flex-col bg-white/95 dark:bg-[#0a0a0a]/95 border border-black/15 dark:border-white/15 shadow-2xl overflow-hidden backdrop-blur-2xl"
           >
             {/* Ambient Background Glows */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10 opacity-30 dark:opacity-20">

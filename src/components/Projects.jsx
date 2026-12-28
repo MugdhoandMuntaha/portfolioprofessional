@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, X } from "lucide-react";
+import { ArrowUpRight, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { GithubIcon } from "./ui/Icons";
 import SectionHeading from "./ui/SectionHeading";
 import { useProjects, useMarketplaceApps } from "../hooks/useSupabaseData";
@@ -64,23 +64,40 @@ function PortfolioCard({ project, index, onSelectProject }) {
         </div>
       </div>
 
-      {/* Centered Title & Dot Category Label (Figma Frame 8721) */}
-      <div className="mt-7 space-y-1.5">
-        <h3 className="font-heading font-normal capitalize text-[21px] sm:text-[23px] leading-[1.45] tracking-[0.02em] text-gray-950 dark:text-white group-hover:text-[#ff7e21] transition-colors">
+      {/* Centered Title, Category & Scannable Tech Preview (aligned across rows) */}
+      <div className="mt-6 space-y-2 w-full px-1">
+        <h3 className="font-heading font-normal capitalize text-[19px] sm:text-[20px] leading-[1.38] tracking-[0.015em] text-gray-950 dark:text-white group-hover:text-[#ff7e21] transition-colors line-clamp-2 min-h-[2.76em]">
           {project.title}
         </h3>
-        <div className="inline-flex items-center justify-center gap-3">
+        <div className="inline-flex items-center justify-center gap-2.5">
           <span aria-hidden="true" className="w-[5px] h-[5px] rounded-full bg-[#ff7e21]" />
-          <span className="font-sans text-[15px] tracking-[0.02em] text-gray-500 dark:text-[#d0d0d0]">
+          <span className="font-label text-[11px] uppercase tracking-[0.12em] text-gray-500 dark:text-[#d0d0d0]">
             {project.categoryLabel || project.category}
           </span>
         </div>
+        {project.techStack?.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-1.5 pt-1">
+            {project.techStack.slice(0, 2).map((tech) => (
+              <span
+                key={tech}
+                className="px-2 py-0.5 font-label text-[10px] uppercase tracking-[0.06em] border border-black/10 dark:border-white/12 text-gray-600 dark:text-[#9a9a9a]"
+              >
+                {tech}
+              </span>
+            ))}
+            {project.techStack.length > 2 && (
+              <span className="font-label text-[10px] text-[#ff7e21] px-1">
+                +{project.techStack.length - 2}
+              </span>
+            )}
+          </div>
+        )}
       </div>
     </motion.article>
   );
 }
 
-function ProjectPreviewModal({ project, onClose }) {
+function ProjectPreviewModal({ project, onClose, onPrev, onNext, positionLabel }) {
   if (!project) return null;
 
   const cleanDescription = (project.description || project.shortDescription || "")
@@ -185,13 +202,40 @@ function ProjectPreviewModal({ project, onClose }) {
               </a>
             )}
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            className="font-label text-xs uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-white transition-colors cursor-pointer"
-          >
-            Close
-          </button>
+          <div className="flex items-center gap-3">
+            {(onPrev || onNext) && (
+              <div className="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={onPrev}
+                  aria-label="Previous project"
+                  className="p-2 border border-white/15 text-[#cbcbcb] hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors cursor-pointer"
+                >
+                  <ChevronLeft size={14} />
+                </button>
+                {positionLabel && (
+                  <span className="font-label text-[10px] uppercase tracking-[0.12em] text-[#7e7e7e] px-1.5">
+                    {positionLabel}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={onNext}
+                  aria-label="Next project"
+                  className="p-2 border border-white/15 text-[#cbcbcb] hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors cursor-pointer"
+                >
+                  <ChevronRight size={14} />
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="font-label text-xs uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-white transition-colors cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </motion.div>
     </motion.div>
@@ -204,21 +248,6 @@ export default function Projects() {
   const { isMadMode } = useMadMode();
   const [activeFilter, setActiveFilter] = useState("all");
   const [selectedProject, setSelectedProject] = useState(null);
-
-  // Keyboard Escape + body scroll lock when project case study modal is open
-  useEffect(() => {
-    if (!selectedProject) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const handleEsc = (e) => {
-      if (e.key === "Escape") setSelectedProject(null);
-    };
-    window.addEventListener("keydown", handleEsc);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleEsc);
-    };
-  }, [selectedProject]);
 
   // Use remote Supabase projects when populated; seamlessly fall back to curated portfolio apps
   const displayProjects = useMemo(
@@ -249,6 +278,29 @@ export default function Projects() {
     (project.category || "").toLowerCase().includes(catId.split(" ")[0].toLowerCase());
 
   const filtered = displayProjects.filter((p) => matchesCategory(p, activeFilter));
+
+  // Keyboard Escape + ArrowLeft/ArrowRight navigation + body scroll lock when modal is open
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKey = (e) => {
+      if (e.key === "Escape") {
+        setSelectedProject(null);
+      } else if (e.key === "ArrowRight" && filtered.length > 1) {
+        const idx = filtered.findIndex((p) => p.id === selectedProject.id);
+        if (idx >= 0) setSelectedProject(filtered[(idx + 1) % filtered.length]);
+      } else if (e.key === "ArrowLeft" && filtered.length > 1) {
+        const idx = filtered.findIndex((p) => p.id === selectedProject.id);
+        if (idx >= 0) setSelectedProject(filtered[(idx - 1 + filtered.length) % filtered.length]);
+      }
+    };
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [selectedProject, filtered]);
 
   return (
     <section
@@ -341,12 +393,19 @@ export default function Projects() {
       </div>
 
       <AnimatePresence>
-        {selectedProject && (
-          <ProjectPreviewModal
-            project={selectedProject}
-            onClose={() => setSelectedProject(null)}
-          />
-        )}
+        {selectedProject && (() => {
+          const currentIdx = filtered.findIndex((p) => p.id === selectedProject.id);
+          const hasMultiple = filtered.length > 1 && currentIdx >= 0;
+          return (
+            <ProjectPreviewModal
+              project={selectedProject}
+              onClose={() => setSelectedProject(null)}
+              onPrev={hasMultiple ? () => setSelectedProject(filtered[(currentIdx - 1 + filtered.length) % filtered.length]) : undefined}
+              onNext={hasMultiple ? () => setSelectedProject(filtered[(currentIdx + 1) % filtered.length]) : undefined}
+              positionLabel={hasMultiple ? `${currentIdx + 1} / ${filtered.length}` : undefined}
+            />
+          );
+        })()}
       </AnimatePresence>
     </section>
   );
