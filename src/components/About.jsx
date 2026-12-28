@@ -36,20 +36,38 @@ export default function About() {
 
         {/* Figma Frame 1:157 split layout: Giant watermark left, uppercase statement right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left column: Giant Outlined Watermark + Portrait / Location meta */}
+          {/* Left column: Giant Outlined Watermark + Prominent Editorial Portrait + Location meta */}
           <div className="lg:col-span-4 relative flex flex-col items-start gap-8">
-            <span
-              aria-hidden="true"
-              className="hidden lg:block font-heading lowercase font-normal text-[360px] xl:text-[420px] leading-[0.8] gleamy-outline-text select-none -ml-6 -mt-8"
-            >
-              j
-            </span>
+            <div className="hidden lg:block relative w-[220px] mb-2">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none select-none absolute -top-16 -left-12 font-heading lowercase font-normal text-[280px] leading-[0.8] gleamy-outline-text -z-10"
+              >
+                j
+              </span>
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 translate-x-3 translate-y-3 border border-[#ff7e21]"
+                />
+                <img
+                  src="/images/junaid-square.jpg"
+                  alt="Shah Md Al Junaid (Mugdho) — BAUST CSE, AI & Full-Stack Engineer"
+                  width="220"
+                  height="220"
+                  loading="eager"
+                  className="relative w-[220px] h-[220px] object-cover border border-white/15 bg-[#111111]"
+                />
+              </div>
+            </div>
 
             <div className="lg:hidden flex items-center gap-4">
               <img
-                src="/images/junaid.png"
-                alt="Shah Md Al Junaid"
-                className="w-20 h-20 object-cover border border-[#ff7e21]/60"
+                src="/images/junaid-square.jpg"
+                alt="Shah Md Al Junaid (Mugdho) — BAUST CSE, AI & Full-Stack Engineer"
+                width="96"
+                height="96"
+                className="w-24 h-24 object-cover border border-[#ff7e21]/70 shrink-0"
               />
               <div>
                 <p className="font-heading text-lg uppercase tracking-[0.04em]">
