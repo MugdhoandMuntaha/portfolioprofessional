@@ -112,24 +112,24 @@ export default function Hero() {
 
       {/* ===== SIGNATURE CROSSING DIAGONAL MARQUEE RIBBONS (Figma Strap2 & Strap1) ===== */}
 
-      {/* Light Ribbon (#FAFAFA) crossing right diagonal, clear of logo & H1 */}
+      {/* Light Ribbon (#FAFAFA) crossing right diagonal, clear of logo & H1 at all desktop widths */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden md:block absolute -right-[560px] lg:-right-[470px] xl:-right-[390px] top-[34%] w-[1500px] lg:w-[1650px] rotate-[43deg] z-[5] origin-center"
+        className="pointer-events-none select-none hidden md:block absolute left-[calc(100%-150px)] xl:left-[calc(100%-190px)] 2xl:left-[calc(100%-260px)] -translate-x-1/2 top-[34%] w-[1600px] lg:w-[1900px] rotate-[43deg] z-[5] origin-center"
       >
-        <div className="w-full overflow-hidden bg-[#fafafa] border-y border-black/10 py-4 lg:py-5 shadow-2xl">
+        <div className="w-full overflow-hidden bg-[#fafafa] border-y border-black/10 py-3.5 lg:py-4.5 shadow-2xl">
           <div className="animate-marquee-left">
             <MarqueeItems words={MARQUEE_LIGHT_WORDS} darkText />
           </div>
         </div>
       </div>
 
-      {/* Dark Ribbon (#212121) crossing lower edge, clear of Hero CTAs */}
+      {/* Dark Ribbon (#212121) crossing lower edge, clear of Hero CTAs even at 1280x720 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute -left-[160px] -bottom-[26px] sm:-bottom-[18px] w-[1800px] lg:w-[2400px] -rotate-[6.5deg] sm:-rotate-[7.5deg] z-[8] origin-center"
+        className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -bottom-[42px] sm:-bottom-[36px] lg:-bottom-[30px] w-[1800px] lg:w-[2400px] -rotate-[4.5deg] sm:-rotate-[5deg] z-[8] origin-center"
       >
-        <div className="w-full overflow-hidden bg-[#212121] border-y-[4px] border-white/10 py-3.5 sm:py-4 lg:py-5 shadow-2xl">
+        <div className="w-full overflow-hidden bg-[#212121] border-y-[4px] border-white/10 py-3 sm:py-3.5 lg:py-4 shadow-2xl">
           <div className="animate-marquee-right">
             <MarqueeItems words={MARQUEE_DARK_WORDS} />
           </div>
@@ -138,7 +138,7 @@ export default function Hero() {
 
       {/* ===== MAIN EDITORIAL TYPOGRAPHIC HERO CONTENT ===== */}
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 pb-20 sm:pb-24">
-        <div className="relative max-w-3xl">
+        <div className="relative max-w-2xl xl:max-w-3xl">
           {/* Giant Faint Outlined Watermark Letter "j" (matching Figma "g" 1:155) */}
           <span
             aria-hidden="true"
