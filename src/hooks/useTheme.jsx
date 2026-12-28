@@ -10,6 +10,8 @@ export const themes = [
   { id: "bmw", label: "BMW M-Power", color: "bg-blue-600" },
 ];
 
+const THEME_MIGRATION_KEY = "portfolio-theme-gleamy-v1";
+
 const ThemeContext = createContext({
   theme: "gleamy",
   setTheme: () => {},
@@ -18,8 +20,13 @@ const ThemeContext = createContext({
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") return "gleamy";
+    // One-time migration so returning visitors from the old Sakura default see Gleamy Noir
+    if (!localStorage.getItem(THEME_MIGRATION_KEY)) {
+      localStorage.setItem(THEME_MIGRATION_KEY, "1");
+      localStorage.setItem("portfolio-theme", "gleamy");
+      return "gleamy";
+    }
     const stored = localStorage.getItem("portfolio-theme");
-    // Migrate previous default "sakura" to the new Gleamy redesign theme on first load
     if (!stored || !themes.some((t) => t.id === stored)) return "gleamy";
     return stored;
   });

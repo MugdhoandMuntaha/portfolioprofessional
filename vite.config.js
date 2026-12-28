@@ -35,8 +35,8 @@ export default defineConfig({
         name: 'Shah Md Al Junaid - Portfolio',
         short_name: 'Junaid Portfolio',
         description: 'Professional Full Stack Developer Portfolio & Personal Platform',
-        theme_color: '#6366f1',
-        background_color: '#030712',
+        theme_color: '#ff7e21',
+        background_color: '#000000',
         display: 'standalone',
         icons: [
           {
