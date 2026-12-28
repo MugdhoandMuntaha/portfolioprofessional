@@ -132,10 +132,10 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Dark Ribbon (#212121) crossing lower edge, clear of Hero CTAs even at 1280x720 */}
+      {/* Dark Ribbon (#212121) crossing lower edge on tablet/desktop (hidden on small phones so floating controls breathe) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none absolute left-1/2 -translate-x-1/2 -bottom-[42px] sm:-bottom-[36px] lg:-bottom-[30px] w-[1800px] lg:w-[2400px] -rotate-[4.5deg] sm:-rotate-[5deg] z-[8] origin-center"
+        className="pointer-events-none select-none hidden sm:block absolute left-1/2 -translate-x-1/2 -bottom-[36px] lg:-bottom-[30px] w-[1800px] lg:w-[2400px] -rotate-[5deg] z-[8] origin-center"
       >
         <div className="w-full overflow-hidden bg-[#212121] border-y-[4px] border-white/10 py-3 sm:py-3.5 lg:py-4 shadow-2xl">
           <div className="animate-marquee-right">
@@ -156,28 +156,39 @@ export default function Hero() {
             j
           </motion.span>
 
-          {/* Subtle status / identity pill */}
+          {/* Subtle status / identity pill (stacks cleanly on mobile phones) */}
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45 }}
-            className="flex flex-wrap items-center gap-4 mb-5"
+            className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-3 sm:gap-4 mb-5"
           >
-            <img
-              src="/images/junaid.png"
-              alt="Shah Md Al Junaid (Mugdho)"
-              width="48"
-              height="48"
-              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#ff7e21]/70 shadow-md"
-            />
-            <div className="font-label text-xs sm:text-[13px] uppercase tracking-[0.12em] text-gray-600 dark:text-[#cbcbcb] flex flex-wrap items-center gap-2.5">
+            <div className="flex items-center gap-3">
+              <img
+                src="/images/junaid.png"
+                alt="Shah Md Al Junaid (Mugdho)"
+                width="48"
+                height="48"
+                className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#ff7e21]/70 shadow-md shrink-0"
+              />
+              <span className="sm:hidden inline-flex items-center gap-1.5 font-label text-[10px] uppercase tracking-[0.12em] text-[#ff7e21] px-2.5 py-1 border border-[#ff7e21]/30 bg-[#ff7e21]/5">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff7e21] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ff7e21]" />
+                </span>
+                Available
+              </span>
+            </div>
+            <div className="font-label text-[11px] sm:text-[13px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-gray-600 dark:text-[#cbcbcb] flex flex-wrap items-center gap-2 sm:gap-2.5">
               <span className="text-gray-950 dark:text-white font-medium">
                 {personal?.name || "Shah Md Al Junaid"}
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
-              <span>{typedText || "Machine Learning Engineer"}</span>
-              <span className="inline-block w-[2px] h-3.5 bg-[#ff7e21] animate-[blink_1s_infinite]" />
-              <span className="inline-flex items-center gap-1.5 text-[10px] text-[#ff7e21] px-2 py-0.5 border border-[#ff7e21]/30 bg-[#ff7e21]/5">
+              <span className="inline-flex items-center">
+                {typedText || "Machine Learning Engineer"}
+                <span className="inline-block w-[2px] h-3.5 bg-[#ff7e21] ml-1 animate-[blink_1s_infinite]" />
+              </span>
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-[10px] text-[#ff7e21] px-2 py-0.5 border border-[#ff7e21]/30 bg-[#ff7e21]/5">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff7e21] opacity-75" />
                   <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#ff7e21]" />

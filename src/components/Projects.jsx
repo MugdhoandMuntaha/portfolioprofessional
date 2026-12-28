@@ -340,7 +340,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => setActiveFilter(cat.id)}
                   aria-pressed={isActive}
-                  className={`relative font-label text-xs uppercase tracking-[0.12em] pb-1.5 transition-colors cursor-pointer inline-flex items-baseline gap-1.5 ${
+                  className={`relative min-h-[38px] font-label text-xs uppercase tracking-[0.12em] py-1.5 transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     isActive
                       ? "text-gray-950 dark:text-white"
                       : "text-gray-500 dark:text-[#7e7e7e] hover:text-gray-950 dark:hover:text-white"

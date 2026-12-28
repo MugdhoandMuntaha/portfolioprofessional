@@ -126,15 +126,15 @@ export default function Navbar({ isDark, toggleDark }) {
             ))}
           </div>
 
-          {/* Mobile left spacer / compact brand link on small screens */}
-          <div className="md:hidden flex items-center gap-3">
+          {/* Mobile left search icon with 44x44 touch target */}
+          <div className="md:hidden flex items-center -ml-2">
             <button
               type="button"
               onClick={triggerCmdK}
               aria-label="Search"
-              className="p-2 text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
             >
-              <Search size={18} />
+              <Search size={19} />
             </button>
           </div>
 
@@ -169,7 +169,7 @@ export default function Navbar({ isDark, toggleDark }) {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="inline-flex items-center gap-4 group cursor-pointer text-gray-900 dark:text-white hover:text-[#ff7e21] transition-colors"
+              className="min-w-[44px] min-h-[44px] -mr-2 sm:mr-0 inline-flex items-center justify-center gap-4 group cursor-pointer text-gray-900 dark:text-white hover:text-[#ff7e21] transition-colors px-2"
             >
               <span className="font-heading text-[13px] tracking-[0.06em] uppercase hidden sm:inline">
                 Menu
@@ -207,11 +207,11 @@ export default function Navbar({ isDark, toggleDark }) {
             <div className="max-w-[1680px] mx-auto px-5 sm:px-8 lg:px-14 py-6 flex items-center justify-between relative z-10 border-b border-black/10 dark:border-white/10">
               <Logo />
 
-              <div className="flex items-center gap-5">
+              <div className="flex items-center gap-2 sm:gap-5">
                 <button
                   type="button"
                   onClick={toggleDark}
-                  className="p-2 text-gray-700 dark:text-white/80 hover:text-[#ff7e21] transition-colors cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-gray-700 dark:text-white/80 hover:text-[#ff7e21] transition-colors cursor-pointer"
                   aria-label="Toggle light or dark mode"
                 >
                   {isDark ? <Sun size={18} /> : <Moon size={18} />}
@@ -220,7 +220,7 @@ export default function Navbar({ isDark, toggleDark }) {
                 <button
                   type="button"
                   onClick={() => setMenuOpen(false)}
-                  className="inline-flex items-center gap-3 font-heading text-[13px] tracking-[0.06em] uppercase hover:text-[#ff7e21] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-2 inline-flex items-center gap-2.5 font-heading text-[13px] tracking-[0.06em] uppercase hover:text-[#ff7e21] transition-colors cursor-pointer"
                   aria-label="Close navigation menu"
                 >
                   <span>Close</span>

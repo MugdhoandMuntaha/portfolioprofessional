@@ -42,7 +42,7 @@ export default function Footer() {
       {/* Top signature thin accent line */}
       <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#ff7e21] to-transparent opacity-70" />
 
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 py-16 md:py-20">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:pl-[180px] lg:pr-16 pt-16 pb-28 sm:pb-20 md:py-20">
         <div className="grid md:grid-cols-12 gap-12 items-start">
           {/* Brand */}
           <div className="md:col-span-5 space-y-4">
@@ -64,13 +64,13 @@ export default function Footer() {
             <p className="font-label text-[11px] uppercase tracking-[0.14em] text-[#ff7e21]">
               Navigation
             </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2.5">
+            <div className="flex flex-wrap gap-x-5 gap-y-1">
               {footerLinks.map((link) => (
                 <button
                   key={link.id}
                   type="button"
                   onClick={() => scrollTo(link.id)}
-                  className="font-label text-xs uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-[#ff7e21] transition-colors cursor-pointer"
+                  className="min-h-[38px] inline-flex items-center font-label text-xs uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-[#ff7e21] transition-colors cursor-pointer"
                 >
                   {link.label}
                 </button>
@@ -112,7 +112,7 @@ export default function Footer() {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.12em] text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
+            className="min-h-[44px] px-2 inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.12em] text-white hover:text-[#ff7e21] transition-colors cursor-pointer"
           >
             Back to top <ArrowUp size={13} className="text-[#ff7e21]" />
           </button>

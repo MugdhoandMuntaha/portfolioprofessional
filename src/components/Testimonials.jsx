@@ -118,19 +118,23 @@ export default function Testimonials() {
                 <ChevronLeft size={18} />
               </button>
 
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1">
                 {testimonials.map((_, i) => (
                   <button
                     key={i}
                     type="button"
                     onClick={() => goTo(i)}
                     aria-label={`Go to testimonial ${i + 1}`}
-                    className={`transition-all duration-300 cursor-pointer h-[3px] ${
-                      i === activeIndex
-                        ? "w-10 bg-[#ff7e21]"
-                        : "w-4 bg-black/20 dark:bg-white/20 hover:bg-[#ff7e21]/60"
-                    }`}
-                  />
+                    className="min-h-[44px] px-1.5 inline-flex items-center justify-center cursor-pointer group"
+                  >
+                    <span
+                      className={`block transition-all duration-300 h-[3px] ${
+                        i === activeIndex
+                          ? "w-10 bg-[#ff7e21]"
+                          : "w-4 bg-black/20 dark:bg-white/20 group-hover:bg-[#ff7e21]/60"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 

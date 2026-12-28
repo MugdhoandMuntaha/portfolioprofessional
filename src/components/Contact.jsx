@@ -113,10 +113,10 @@ export default function Contact() {
               <p className="font-label text-xs uppercase tracking-[0.14em] text-[#ff7e21]">
                 Direct Email
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 <a
                   href={`mailto:${email}`}
-                  className="font-heading text-xl sm:text-2xl text-gray-950 dark:text-white hover:text-[#ff7e21] transition-colors break-all"
+                  className="font-heading text-[16px] sm:text-xl md:text-2xl text-gray-950 dark:text-white hover:text-[#ff7e21] transition-colors whitespace-nowrap truncate"
                 >
                   {email}
                 </a>
@@ -124,9 +124,9 @@ export default function Contact() {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="p-2 text-gray-500 dark:text-[#cbcbcb] hover:text-[#ff7e21] transition-colors cursor-pointer shrink-0"
+                  className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center text-gray-500 dark:text-[#cbcbcb] hover:text-[#ff7e21] transition-colors cursor-pointer shrink-0"
                 >
-                  {copiedEmail ? <Check size={16} className="text-[#ff7e21]" /> : <Copy size={16} />}
+                  {copiedEmail ? <Check size={17} className="text-[#ff7e21]" /> : <Copy size={17} />}
                 </button>
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function Contact() {
               <p className="font-label text-xs uppercase tracking-[0.14em] text-gray-500 dark:text-[#7e7e7e]">
                 Social Channels
               </p>
-              <div className="flex flex-wrap gap-x-6 gap-y-3">
+              <div className="flex flex-wrap gap-x-6 gap-y-2">
                 {socialLinks.map((social) => {
                   const Icon = social.icon;
                   return (
@@ -154,7 +154,7 @@ export default function Contact() {
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.1em] text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors"
+                      className="min-h-[40px] inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.1em] text-gray-800 dark:text-white hover:text-[#ff7e21] transition-colors"
                     >
                       <Icon size={15} />
                       <span>{social.label}</span>
