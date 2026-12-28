@@ -404,3 +404,73 @@ body {
 *:focus:not(:focus-visible) {
   outline: none;
 }
+
+/* ===== Admin CMS Gleamy Editorial Theme Overrides ===== */
+.admin-view {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Open Sans", "Poppins", sans-serif;
+}
+
+.admin-view h1,
+.admin-view h2,
+.admin-view h3,
+.admin-view h4 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.admin-view label {
+  font-family: "Roboto", sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* Unify dark card surfaces to pure Gleamy #0b0b0b / #000000 with sharp editorial corners */
+.admin-view main .bg-gray-900 {
+  background-color: #0b0b0b;
+}
+
+.admin-view main .bg-gray-950,
+.admin-view main .bg-gray-950\/20 {
+  background-color: #050505;
+}
+
+.admin-view main .bg-gray-800 {
+  background-color: #161616;
+}
+
+.admin-view main .rounded-2xl,
+.admin-view main .rounded-xl,
+.admin-view main .rounded-lg,
+.admin-view main .rounded-md {
+  border-radius: 0px;
+}
+
+.admin-view main input[type="text"],
+.admin-view main input[type="email"],
+.admin-view main input[type="password"],
+.admin-view main input[type="number"],
+.admin-view main input[type="url"],
+.admin-view main input[type="search"],
+.admin-view main textarea,
+.admin-view main select {
+  background-color: #050505;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 0px;
+  font-family: "Open Sans", sans-serif;
+}
+
+.admin-view main input:focus,
+.admin-view main textarea:focus,
+.admin-view main select:focus {
+  border-color: #ff7e21;
+  box-shadow: none;
+  outline: none;
+}
+
+.admin-view main input[type="checkbox"] {
+  accent-color: #ff7e21;
+}
+

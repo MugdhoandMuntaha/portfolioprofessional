@@ -11,21 +11,21 @@ import {
   ExternalLink,
   Menu,
   X,
-  Code2,
   BookOpen,
   CreditCard,
   ShoppingBag,
 } from "lucide-react";
+import Logo from "../components/ui/Logo";
 
 const menuItems = [
-  { path: "/admin/personal", label: "Personal Info", icon: User },
-  { path: "/admin/projects", label: "Projects", icon: FolderKanban },
-  { path: "/admin/apps", label: "App Store / Market", icon: ShoppingBag },
-  { path: "/admin/skills", label: "Skills & Category", icon: Sliders },
-  { path: "/admin/experiences", label: "Experiences", icon: Briefcase },
-  { path: "/admin/publications", label: "Publications & Books", icon: BookOpen },
-  { path: "/admin/vid", label: "ID Card Manager", icon: CreditCard },
-  { path: "/admin/messages", label: "Contact Messages", icon: Mail },
+  { path: "/admin/personal", index: "01", label: "Personal Info", icon: User },
+  { path: "/admin/projects", index: "02", label: "Projects", icon: FolderKanban },
+  { path: "/admin/apps", index: "03", label: "App Store", icon: ShoppingBag },
+  { path: "/admin/skills", index: "04", label: "Skills & Stack", icon: Sliders },
+  { path: "/admin/experiences", index: "05", label: "Experiences", icon: Briefcase },
+  { path: "/admin/publications", index: "06", label: "Publications", icon: BookOpen },
+  { path: "/admin/vid", index: "07", label: "ID Card Manager", icon: CreditCard },
+  { path: "/admin/messages", index: "08", label: "Messages", icon: Mail },
 ];
 
 export default function AdminLayout() {
@@ -36,7 +36,6 @@ export default function AdminLayout() {
   const location = useLocation();
 
   useEffect(() => {
-    // 1. Initial Session Check
     const checkInitialSession = async () => {
       try {
         const activeSession = await getSession();
@@ -55,10 +54,11 @@ export default function AdminLayout() {
 
     checkInitialSession();
 
-    // 2. Auth State Subscriptions
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) {
-        setSession(session);
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (nextSession) {
+        setSession(nextSession);
       } else {
         setSession(null);
         navigate("/admin/login");
@@ -71,6 +71,14 @@ export default function AdminLayout() {
     };
   }, [navigate]);
 
+  useEffect(() => {
+    const handleEsc = (e) => {
+      if (e.key === "Escape" && sidebarOpen) setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [sidebarOpen]);
+
   const handleSignOut = async () => {
     try {
       await signOut();
@@ -82,131 +90,130 @@ export default function AdminLayout() {
 
   if (checkingAuth) {
     return (
-      <div className="admin-view min-h-screen bg-gray-950 flex flex-col items-center justify-center text-white">
-        <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin mb-4" />
-        <p className="text-gray-400 text-sm">Authenticating session...</p>
+      <div className="admin-view min-h-screen bg-black flex flex-col items-center justify-center text-white">
+        <div className="w-8 h-8 border-2 border-[#ff7e21] border-t-transparent rounded-full animate-spin mb-4" />
+        <p className="font-label text-xs uppercase tracking-[0.14em] text-[#cbcbcb]">
+          Authenticating Session...
+        </p>
       </div>
     );
   }
 
   if (!session) return null;
 
+  const activeItem =
+    menuItems.find((i) => i.path === location.pathname) || menuItems[0];
+
+  const renderNavLinks = (onSelect) => (
+    <nav className="flex-1 py-6 px-3 space-y-1 overflow-y-auto" aria-label="Admin navigation">
+      {menuItems.map((item) => {
+        const Icon = item.icon;
+        const isActive = location.pathname === item.path;
+        return (
+          <Link
+            key={item.path}
+            to={item.path}
+            onClick={onSelect}
+            className={`group relative flex items-center gap-3 px-4 py-3 text-xs font-label uppercase tracking-[0.1em] transition-colors border-l-2 ${
+              isActive
+                ? "border-[#ff7e21] bg-[#ff7e21]/10 text-white"
+                : "border-transparent text-[#9a9a9a] hover:text-white hover:bg-white/[0.03]"
+            }`}
+          >
+            <span
+              className={`text-[10px] font-mono ${
+                isActive ? "text-[#ff7e21]" : "text-[#555555] group-hover:text-[#ff7e21]"
+              }`}
+            >
+              {item.index}
+            </span>
+            <Icon size={15} className={isActive ? "text-[#ff7e21]" : "text-[#7e7e7e] group-hover:text-white"} />
+            <span className="truncate">{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <div className="admin-view min-h-screen bg-gray-950 text-gray-100 flex">
-      {/* Sidebar - Desktop */}
-      <aside className="hidden lg:flex flex-col w-64 bg-gray-900 border-r border-white/5">
-        {/* Brand */}
-        <div className="h-16 flex items-center gap-2 px-6 border-b border-white/5 bg-gray-950/40">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center">
-            <Code2 size={16} className="text-white" />
+    <div className="admin-view min-h-screen bg-black text-white flex">
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex flex-col w-68 bg-[#080808] border-r border-white/10 shrink-0">
+        <div className="h-20 flex flex-col justify-center px-6 border-b border-white/10">
+          <div className="flex items-baseline gap-2">
+            <Logo className="!text-[1.6rem]" />
+            <span className="font-label text-[9px] uppercase tracking-[0.18em] text-[#ff7e21]">
+              CMS
+            </span>
           </div>
-          <span className="font-bold text-lg text-white">Admin CMS</span>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 py-6 px-4 space-y-1">
-          {menuItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = location.pathname === item.path;
-            return (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-                  isActive
-                    ? "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"
-                    : "text-gray-400 hover:text-gray-200 hover:bg-white/5 border border-transparent"
-                }`}
-              >
-                <Icon size={18} />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        {renderNavLinks()}
 
-        {/* Footer actions */}
-        <div className="p-4 border-t border-white/5 space-y-2">
+        <div className="p-4 border-t border-white/10 space-y-1">
           <Link
             to="/"
             target="_blank"
-            className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs text-gray-400 hover:text-white hover:bg-white/5 transition"
+            className="flex items-center justify-between px-4 py-2.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-[#ff7e21] hover:bg-white/[0.03] transition-colors"
           >
-            <span className="flex items-center gap-2">
-              <ExternalLink size={14} />
-              View Portfolio
+            <span className="flex items-center gap-2.5">
+              <ExternalLink size={14} className="text-[#ff7e21]" />
+              View Live Site
             </span>
           </Link>
           <button
+            type="button"
             onClick={handleSignOut}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:text-red-300 hover:bg-red-500/5 transition border border-transparent"
+            className="w-full flex items-center gap-2.5 px-4 py-2.5 font-label text-[11px] uppercase tracking-[0.1em] text-red-400 hover:text-red-300 hover:bg-red-500/5 transition-colors cursor-pointer"
           >
-            <LogOut size={18} />
+            <LogOut size={14} />
             Sign Out
           </button>
         </div>
       </aside>
 
-      {/* Mobile Sidebar Overlay */}
+      {/* Mobile Sidebar Drawer */}
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative flex flex-col w-64 max-w-xs bg-gray-900 border-r border-white/5 p-6 animate-[slide-in_0.2s_ease-out]">
-            <button
-              onClick={() => setSidebarOpen(false)}
-              className="absolute top-4 right-4 p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="flex items-center gap-2 mb-8">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center">
-                <Code2 size={16} className="text-white" />
+          <aside className="relative flex flex-col w-72 max-w-[85vw] bg-[#080808] border-r border-white/15">
+            <div className="h-20 flex items-center justify-between px-6 border-b border-white/10">
+              <div className="flex items-baseline gap-2">
+                <Logo className="!text-[1.5rem]" />
+                <span className="font-label text-[9px] uppercase tracking-[0.18em] text-[#ff7e21]">
+                  CMS
+                </span>
               </div>
-              <span className="font-bold text-lg text-white">Admin CMS</span>
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(false)}
+                aria-label="Close sidebar"
+                className="p-2 text-[#cbcbcb] hover:text-[#ff7e21] cursor-pointer"
+              >
+                <X size={18} />
+              </button>
             </div>
 
-            <nav className="flex-1 space-y-1">
-              {menuItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = location.pathname === item.path;
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setSidebarOpen(false)}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition ${
-                      isActive
-                        ? "bg-indigo-500/10 text-indigo-400 border border-indigo-500/20"
-                        : "text-gray-400 hover:text-gray-200 hover:bg-white/5 border border-transparent"
-                    }`}
-                  >
-                    <Icon size={18} />
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
+            {renderNavLinks(() => setSidebarOpen(false))}
 
-            <div className="border-t border-white/5 pt-4 space-y-2">
+            <div className="p-4 border-t border-white/10 space-y-1">
               <Link
                 to="/"
                 target="_blank"
-                className="flex items-center justify-between px-4 py-2.5 rounded-xl text-xs text-gray-400 hover:text-white hover:bg-white/5 transition"
+                className="flex items-center gap-2.5 px-4 py-2.5 font-label text-[11px] uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-[#ff7e21]"
               >
-                <span className="flex items-center gap-2">
-                  <ExternalLink size={14} />
-                  View Portfolio
-                </span>
+                <ExternalLink size={14} className="text-[#ff7e21]" />
+                View Live Site
               </Link>
               <button
+                type="button"
                 onClick={handleSignOut}
-                className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:text-red-300 hover:bg-red-500/5 transition border border-transparent"
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 font-label text-[11px] uppercase tracking-[0.1em] text-red-400 hover:text-red-300 cursor-pointer"
               >
-                <LogOut size={18} />
+                <LogOut size={14} />
                 Sign Out
               </button>
             </div>
@@ -215,29 +222,38 @@ export default function AdminLayout() {
       )}
 
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col min-w-0">
-        {/* Header */}
-        <header className="h-16 bg-gray-900 border-b border-white/5 flex items-center justify-between px-6 lg:px-8 relative z-25">
+      <div className="flex-1 flex flex-col min-w-0 bg-black relative">
+        {/* Topbar */}
+        <header className="h-20 bg-[#050505] border-b border-white/10 flex items-center justify-between px-6 lg:px-10 sticky top-0 z-25">
           <div className="flex items-center gap-4">
             <button
+              type="button"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-xl bg-white/5 text-gray-400 hover:text-white"
+              aria-label="Open menu"
+              className="lg:hidden p-2 border border-white/15 text-white hover:border-[#ff7e21] hover:text-[#ff7e21] transition-colors cursor-pointer"
             >
               <Menu size={18} />
             </button>
-            <h2 className="text-lg font-bold font-heading text-white">
-              {menuItems.find((i) => i.path === location.pathname)?.label || "Dashboard"}
-            </h2>
+            <div>
+              <p className="font-label text-[10px] uppercase tracking-[0.16em] text-[#ff7e21]">
+                Section {activeItem?.index || "01"}
+              </p>
+              <h2 className="font-heading font-normal uppercase text-lg sm:text-xl tracking-[0.04em] text-white leading-tight">
+                {activeItem?.label || "Dashboard"}
+              </h2>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-xs text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/5 hidden sm:inline-block">
-              Logged in as admin
+
+          <div className="flex items-center gap-4">
+            <span className="hidden sm:inline-flex items-center gap-2 font-label text-[11px] uppercase tracking-[0.1em] text-[#cbcbcb] px-3.5 py-1.5 border border-white/15 bg-white/[0.02]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
+              {session.user?.email || "Administrator"}
             </span>
           </div>
         </header>
 
-        {/* Panel Page Outlet */}
-        <main className="flex-1 overflow-y-auto p-6 lg:p-8">
+        {/* Outlet */}
+        <main className="flex-1 overflow-y-auto p-6 lg:p-10 bg-black">
           <Outlet />
         </main>
       </div>

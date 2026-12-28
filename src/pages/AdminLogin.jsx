@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { signIn, signUp, getSession } from "../utils/supabaseClient";
-import { Shield, Mail, Lock, Loader2, ArrowRight } from "lucide-react";
-import Button from "../components/ui/Button";
+import { Mail, Lock, Loader2, ArrowRight, ArrowLeft } from "lucide-react";
+import Logo from "../components/ui/Logo";
 import Toast from "../components/ui/Toast";
 
 export default function AdminLogin() {
@@ -14,7 +14,6 @@ export default function AdminLogin() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // If already logged in, redirect to admin panel
     getSession().then((session) => {
       if (session) {
         navigate("/admin");
@@ -41,7 +40,7 @@ export default function AdminLogin() {
       } else {
         await signIn(email, password);
         setToast({ message: "Welcome back!", type: "success" });
-        setTimeout(() => navigate("/admin"), 1000);
+        setTimeout(() => navigate("/admin"), 800);
       }
     } catch (err) {
       setToast({ message: err.message || "Authentication failed", type: "error" });
@@ -51,94 +50,139 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="admin-view min-h-screen bg-gray-950 flex flex-col items-center justify-center relative overflow-hidden px-4">
-      {/* Decorative gradients */}
-      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/10 via-violet-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-[-20%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-tl from-violet-500/10 via-pink-500/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+    <div className="admin-view min-h-screen bg-black text-white flex flex-col justify-between relative overflow-hidden">
+      {/* Ambient radial glow matching Gleamy Loading Page */}
+      <div className="absolute inset-0 gleamy-radial-glow pointer-events-none" />
 
-      <div className="w-full max-w-md relative z-10">
-        {/* Brand/Header */}
-        <div className="text-center mb-8">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center text-white mb-4 shadow-xl shadow-indigo-500/30">
-            <Shield size={28} />
+      {/* Giant faint outlined watermark letter */}
+      <span
+        aria-hidden="true"
+        className="hidden sm:block pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 font-heading lowercase text-[380px] lg:text-[520px] leading-none text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.08)]"
+      >
+        j
+      </span>
+
+      {/* Top minimal bar */}
+      <header className="relative z-10 max-w-[1680px] w-full mx-auto px-6 sm:px-10 py-6 flex items-center justify-between">
+        <Link to="/" className="cursor-pointer" aria-label="Back to portfolio">
+          <Logo />
+        </Link>
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2 font-label text-xs uppercase tracking-[0.12em] text-[#cbcbcb] hover:text-[#ff7e21] transition-colors"
+        >
+          <ArrowLeft size={14} className="text-[#ff7e21]" />
+          <span>Back to Site</span>
+        </Link>
+      </header>
+
+      {/* Centered Editorial Auth Panel */}
+      <main className="relative z-10 flex-1 flex items-center justify-center px-5 py-12">
+        <div className="w-full max-w-md bg-[#080808]/95 border border-white/15 p-8 sm:p-10 backdrop-blur-xl">
+          {/* Eyebrow + Title */}
+          <div className="mb-9">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
+              <span className="font-label text-[11px] uppercase tracking-[0.16em] text-[#ff7e21]">
+                Studio CMS
+              </span>
+            </div>
+            <h1 className="font-heading font-normal uppercase text-2xl sm:text-3xl tracking-[0.04em] text-white">
+              {isSignUp ? "Create Admin" : "Admin Portal"}
+            </h1>
+            <span aria-hidden="true" className="mt-3 block h-[1px] w-[52px] bg-white/70" />
+            <p className="font-sans text-xs sm:text-sm text-[#cbcbcb] mt-4">
+              {isSignUp
+                ? "Register administrator credentials for portfolio management."
+                : "Sign in to manage projects, skills, research, and messages."}
+            </p>
           </div>
-          <h1 className="text-2xl font-bold font-heading text-white">
-            {isSignUp ? "Create Admin Account" : "Admin Portal"}
-          </h1>
-          <p className="text-sm text-gray-400 mt-2">
-            {isSignUp
-              ? "Register as the site administrator"
-              : "Sign in to manage your portfolio content"}
-          </p>
-        </div>
 
-        {/* Card Form */}
-        <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-2xl p-8 shadow-2xl">
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-7">
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label
+                htmlFor="admin-email"
+                className="block font-label text-[11px] uppercase tracking-[0.14em] text-[#7e7e7e] mb-2"
+              >
                 Email Address
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
-                  <Mail size={18} />
-                </span>
+                <Mail
+                  size={15}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-[#7e7e7e]"
+                />
                 <input
+                  id="admin-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-white placeholder-gray-500 outline-none transition"
+                  placeholder="admin@junaidxyz.tech"
+                  className="w-full pl-6 pr-2 py-3 bg-transparent border-b border-white/25 focus:border-[#ff7e21] text-sm text-white placeholder-white/25 outline-none transition-colors"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-300 mb-2">
+              <label
+                htmlFor="admin-password"
+                className="block font-label text-[11px] uppercase tracking-[0.14em] text-[#7e7e7e] mb-2"
+              >
                 Password
               </label>
               <div className="relative">
-                <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-500">
-                  <Lock size={18} />
-                </span>
+                <Lock
+                  size={15}
+                  className="absolute left-0 top-1/2 -translate-y-1/2 text-[#7e7e7e]"
+                />
                 <input
+                  id="admin-password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white/5 border border-white/10 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-white placeholder-gray-500 outline-none transition"
+                  className="w-full pl-6 pr-2 py-3 bg-transparent border-b border-white/25 focus:border-[#ff7e21] text-sm text-white placeholder-white/25 outline-none transition-colors"
                   required
                 />
               </div>
             </div>
 
-            <Button
+            <button
               type="submit"
-              variant="primary"
-              size="lg"
-              className="w-full justify-center"
-              icon={loading ? Loader2 : ArrowRight}
-              iconPosition="right"
               disabled={loading}
+              className="w-full inline-flex items-center justify-center gap-2.5 py-4 px-6 bg-[#ff7e21] text-black hover:bg-white font-label text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer disabled:opacity-60"
             >
-              {loading ? "Processing..." : isSignUp ? "Register" : "Sign In"}
-            </Button>
+              {loading ? (
+                <>
+                  <Loader2 size={15} className="animate-spin" />
+                  <span>Processing...</span>
+                </>
+              ) : (
+                <>
+                  <span>{isSignUp ? "Register Account" : "Sign In"}</span>
+                  <ArrowRight size={15} />
+                </>
+              )}
+            </button>
           </form>
 
-          {/* Toggle Login/Signup */}
-          <div className="mt-6 text-center text-sm">
+          <div className="mt-7 pt-6 border-t border-white/10 text-center">
             <button
+              type="button"
               onClick={() => setIsSignUp(!isSignUp)}
-              className="text-indigo-400 hover:text-indigo-300 transition font-medium"
+              className="font-label text-xs uppercase tracking-[0.1em] text-[#cbcbcb] hover:text-[#ff7e21] transition-colors cursor-pointer"
             >
               {isSignUp
-                ? "Already have an account? Sign In"
-                : "Need an account? Sign Up as Admin"}
+                ? "Already registered? Sign In"
+                : "Need access? Create Admin Account"}
             </button>
           </div>
         </div>
-      </div>
+      </main>
+
+      <footer className="relative z-10 px-6 sm:px-10 py-5 text-center font-label text-[10px] uppercase tracking-[0.14em] text-[#7e7e7e]">
+        © {new Date().getFullYear()} Shah Md Al Junaid — Protected Administration
+      </footer>
 
       {toast && (
         <Toast
