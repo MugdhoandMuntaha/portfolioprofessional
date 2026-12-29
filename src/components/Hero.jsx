@@ -165,8 +165,8 @@ export default function Hero() {
           >
             <div className="flex items-center gap-3">
               <img
-                src="/images/shah-md-al-junaid-mugdho-baust.jpg"
-                alt="Shah Md Al Junaid (Mugdho) — BAUST"
+                src="/images/mugdho-shah-md-al-junaid.jpg"
+                alt="Mugdho — Shah Md Al Junaid (BAUST CSE)"
                 width="48"
                 height="48"
                 className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border border-[#ff7e21]/70 shadow-md shrink-0"
@@ -181,7 +181,8 @@ export default function Hero() {
             </div>
             <div className="font-label text-[11px] sm:text-[13px] uppercase tracking-[0.1em] sm:tracking-[0.12em] text-gray-600 dark:text-[#cbcbcb] flex flex-wrap items-center gap-2 sm:gap-2.5">
               <span className="text-gray-950 dark:text-white font-medium">
-                {personal?.name || "Shah Md Al Junaid"}
+                {personal?.name || "Shah Md Al Junaid"}{" "}
+                <span className="text-gray-500 dark:text-[#9a9a9a] font-normal">(Mugdho)</span>
               </span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff7e21]" />
               <span className="inline-flex items-center">

@@ -55,7 +55,7 @@ export default function Footer() {
               <Logo className="dark:text-white text-white" />
             </button>
             <p className="text-sm text-[#cbcbcb] max-w-sm leading-relaxed">
-              {personal?.tagline || "Build the Machines by Machines"} — Computer Science &amp; Engineering at BAUST.
+              {personal?.tagline || "Build the Machines by Machines"} — Official portfolio of {name} (Mugdho), Computer Science &amp; Engineering at BAUST.
             </p>
           </div>
 
@@ -106,7 +106,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="font-label text-[11px] uppercase tracking-[0.1em] text-[#7e7e7e]">
-            © {new Date().getFullYear()} {name} — All Rights Reserved
+            © {new Date().getFullYear()} {name} (Mugdho) — All Rights Reserved
           </p>
 
           <button
